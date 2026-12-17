@@ -111,497 +111,465 @@ html.dark .notice{color:#fcd34d}
 <symbol id="tg-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
 </defs>
 </svg>
-
 <div class="shell">
-  <div id="auth-screen" class="auth-p">
-    <div>
-      <div class="row" style="margin-bottom:20px">
-        <div class="brand" data-logo-tap="1">
-          <svg width="42" height="42"><use href="#hk-logo"/></svg>
-          <div><div class="btitle" style="font-size:20px">HK Pay</div><div class="bsub">PAY · MANAGE · GROW</div></div>
-        </div>
-        <div class="flex">
-          <button type="button" class="ibtn" data-action="toggle-lang"><span class="lang-badge">EN</span></button>
-          <button type="button" class="ibtn" data-action="toggle-theme" aria-label="Theme">☀️</button>
-        </div>
-      </div>
-      <div class="row" style="margin-bottom:16px;padding:11px 12px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);font-size:11.5px;color:#059669">
-        <span>New to <b>HK Pay</b>? Register with your 10-digit mobile!</span>
-        <button type="button" id="banner-go-register" class="btn bg bsm shrink0">Register</button>
-      </div>
-      <div class="tabs g2" style="margin-bottom:16px">
-        <button type="button" id="auth-tab-login" class="tbtn on" data-i18n="loginTab">Login</button>
-        <button type="button" id="auth-tab-register" class="tbtn" data-i18n="registerTab">Register</button>
-      </div>
-      <form id="login-form" class="col fu">
-        <div>
-          <label class="lbl" for="login-mobile">Mobile Number</label>
-          <div class="irow"><span class="pfx">+91</span><input id="login-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="Enter 10-digit mobile number"/></div>
-        </div>
-        <div>
-          <div class="row" style="margin-bottom:5px"><label class="lbl" for="login-password" style="margin:0">Password</label><button type="button" class="lbtn" data-open-modal="forgot-modal">Forgot Password?</button></div>
-          <input id="login-password" type="password" required placeholder="Enter your password"/>
-        </div>
-        <label class="chk"><input id="login-remember" type="checkbox" checked/><span>Remember mobile number</span></label>
-        <label class="chk"><input id="login-privacy" type="checkbox" required checked/><span>I agree to the <button type="button" class="lbtn" data-open-modal="privacy-modal" style="text-decoration:underline">Privacy Policy</button></span></label>
-        <button type="submit" id="btn-login" class="btn bp">Login to HK Pay</button>
-        <button type="button" class="btn bo" data-action="download-app">⬇ Download HK Pay App</button>
-      </form>
-      <form id="register-form" class="hidden col fu">
-        <div><label class="lbl" for="reg-name">Full Name</label><input id="reg-name" type="text" required placeholder="e.g. Rahul Kumar"/></div>
-        <div>
-          <label class="lbl" for="reg-mobile">Mobile Number (10 digits)</label>
-          <div class="flex"><div class="irow f1"><span class="pfx">+91</span><input id="reg-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210"/></div><button type="button" id="reg-send-otp-btn" class="btn bg bsm shrink0" style="padding:11px 12px">Send OTP</button></div>
-          <div id="recaptcha-reg" class="rcap"></div>
-        </div>
-        <div id="reg-otp-wrap" class="hidden otpbox sp2">
-          <div class="row"><label class="lbl tgr" for="reg-otp-input" style="margin:0">Enter 6-Digit OTP</label><span id="reg-otp-timer-badge" class="badge b-gd mono">Resend in 30s</span><span id="reg-otp-verified-badge" class="hidden badge b-gr">OTP Verified ✓</span></div>
-          <div class="flex"><input id="reg-otp-input" class="mono" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="text-align:center;letter-spacing:4px;font-weight:800"/><button type="button" id="reg-verify-otp-btn" class="btn ba bsm shrink0" style="padding:10px 12px">Verify OTP</button></div>
-        </div>
-        <div><label class="lbl" for="reg-password">Password (Min 6 characters)</label><input id="reg-password" type="password" minlength="6" required placeholder="Create strong password"/></div>
-        <div><label class="lbl" for="reg-confirm">Confirm Password</label><input id="reg-confirm" type="password" minlength="6" required placeholder="Re-enter password"/></div>
-        <label class="chk"><input id="reg-privacy" type="checkbox" required checked/><span>I agree to the <button type="button" class="lbtn" data-open-modal="privacy-modal" style="text-decoration:underline">Privacy Policy</button></span></label>
-        <button type="submit" id="btn-reg-submit" class="btn bp">Create HK Pay Account</button>
-        <p class="mu" style="text-align:center">Spark free plan par Firebase test number (e.g. 7061815176 / 123456) use karein.</p>
-      </form>
-    </div>
-    <p class="mu" style="text-align:center;margin-top:20px">HK Pay · 100% INR Wallet &amp; Rewards · Secured by Firebase Cloud.</p>
-  </div>
-
-  <div id="main-app" class="hidden" style="display:flex;flex-direction:column;min-height:100vh">
-    <header class="hdr">
-      <div class="brand" data-logo-tap="1">
-        <svg width="32" height="32"><use href="#hk-logo"/></svg>
-        <div><div class="btitle">HK Pay</div><div class="bsub">PAY · MANAGE · GROW</div></div>
-      </div>
-      <div class="flex" style="gap:6px">
-        <button type="button" id="btn-sync-app" class="ibtn" title="Sync">↻</button>
-        <button type="button" class="ibtn" data-action="toggle-lang"><span class="lang-badge">EN</span></button>
-        <button type="button" class="ibtn" data-action="toggle-theme" aria-label="Theme">☀️</button>
-        <button type="button" class="ibtn" data-open-modal="notifications-modal" aria-label="Notifications">🔔<span class="dot"></span></button>
-      </div>
-    </header>
-
-    <div id="temp-notice-banner" class="notice row">
-      <div><b>Temporary Account Notice:</b> Link your Wallet within <span id="countdown-timer" class="mono" style="font-weight:800">00d : 00h : 06m : 00s</span></div>
-      <button type="button" id="btn-dismiss-notice" class="xbtn" style="color:inherit">✕</button>
-    </div>
-
-    <main class="main">
-      <section id="screen-home" class="screen sp4 fu">
-        <div class="bal">
-          <div class="row" style="margin-bottom:4px">
-            <div class="flex"><svg width="26" height="26"><use href="#hk-logo"/></svg><span class="xs" style="color:#cbd5e1;font-weight:600" data-i18n="availBalance">Available Balance</span></div>
-            <span class="badge b-vip">★ VIP 1</span>
-          </div>
-          <div class="bal-amt">₹<span id="home-balance">0.00</span></div>
-          <div class="row" style="font-size:11px;color:#94a3b8;margin-bottom:12px">
-            <div class="tr">ID: <b id="home-uid" style="color:#e2e8f0">000000</b> · <span id="home-mobile" style="color:#34d399;font-weight:600">+91 0000000000</span></div>
-            <button type="button" data-action="open-add-wallet" class="shrink0" style="padding:5px 9px;border-radius:8px;background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer">+ Add Wallet</button>
-          </div>
-          <div class="g4" style="padding-top:11px;border-top:1px solid rgba(255,255,255,.1)">
-            <button type="button" class="qa" data-nav-go="wallet"><span class="qa-i" style="background:rgba(16,185,129,.2);color:#34d399">💳</span><span data-i18n="qaWallet">My Wallets</span></button>
-            <button type="button" class="qa" data-nav-go="orders"><span class="qa-i" style="background:rgba(59,130,246,.2);color:#60a5fa">📦</span><span data-i18n="qaOrders">Orders</span></button>
-            <button type="button" class="qa" data-action="scroll-rewards"><span class="qa-i" style="background:rgba(245,158,11,.2);color:#fbbf24">🎁</span><span data-i18n="qaTasks">Rewards</span></button>
-            <button type="button" class="qa" data-nav-go="referral"><span class="qa-i" style="background:rgba(168,85,247,.2);color:#c084fc">👥</span><span data-i18n="qaRefer">Refer</span></button>
-          </div>
-        </div>
-
-        <div class="g2">
-          <div class="card-sm row"><div><div class="xs mu" style="font-weight:700;text-transform:uppercase" data-i18n="inrBonus">INR Bonus Rate</div><div class="tgd" style="font-size:14px;font-weight:900">3.9% + ₹6</div></div><span class="badge b-gd">HOT</span></div>
-          <div class="card-sm row" data-nav-go="wallet" style="cursor:pointer"><div><div class="xs mu" style="font-weight:700;text-transform:uppercase">Linked Wallets</div><div class="tgr" style="font-size:14px;font-weight:900"><span id="home-wallet-count">0</span> Active</div></div><span class="mu">→</span></div>
-        </div>
-
-        <div id="home-rewards-section" style="border-radius:16px;overflow:hidden;border:1px solid rgba(16,185,129,.35);background:var(--card)">
-          <div class="rw-hdr">
-            <div class="row"><span class="badge" style="background:rgba(255,255,255,.22);color:#fff">REWARDS &amp; TASK CENTER</span><span id="home-task-progress-text" class="xs" style="font-weight:800">0 / 9 CLAIMED</span></div>
-            <div class="row" style="margin-top:8px">
-              <div><div style="font-size:15px;font-weight:900">Earn up to ₹323 INR</div><div class="xs" style="opacity:.9">Complete tasks right here on Home</div></div>
-              <button type="button" id="home-rewards-toggle-btn" class="btn bsm shrink0" style="background:#fff;color:#047857">Show Tasks ▾</button>
-            </div>
-            <div class="pbar"><div id="home-task-progress-bar" class="pfill" style="width:0%"></div></div>
-          </div>
-          <div id="home-tasks-wrapper" class="hidden sp2" style="padding:10px;background:var(--bg)"><div id="home-tasks-list" class="sp2"></div></div>
-        </div>
-
-        <div class="car nosb">
-          <div class="slide" data-nav-go="wallet" style="background:linear-gradient(135deg,#059669,#0d9488,#065f46)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">NEWBIE BONUS</span><div style="font-size:15px;font-weight:900;margin-top:6px">Link Your Wallet &amp; Earn ₹51</div><div class="xs" style="opacity:.9;margin-top:4px">Add Paytm, PhonePe, GPay, Bank or any custom wallet.</div><div class="xs" style="display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-weight:700">Add Wallet Now →</div></div>
-          <div class="slide" data-action="scroll-rewards" style="background:linear-gradient(135deg,#f59e0b,#ea580c,#e11d48)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">TASK CENTER</span><div style="font-size:15px;font-weight:900;margin-top:6px">Claim ₹323+ INR Rewards</div><div class="xs" style="opacity:.9;margin-top:4px">Complete simple wallet binding tasks for INR bonus credit.</div><div class="xs" style="display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-weight:700">Explore Tasks →</div></div>
-          <div class="slide" data-open-modal="support-modal" style="background:linear-gradient(135deg,#2563eb,#4f46e5,#6d28d9)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">24/7 SUPPORT</span><div style="font-size:15px;font-weight:900;margin-top:6px">HK Pay Customer Service</div><div class="xs" style="opacity:.9;margin-top:4px">Need help with orders or wallet verification? Chat now.</div><div class="xs" style="display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-weight:700">Open Support →</div></div>
-        </div>
-
-        <div>
-          <div class="row" style="margin-bottom:8px"><h3 style="font-size:13.5px;font-weight:800" data-i18n="recentTx">Recent INR Transactions</h3><button type="button" id="btn-see-all-tx" class="lbtn">See all</button></div>
-          <div id="home-tx-list" class="sp2"></div>
-        </div>
-      </section>
-
-      <section id="screen-wallet" class="screen hidden sp4 fu">
-        <div class="row"><div><h2 style="font-size:18px;font-weight:900" data-i18n="walletTitle">My Wallets</h2><p class="mu">Add &amp; manage your INR payment wallets</p></div><button type="button" class="btn bp bsm shrink0" data-action="open-add-wallet">+ Add Wallet</button></div>
-        <div class="g2">
-          <div class="card-sm"><div class="xs mu" style="font-weight:700">AVAILABLE INR</div><div class="tgr" style="font-size:18px;font-weight:900;margin-top:2px">₹<span id="wallet-tab-balance">0.00</span></div></div>
-          <div class="card-sm"><div class="xs mu" style="font-weight:700">SAVED WALLETS</div><div style="font-size:18px;font-weight:900;margin-top:2px"><span id="wallet-tab-count">0</span> <span class="xs mu">Linked</span></div></div>
-        </div>
-        <button type="button" class="dash-btn" data-action="open-add-wallet"><span style="width:22px;height:22px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center">+</span>Add New Wallet (UPI / Bank / Custom)</button>
-        <div id="wallets-list" class="col"></div>
-      </section>
-
-      <section id="screen-orders" class="screen hidden sp4 fu">
-        <h2 style="font-size:18px;font-weight:900" data-i18n="ordersTitle">Orders &amp; History</h2>
-        <div class="tabs g3">
-          <button type="button" id="order-tab-active" data-order-tab="active" class="tbtn on" style="font-size:12px">Active</button>
-          <button type="button" id="order-tab-pending" data-order-tab="pending" class="tbtn" style="font-size:12px">Pending</button>
-          <button type="button" id="order-tab-processed" data-order-tab="processed" class="tbtn" style="font-size:12px">Processed</button>
-        </div>
-        <div id="order-bracket-wrap" class="flex nosb" style="overflow-x:auto;padding-bottom:2px">
-          <button type="button" class="pill on" data-bracket="all">All</button>
-          <button type="button" class="pill" data-bracket="300-700">₹300–700</button>
-          <button type="button" class="pill" data-bracket="700-1500">₹700–1.5K</button>
-          <button type="button" class="pill" data-bracket="1500-4000">₹1.5K–4K</button>
-          <button type="button" class="pill" data-bracket="4000-15000">₹4K–15K</button>
-          <button type="button" class="pill" data-bracket="15000-25000">₹15K–25K</button>
-          <button type="button" class="pill" data-bracket="25000-50000">₹25K–50K</button>
-        </div>
-        <div id="orders-list" class="col"></div>
-      </section>
-
-      <section id="screen-referral" class="screen hidden sp4 fu">
-        <div class="row"><h2 style="font-size:18px;font-weight:900">Referral Program</h2><button type="button" class="lbtn" data-nav-go="home">← Back</button></div>
-        <div style="border-radius:16px;padding:18px;background:linear-gradient(135deg,#059669,#0f766e,#0f172a);color:#fff;border:1px solid rgba(16,185,129,.35)">
-          <span class="badge" style="background:rgba(251,191,36,.2);color:#fcd34d">HK PAY PARTNER</span>
-          <h3 style="font-size:19px;font-weight:900;margin-top:8px">Invite &amp; Earn ₹51 / Friend</h3>
-          <p class="xs" style="opacity:.9;margin-top:4px">Share your personal HK Pay invite link and earn ₹51 per verified active friend.</p>
-          <div class="flex" style="margin-top:12px;background:rgba(0,0,0,.3);padding:6px;border-radius:11px;border:1px solid rgba(255,255,255,.15)">
-            <input id="ref-link-input" readonly class="mono" style="background:transparent;border:0;color:#fff;padding:4px 6px;font-size:11px"/>
-            <button type="button" id="btn-copy-ref" class="btn ba bsm shrink0">Copy</button>
-          </div>
-        </div>
-        <div class="g2">
-          <div class="card-sm"><div class="mu">Registered</div><div id="ref-stat-reg" style="font-size:20px;font-weight:900">0</div></div>
-          <div class="card-sm"><div class="mu">Completed</div><div id="ref-stat-comp" class="tgr" style="font-size:20px;font-weight:900">0</div></div>
-          <div class="card-sm row" style="grid-column:span 2"><span class="mu">Total Referral Bonus Claimed</span><span id="ref-stat-earned" class="tgd" style="font-size:20px;font-weight:900">₹0</span></div>
-        </div>
-        <button type="button" id="btn-share-ref" class="btn bo">Share Invite Link (WhatsApp / Telegram)</button>
-      </section>
-
-      <section id="screen-profile" class="screen hidden sp4 fu">
-        <div class="card flex" style="gap:12px">
-          <label class="av"><span id="profile-avatar-text">HK</span><img id="profile-avatar-img" class="hidden" alt="Avatar"/><input id="avatar-file-input" type="file" accept="image/*" class="hidden"/><span class="ed">Edit</span></label>
-          <div class="f1">
-            <div class="flex" style="gap:6px"><h2 id="profile-name" class="tr" style="font-size:15px;font-weight:900">HK User</h2><span class="badge b-gd">VIP 1</span></div>
-            <div id="profile-mobile" class="tgr xs" style="font-weight:700;margin-top:2px">+91 0000000000</div>
-            <div class="flex" style="margin-top:4px;gap:6px"><span class="mu">ID: <b id="profile-short-uid">000000</b></span><button type="button" id="btn-copy-fb-uid" class="ibtn" style="padding:3px 7px;font-size:10px">Copy UID</button></div>
-          </div>
-          <svg width="32" height="32" class="shrink0"><use href="#hk-logo"/></svg>
-        </div>
-        <div class="card-sm sp2" style="border-style:dashed;border-color:rgba(16,185,129,.45)">
-          <div class="xs mu" style="font-weight:800">YOUR FIREBASE AUTH UID (ADMIN SETUP)</div>
-          <div id="profile-fb-uid" class="uidbox" style="border:0;padding:0;background:transparent">—</div>
-        </div>
-        <div class="mlist">
-          <button type="button" id="btn-open-edit-profile" class="mitem"><span>Edit Profile (Name, Telegram)</span><span class="mu">→</span></button>
-          <button type="button" class="mitem" data-nav-go="wallet"><span>My Wallets &amp; Bank Accounts</span><span class="mu">→</span></button>
-          <button type="button" class="mitem" data-open-modal="pin-modal"><span>6-Digit App PIN Setup</span><span id="profile-pin-status" class="tgr xs" style="font-weight:700">Default: 123456</span></button>
-          <button type="button" class="mitem" data-nav-go="referral"><span>Referral Program (₹51/Friend)</span><span class="mu">→</span></button>
-          <button type="button" class="mitem" data-open-modal="privacy-modal"><span>Security &amp; Privacy</span><span class="mu">→</span></button>
-          <button type="button" class="mitem" data-open-modal="support-modal"><span>Customer Support (24/7)</span><span class="tgr xs" style="font-weight:700">Live Chat</span></button>
-          <button type="button" class="mitem" data-action="open-install-guide" style="background:rgba(16,185,129,.07)"><span class="tgr" style="font-weight:800">⬇ Install HK Pay Mobile App</span><span class="badge b-gr">Android / iOS</span></button>
-        </div>
-        <button type="button" id="btn-logout" class="btn br">Logout</button>
-      </section>
-
-      <section id="screen-admin" class="screen hidden sp4 fu">
-        <div class="row">
-          <div><h2 class="tgd" style="font-size:18px;font-weight:900">HK Pay Admin Panel</h2><p class="mu">Firestore UID Secured · Real-time Controls</p></div>
-          <div class="flex" style="gap:6px"><button type="button" id="btn-admin-refresh" class="ibtn">↻</button><button type="button" id="btn-admin-exit" class="ibtn">Exit</button></div>
-        </div>
-        <div id="admin-err-box" class="hidden card-sm ter" style="border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.12);font-size:11.5px;line-height:1.45"></div>
-        <div class="sp2"><div class="row"><span class="sec-h ter">1. Payment &amp; Task Proof Check</span><span id="admin-pending-ord-count" class="badge b-er">0 Pending</span></div><div id="admin-orders-verify-list" class="sp2"></div></div>
-        <div class="card sp2" style="border-color:rgba(16,185,129,.35)">
-          <span class="sec-h tgr">2. Give New Order to Users</span>
-          <form id="form-admin-order" class="sp2">
-            <div class="g2">
-              <div><label class="lbl" for="admin-ord-amount">Amount (₹)</label><input id="admin-ord-amount" type="number" min="100" required placeholder="e.g. 2500"/></div>
-              <div><label class="lbl" for="admin-ord-bonus">User Bonus (₹)</label><input id="admin-ord-bonus" type="number" min="0" step="0.01" required placeholder="Auto"/></div>
-            </div>
-            <div class="g2">
-              <select id="admin-ord-method"><option>UPI</option><option>Paytm</option><option>PhonePe</option><option>IMPS / Bank</option></select>
-              <button type="submit" id="btn-admin-publish" class="btn bg" style="padding:10px">+ Publish Order</button>
-            </div>
-          </form>
-        </div>
-        <div class="sp2"><span class="sec-h mu">3. Control Live Orders (On / Off)</span><div id="admin-manage-orders-list" class="sp2"></div></div>
-        <div class="card sp2" style="border-color:rgba(245,158,11,.35)">
-          <span class="sec-h tgd">4. Credit / Debit User INR Balance</span>
-          <form id="form-admin-adjust" class="sp2">
-            <select id="admin-adj-user" required><option value="">Select User...</option></select>
-            <div class="g2">
-              <select id="admin-adj-type"><option value="credit">+ Credit INR (₹)</option><option value="debit">- Debit INR (₹)</option></select>
-              <input id="admin-adj-amount" type="number" min="1" step="0.01" required placeholder="Amount (₹)"/>
-            </div>
-            <input id="admin-adj-reason" type="text" required placeholder="Reason (e.g. Deposit Bonus)"/>
-            <button type="submit" id="btn-admin-adjust" class="btn ba">Apply Balance Update</button>
-          </form>
-        </div>
-        <div class="sp2"><span class="sec-h mu">5. Pending Wallet Requests</span><div id="admin-wallets-list" class="sp2"></div></div>
-        <div class="sp2"><span class="sec-h mu">6. Registered Users</span><div id="admin-users-list" class="sp2"></div></div>
-        <div class="card sp2" style="border-color:rgba(14,165,233,.35)">
-          <span class="sec-h tsk">7. Telegram Support Handle</span>
-          <form id="form-admin-tg" class="flex"><input id="admin-tg-handle" class="mono f1" type="text" required placeholder="HKPay_Support"/><button type="submit" class="btn bsk bsm shrink0" style="padding:10px 14px">Save</button></form>
-        </div>
-        <div class="card sp2" style="border-color:rgba(244,63,94,.35)">
-          <span class="sec-h ter">8. Admin Security (Firebase UID)</span>
-          <p class="mu">Hardcoded password hata diya gaya hai. Sirf niche wala UID Firestore Rules mein set karne par Admin access milega:</p>
-          <div id="admin-uid-box" class="uidbox">—</div>
-          <button type="button" id="btn-admin-copy-uid" class="btn bo bsm">Copy Admin UID</button>
-        </div>
-      </section>
-    </main>
-
-    <button type="button" id="telegram-fab" class="fab hidden" data-open-modal="telegram-modal" aria-label="Telegram Support"><span class="ring"></span><svg width="26" height="26" style="position:relative;z-index:2;margin-left:-2px"><use href="#tg-ico"/></svg></button>
-
-    <nav class="bnav">
-      <button type="button" class="nbtn on" data-nav="home"><span style="font-size:18px;line-height:1">🏠</span><span data-i18n="navHome">Home</span></button>
-      <button type="button" class="nbtn" data-nav="orders"><span style="font-size:18px;line-height:1">📦</span><span data-i18n="navOrders">Orders</span></button>
-      <button type="button" class="nbtn" data-nav="wallet"><span class="nplus" style="font-size:22px;font-weight:900">+</span><span data-i18n="navWallet">Wallet</span></button>
-      <button type="button" class="nbtn" data-nav="profile"><span style="font-size:18px;line-height:1">👤</span><span data-i18n="navProfile">Profile</span></button>
-    </nav>
-  </div>
-
-  <div id="add-wallet-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row"><div><h3 style="font-size:16px;font-weight:900">Add New Wallet</h3><p class="mu">Link UPI, Bank, or any Custom Wallet</p></div><button type="button" class="xbtn" data-close-modal="add-wallet-modal">✕</button></div>
-      <form id="form-add-wallet" class="sp2">
-        <div><label class="lbl" for="w-type">Wallet Type</label><select id="w-type"><option>Paytm</option><option>PhonePe</option><option>Google Pay</option><option>Amazon Pay</option><option>MobiKwik</option><option>Freecharge</option><option>Navi UPI</option><option>Bank Account</option><option>Custom Wallet</option></select></div>
-        <div id="w-custom-wrap" class="hidden"><label class="lbl" for="w-custom-name">Custom Wallet Name</label><input id="w-custom-name" type="text" placeholder="e.g. Airtel Payments Bank, FamPay..."/></div>
-        <div><label class="lbl" for="w-holder">Account Holder Name</label><input id="w-holder" type="text" required placeholder="Full name on account"/></div>
-        <div id="w-upi-wrap"><label class="lbl" for="w-identifier">UPI ID / Wallet Number</label><input id="w-identifier" class="mono" type="text" required placeholder="e.g. name@paytm or 9876543210"/></div>
-        <div id="w-bank-wrap" class="hidden sp2">
-          <div><label class="lbl" for="w-bank-name">Bank Name</label><input id="w-bank-name" type="text" placeholder="e.g. SBI, HDFC"/></div>
-          <div><label class="lbl" for="w-bank-acc">Account Number</label><input id="w-bank-acc" class="mono" type="text" inputmode="numeric" placeholder="Enter account number"/></div>
-          <div><label class="lbl" for="w-bank-ifsc">IFSC Code</label><input id="w-bank-ifsc" class="mono" type="text" placeholder="e.g. SBIN0001234" style="text-transform:uppercase"/></div>
-        </div>
-        <div><label class="lbl" for="w-note">Short Note (Optional)</label><input id="w-note" type="text" placeholder="e.g. Primary UPI"/></div>
-        <div><label class="lbl" for="w-pin">6-Digit App PIN (Default: 123456)</label><input id="w-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter 6-digit PIN" style="text-align:center;letter-spacing:4px"/></div>
-        <button type="submit" id="btn-save-wallet" class="btn bp">Save Wallet to HK Pay</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="forgot-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row"><h3 style="font-size:16px;font-weight:900">Reset Password via OTP</h3><button type="button" class="xbtn" data-close-modal="forgot-modal">✕</button></div>
-      <form id="form-forgot" class="sp2">
-        <div class="flex"><input id="reset-mobile" class="f1" type="tel" maxlength="10" inputmode="numeric" required placeholder="Registered 10-digit mobile"/><button type="button" id="reset-send-otp-btn" class="btn bg bsm shrink0" style="padding:10px 12px">Send OTP</button></div>
-        <div id="recaptcha-forgot" class="rcap"></div>
-        <div id="reset-otp-timer-badge" class="hidden tgd mono xs" style="text-align:center;font-weight:800">Resend in 30s</div>
-        <input id="reset-otp" class="mono" type="text" maxlength="6" inputmode="numeric" required placeholder="Enter 6-digit OTP" style="text-align:center;letter-spacing:4px"/>
-        <input id="reset-new-pass" type="password" minlength="6" required placeholder="New Password (min 6 chars)"/>
-        <button type="submit" id="btn-reset-submit" class="btn bg">Verify OTP &amp; Update Password</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="telegram-modal" class="mbg hidden">
-    <div class="mod col fu" style="text-align:center;border-color:rgba(14,165,233,.4)">
-      <div style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;display:grid;place-items:center"><svg width="30" height="30" style="margin-left:-2px"><use href="#tg-ico"/></svg></div>
-      <div><h3 style="font-size:16px;font-weight:900">HK Pay Telegram Support</h3><p class="mu" style="margin-top:4px">24/7 Official Support for Wallets &amp; INR Orders</p><div id="tg-modal-handle" class="badge b-sk mono" style="margin-top:10px;padding:6px 12px;font-size:12px">@HKPay_Support</div></div>
-      <div class="g2"><button type="button" id="btn-copy-tg" class="btn bsec">Copy Username</button><a id="tg-modal-link" href="https://t.me/HKPay_Support" target="_blank" rel="noopener noreferrer" class="btn bsk">Open Telegram</a></div>
-      <button type="button" class="lbtn mu" data-close-modal="telegram-modal">Close</button>
-    </div>
-  </div>
-
-  <div id="confirm-delete-modal" class="mbg hidden">
-    <div class="mod col fu" style="max-width:300px;text-align:center">
-      <h3 style="font-size:15px;font-weight:900">Delete Wallet?</h3>
-      <p class="mu">Are you sure you want to remove this wallet from HK Pay?</p>
-      <div class="g2"><button type="button" class="btn bsec" data-close-modal="confirm-delete-modal">Cancel</button><button type="button" id="btn-confirm-del-wallet" class="btn" style="background:var(--er);color:#fff">Delete</button></div>
-    </div>
-  </div>
-
-  <div id="security-modal" class="mbg hidden">
-    <div class="mod col fu" style="text-align:center">
-      <div style="width:48px;height:48px;margin:0 auto;border-radius:14px;background:rgba(245,158,11,.15);color:#f59e0b;display:grid;place-items:center;font-size:24px">⚠️</div>
-      <h3 style="font-size:16px;font-weight:900">Security Alert</h3>
-      <p class="mu" style="line-height:1.5"><b>Never share OTP, password, UPI PIN, ATM PIN or CVV</b> with anyone. HK Pay staff never asks for your credentials.</p>
-      <div class="g2"><button type="button" id="btn-sec-ok" class="btn bg">I Understand</button><button type="button" id="btn-sec-today" class="btn bsec">Don't show today</button></div>
-    </div>
-  </div>
-
-  <div id="notifications-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row"><h3 style="font-size:16px;font-weight:900">Notifications</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
-      <div class="card-sm" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25)"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay!</div><p class="mu" style="margin-top:3px">Add your first INR wallet from the center "+" tab to unlock rewards.</p></div>
-      <div class="card-sm" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25)"><div class="tgd" style="font-size:12px;font-weight:800">3.9% + ₹6 INR Bonus Live</div><p class="mu" style="margin-top:3px">Process active INR orders using your linked wallet to earn extra bonus.</p></div>
-    </div>
-  </div>
-
-  <div id="privacy-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <h3 style="font-size:16px;font-weight:900">HK Pay Privacy &amp; Security</h3>
-      <p class="mu" style="line-height:1.55">HK Pay is a 100% INR wallet &amp; rewards app powered by Firebase Authentication and Cloud Firestore. Your login credentials are protected by Firebase, and your wallets, orders, and balances sync in the cloud.</p>
-      <button type="button" class="btn bsec" data-close-modal="privacy-modal">Close</button>
-    </div>
-  </div>
-
-  <div id="edit-profile-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row"><h3 style="font-size:16px;font-weight:900">Edit Profile</h3><button type="button" class="xbtn" data-close-modal="edit-profile-modal">✕</button></div>
-      <form id="form-edit-profile" class="sp2">
-        <div><label class="lbl" for="edit-name">Display Name</label><input id="edit-name" type="text" required/></div>
-        <div><label class="lbl" for="edit-telegram">Telegram Username (Optional)</label><input id="edit-telegram" type="text" placeholder="@username"/></div>
-        <button type="submit" class="btn bg">Save Changes</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="pin-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row"><h3 style="font-size:16px;font-weight:900">Set 6-Digit App PIN</h3><button type="button" class="xbtn" data-close-modal="pin-modal">✕</button></div>
-      <form id="form-pin" class="sp2">
-        <input id="new-app-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter new 6-digit PIN" style="text-align:center;letter-spacing:4px"/>
-        <button type="submit" class="btn bg">Update App PIN</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="support-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row" style="padding-bottom:8px;border-bottom:1px solid var(--bd)"><div><h3 style="font-size:14px;font-weight:900">HK Pay Customer Support</h3><p class="xs tgr" style="font-weight:700">● Online · 24/7 Assistance</p></div><button type="button" class="xbtn" data-close-modal="support-modal">✕</button></div>
-      <div id="support-messages" class="chatbox"><div class="cb cb-in">Hello! Welcome to HK Pay Support. How can we help you today?</div></div>
-      <form id="form-support" class="flex"><input id="support-input" class="f1" type="text" placeholder="Type your message..."/><button type="submit" class="btn bg bsm shrink0" style="padding:10px 14px">Send</button></form>
-    </div>
-  </div>
-
-  <div id="submit-proof-modal" class="mbg hidden">
-    <div class="mod col fu">
-      <div class="row"><div><h3 style="font-size:16px;font-weight:900">Submit Payment Proof</h3><p id="proof-modal-subtitle" class="mu">Order #HK-0000</p></div><button type="button" class="xbtn" data-close-modal="submit-proof-modal">✕</button></div>
-      <form id="form-proof" class="sp2">
-        <div><label class="lbl" for="proof-utr-input">12-Digit UTR / UPI Ref Number</label><input id="proof-utr-input" class="mono" type="text" maxlength="20" minlength="8" required placeholder="e.g. 435198274610"/></div>
-        <div><label class="lbl" for="proof-file-input">Upload Payment Screenshot</label><input id="proof-file-input" type="file" accept="image/*"/><img id="proof-file-preview" class="hidden" style="margin-top:8px;max-height:140px;width:100%;object-fit:contain;border-radius:10px;border:1px solid var(--bd);background:#000" alt="Preview"/></div>
-        <p class="xs" style="padding:9px;border-radius:10px;background:rgba(245,158,11,.12);color:#d97706">Fake UTR ya edited screenshot upload karne par order reject kar diya jayega. Admin verification ke baad bonus credit hoga.</p>
-        <button type="submit" id="btn-proof-submit" class="btn bp">Send Proof to Admin Panel</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="proof-preview-modal" class="mbg hidden">
-    <div class="mod col fu" style="text-align:center">
-      <div class="row"><h3 style="font-size:14px;font-weight:900">Payment Screenshot</h3><button type="button" class="xbtn" data-close-modal="proof-preview-modal">✕</button></div>
-      <img id="admin-lightbox-img" src="" alt="Proof" style="width:100%;max-height:65vh;object-fit:contain;border-radius:12px;background:#000"/>
-    </div>
-  </div>
-
-  <div id="install-modal" class="mbg hidden">
-    <div class="mod col fu" style="border-color:rgba(16,185,129,.4)">
-      <div class="row"><div class="flex"><svg width="36" height="36"><use href="#hk-logo"/></svg><div><h3 style="font-size:16px;font-weight:900">Install HK Pay App</h3><p class="mu">APK Download ya Home Screen Add</p></div></div><button type="button" class="xbtn" data-close-modal="install-modal">✕</button></div>
-      <button type="button" id="btn-modal-apk" class="btn bo">⬇ Download HK-Pay.apk</button>
-      <button type="button" id="native-install-btn" class="hidden btn bp">Install Web App (1-Tap)</button>
-      <div class="card-sm" style="background:var(--in)"><div class="tgr xs" style="font-weight:800">🤖 Android (Chrome)</div><p class="mu" style="margin-top:4px;line-height:1.45">1. Top-right <b>⋮ (3 dots)</b> tap karein.<br/>2. <b>"Install app"</b> ya <b>"Add to Home screen"</b> chunein.</p></div>
-      <div class="card-sm" style="background:var(--in)"><div class="tgd xs" style="font-weight:800">🍎 iPhone (Safari)</div><p class="mu" style="margin-top:4px;line-height:1.45">1. Neeche <b>Share (⬆️)</b> icon tap karein.<br/>2. <b>"Add to Home Screen"</b> par click karke Add dabayein.</p></div>
-      <button type="button" class="btn bsec" data-close-modal="install-modal">Got It</button>
-    </div>
-  </div>
-
-  <div id="toast-container" class="toast-w"></div>
+<div id="auth-screen" class="auth-p">
+<div>
+<div class="row" style="margin-bottom:20px">
+<div class="brand" data-logo-tap="1">
+<svg width="42" height="42"><use href="#hk-logo"/></svg>
+<div><div class="btitle" style="font-size:20px">HK Pay</div><div class="bsub">PAY · MANAGE · GROW</div></div>
 </div>
-
+<div class="flex">
+<button type="button" class="ibtn" data-action="toggle-lang"><span class="lang-badge">EN</span></button>
+<button type="button" class="ibtn" data-action="toggle-theme" aria-label="Theme">☀️</button>
+</div>
+</div>
+<div class="row" style="margin-bottom:16px;padding:11px 12px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);font-size:11.5px;color:#059669">
+<span>New to <b>HK Pay</b>? Register with your 10-digit mobile!</span>
+<button type="button" id="banner-go-register" class="btn bg bsm shrink0">Register</button>
+</div>
+<div class="tabs g2" style="margin-bottom:16px">
+<button type="button" id="auth-tab-login" class="tbtn on" data-i18n="loginTab">Login</button>
+<button type="button" id="auth-tab-register" class="tbtn" data-i18n="registerTab">Register</button>
+</div>
+<form id="login-form" class="col fu">
+<div>
+<label class="lbl" for="login-mobile">Mobile Number</label>
+<div class="irow"><span class="pfx">+91</span><input id="login-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="Enter 10-digit mobile number"/></div>
+</div>
+<div>
+<div class="row" style="margin-bottom:5px"><label class="lbl" for="login-password" style="margin:0">Password</label><button type="button" class="lbtn" data-open-modal="forgot-modal">Forgot Password?</button></div>
+<input id="login-password" type="password" required placeholder="Enter your password"/>
+</div>
+<label class="chk"><input id="login-remember" type="checkbox" checked/><span>Remember mobile number</span></label>
+<label class="chk"><input id="login-privacy" type="checkbox" required checked/><span>I agree to the <button type="button" class="lbtn" data-open-modal="privacy-modal" style="text-decoration:underline">Privacy Policy</button></span></label>
+<button type="submit" id="btn-login" class="btn bp">Login to HK Pay</button>
+<button type="button" class="btn bo" data-action="download-app">⬇ Download HK Pay App</button>
+</form>
+<form id="register-form" class="hidden col fu">
+<div><label class="lbl" for="reg-name">Full Name</label><input id="reg-name" type="text" required placeholder="e.g. Rahul Kumar"/></div>
+<div>
+<label class="lbl" for="reg-mobile">Mobile Number (10 digits)</label>
+<div class="flex"><div class="irow f1"><span class="pfx">+91</span><input id="reg-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210"/></div><button type="button" id="reg-send-otp-btn" class="btn bg bsm shrink0" style="padding:11px 12px">Send OTP</button></div>
+<div id="recaptcha-reg" class="rcap"></div>
+</div>
+<div id="reg-otp-wrap" class="hidden otpbox sp2">
+<div class="row"><label class="lbl tgr" for="reg-otp-input" style="margin:0">Enter 6-Digit OTP</label><span id="reg-otp-timer-badge" class="badge b-gd mono">Resend in 30s</span><span id="reg-otp-verified-badge" class="hidden badge b-gr">OTP Verified ✓</span></div>
+<div class="flex"><input id="reg-otp-input" class="mono" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="text-align:center;letter-spacing:4px;font-weight:800"/><button type="button" id="reg-verify-otp-btn" class="btn ba bsm shrink0" style="padding:10px 12px">Verify OTP</button></div>
+</div>
+<div><label class="lbl" for="reg-password">Password (Min 6 characters)</label><input id="reg-password" type="password" minlength="6" required placeholder="Create strong password"/></div>
+<div><label class="lbl" for="reg-confirm">Confirm Password</label><input id="reg-confirm" type="password" minlength="6" required placeholder="Re-enter password"/></div>
+<label class="chk"><input id="reg-privacy" type="checkbox" required checked/><span>I agree to the <button type="button" class="lbtn" data-open-modal="privacy-modal" style="text-decoration:underline">Privacy Policy</button></span></label>
+<button type="submit" id="btn-reg-submit" class="btn bp">Create HK Pay Account</button>
+<p class="mu" style="text-align:center">Spark free plan par Firebase test number (e.g. 7061815176 / 123456) use karein.</p>
+</form>
+</div>
+<p class="mu" style="text-align:center;margin-top:20px">HK Pay · 100% INR Wallet &amp; Rewards · Secured by Firebase Cloud.</p>
+</div>
+<div id="main-app" class="hidden" style="display:flex;flex-direction:column;min-height:100vh">
+<header class="hdr">
+<div class="brand" data-logo-tap="1">
+<svg width="32" height="32"><use href="#hk-logo"/></svg>
+<div><div class="btitle">HK Pay</div><div class="bsub">PAY · MANAGE · GROW</div></div>
+</div>
+<div class="flex" style="gap:6px">
+<button type="button" id="btn-sync-app" class="ibtn" title="Sync">↻</button>
+<button type="button" class="ibtn" data-action="toggle-lang"><span class="lang-badge">EN</span></button>
+<button type="button" class="ibtn" data-action="toggle-theme" aria-label="Theme">☀️</button>
+<button type="button" class="ibtn" data-open-modal="notifications-modal" aria-label="Notifications">🔔<span class="dot"></span></button>
+</div>
+</header>
+<div id="temp-notice-banner" class="notice row">
+<div><b>Temporary Account Notice:</b> Link your Wallet within <span id="countdown-timer" class="mono" style="font-weight:800">00d : 00h : 06m : 00s</span></div>
+<button type="button" id="btn-dismiss-notice" class="xbtn" style="color:inherit">✕</button>
+</div>
+<main class="main">
+<section id="screen-home" class="screen sp4 fu">
+<div class="bal">
+<div class="row" style="margin-bottom:4px">
+<div class="flex"><svg width="26" height="26"><use href="#hk-logo"/></svg><span class="xs" style="color:#cbd5e1;font-weight:600" data-i18n="availBalance">Available Balance</span></div>
+<span class="badge b-vip">★ VIP 1</span>
+</div>
+<div class="bal-amt">₹<span id="home-balance">0.00</span></div>
+<div class="row" style="font-size:11px;color:#94a3b8;margin-bottom:12px">
+<div class="tr">ID: <b id="home-uid" style="color:#e2e8f0">000000</b> · <span id="home-mobile" style="color:#34d399;font-weight:600">+91 0000000000</span></div>
+<button type="button" data-action="open-add-wallet" class="shrink0" style="padding:5px 9px;border-radius:8px;background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer">+ Add Wallet</button>
+</div>
+<div class="g4" style="padding-top:11px;border-top:1px solid rgba(255,255,255,.1)">
+<button type="button" class="qa" data-nav-go="wallet"><span class="qa-i" style="background:rgba(16,185,129,.2);color:#34d399">💳</span><span data-i18n="qaWallet">My Wallets</span></button>
+<button type="button" class="qa" data-nav-go="orders"><span class="qa-i" style="background:rgba(59,130,246,.2);color:#60a5fa">📦</span><span data-i18n="qaOrders">Orders</span></button>
+<button type="button" class="qa" data-action="scroll-rewards"><span class="qa-i" style="background:rgba(245,158,11,.2);color:#fbbf24">🎁</span><span data-i18n="qaTasks">Rewards</span></button>
+<button type="button" class="qa" data-nav-go="referral"><span class="qa-i" style="background:rgba(168,85,247,.2);color:#c084fc">👥</span><span data-i18n="qaRefer">Refer</span></button>
+</div>
+</div>
+<div class="g2">
+<div class="card-sm row"><div><div class="xs mu" style="font-weight:700;text-transform:uppercase" data-i18n="inrBonus">INR Bonus Rate</div><div class="tgd" style="font-size:14px;font-weight:900">3.9% + ₹6</div></div><span class="badge b-gd">HOT</span></div>
+<div class="card-sm row" data-nav-go="wallet" style="cursor:pointer"><div><div class="xs mu" style="font-weight:700;text-transform:uppercase">Linked Wallets</div><div class="tgr" style="font-size:14px;font-weight:900"><span id="home-wallet-count">0</span> Active</div></div><span class="mu">→</span></div>
+</div>
+<div id="home-rewards-section" style="border-radius:16px;overflow:hidden;border:1px solid rgba(16,185,129,.35);background:var(--card)">
+<div class="rw-hdr">
+<div class="row"><span class="badge" style="background:rgba(255,255,255,.22);color:#fff">REWARDS &amp; TASK CENTER</span><span id="home-task-progress-text" class="xs" style="font-weight:800">0 / 9 CLAIMED</span></div>
+<div class="row" style="margin-top:8px">
+<div><div style="font-size:15px;font-weight:900">Earn up to ₹323 INR</div><div class="xs" style="opacity:.9">Complete tasks right here on Home</div></div>
+<button type="button" id="home-rewards-toggle-btn" class="btn bsm shrink0" style="background:#fff;color:#047857">Show Tasks ▾</button>
+</div>
+<div class="pbar"><div id="home-task-progress-bar" class="pfill" style="width:0%"></div></div>
+</div>
+<div id="home-tasks-wrapper" class="hidden sp2" style="padding:10px;background:var(--bg)"><div id="home-tasks-list" class="sp2"></div></div>
+</div>
+<div class="car nosb">
+<div class="slide" data-nav-go="wallet" style="background:linear-gradient(135deg,#059669,#0d9488,#065f46)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">NEWBIE BONUS</span><div style="font-size:15px;font-weight:900;margin-top:6px">Link Your Wallet &amp; Earn ₹51</div><div class="xs" style="opacity:.9;margin-top:4px">Add Paytm, PhonePe, GPay, Bank or any custom wallet.</div><div class="xs" style="display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-weight:700">Add Wallet Now →</div></div>
+<div class="slide" data-action="scroll-rewards" style="background:linear-gradient(135deg,#f59e0b,#ea580c,#e11d48)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">TASK CENTER</span><div style="font-size:15px;font-weight:900;margin-top:6px">Claim ₹323+ INR Rewards</div><div class="xs" style="opacity:.9;margin-top:4px">Complete simple wallet binding tasks for INR bonus credit.</div><div class="xs" style="display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-weight:700">Explore Tasks →</div></div>
+<div class="slide" data-open-modal="support-modal" style="background:linear-gradient(135deg,#2563eb,#4f46e5,#6d28d9)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">24/7 SUPPORT</span><div style="font-size:15px;font-weight:900;margin-top:6px">HK Pay Customer Service</div><div class="xs" style="opacity:.9;margin-top:4px">Need help with orders or wallet verification? Chat now.</div><div class="xs" style="display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:8px;font-weight:700">Open Support →</div></div>
+</div>
+<div>
+<div class="row" style="margin-bottom:8px"><h3 style="font-size:13.5px;font-weight:800" data-i18n="recentTx">Recent INR Transactions</h3><button type="button" id="btn-see-all-tx" class="lbtn">See all</button></div>
+<div id="home-tx-list" class="sp2"></div>
+</div>
+</section>
+<section id="screen-wallet" class="screen hidden sp4 fu">
+<div class="row"><div><h2 style="font-size:18px;font-weight:900" data-i18n="walletTitle">My Wallets</h2><p class="mu">Add &amp; manage your INR payment wallets</p></div><button type="button" class="btn bp bsm shrink0" data-action="open-add-wallet">+ Add Wallet</button></div>
+<div class="g2">
+<div class="card-sm"><div class="xs mu" style="font-weight:700">AVAILABLE INR</div><div class="tgr" style="font-size:18px;font-weight:900;margin-top:2px">₹<span id="wallet-tab-balance">0.00</span></div></div>
+<div class="card-sm"><div class="xs mu" style="font-weight:700">SAVED WALLETS</div><div style="font-size:18px;font-weight:900;margin-top:2px"><span id="wallet-tab-count">0</span> <span class="xs mu">Linked</span></div></div>
+</div>
+<button type="button" class="dash-btn" data-action="open-add-wallet"><span style="width:22px;height:22px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center">+</span>Add New Wallet (UPI / Bank / Custom)</button>
+<div id="wallets-list" class="col"></div>
+</section>
+<section id="screen-orders" class="screen hidden sp4 fu">
+<h2 style="font-size:18px;font-weight:900" data-i18n="ordersTitle">Orders &amp; History</h2>
+<div class="tabs g3">
+<button type="button" id="order-tab-active" data-order-tab="active" class="tbtn on" style="font-size:12px">Active</button>
+<button type="button" id="order-tab-pending" data-order-tab="pending" class="tbtn" style="font-size:12px">Pending</button>
+<button type="button" id="order-tab-processed" data-order-tab="processed" class="tbtn" style="font-size:12px">Processed</button>
+</div>
+<div id="order-bracket-wrap" class="flex nosb" style="overflow-x:auto;padding-bottom:2px">
+<button type="button" class="pill on" data-bracket="all">All</button>
+<button type="button" class="pill" data-bracket="300-700">₹300–700</button>
+<button type="button" class="pill" data-bracket="700-1500">₹700–1.5K</button>
+<button type="button" class="pill" data-bracket="1500-4000">₹1.5K–4K</button>
+<button type="button" class="pill" data-bracket="4000-15000">₹4K–15K</button>
+<button type="button" class="pill" data-bracket="15000-25000">₹15K–25K</button>
+<button type="button" class="pill" data-bracket="25000-50000">₹25K–50K</button>
+</div>
+<div id="orders-list" class="col"></div>
+</section>
+<section id="screen-referral" class="screen hidden sp4 fu">
+<div class="row"><h2 style="font-size:18px;font-weight:900">Referral Program</h2><button type="button" class="lbtn" data-nav-go="home">← Back</button></div>
+<div style="border-radius:16px;padding:18px;background:linear-gradient(135deg,#059669,#0f766e,#0f172a);color:#fff;border:1px solid rgba(16,185,129,.35)">
+<span class="badge" style="background:rgba(251,191,36,.2);color:#fcd34d">HK PAY PARTNER</span>
+<h3 style="font-size:19px;font-weight:900;margin-top:8px">Invite &amp; Earn ₹51 / Friend</h3>
+<p class="xs" style="opacity:.9;margin-top:4px">Share your personal HK Pay invite link and earn ₹51 per verified active friend.</p>
+<div class="flex" style="margin-top:12px;background:rgba(0,0,0,.3);padding:6px;border-radius:11px;border:1px solid rgba(255,255,255,.15)">
+<input id="ref-link-input" readonly class="mono" style="background:transparent;border:0;color:#fff;padding:4px 6px;font-size:11px"/>
+<button type="button" id="btn-copy-ref" class="btn ba bsm shrink0">Copy</button>
+</div>
+</div>
+<div class="g2">
+<div class="card-sm"><div class="mu">Registered</div><div id="ref-stat-reg" style="font-size:20px;font-weight:900">0</div></div>
+<div class="card-sm"><div class="mu">Completed</div><div id="ref-stat-comp" class="tgr" style="font-size:20px;font-weight:900">0</div></div>
+<div class="card-sm row" style="grid-column:span 2"><span class="mu">Total Referral Bonus Claimed</span><span id="ref-stat-earned" class="tgd" style="font-size:20px;font-weight:900">₹0</span></div>
+</div>
+<button type="button" id="btn-share-ref" class="btn bo">Share Invite Link (WhatsApp / Telegram)</button>
+</section>
+<section id="screen-profile" class="screen hidden sp4 fu">
+<div class="card flex" style="gap:12px">
+<label class="av"><span id="profile-avatar-text">HK</span><img id="profile-avatar-img" class="hidden" alt="Avatar"/><input id="avatar-file-input" type="file" accept="image/*" class="hidden"/><span class="ed">Edit</span></label>
+<div class="f1">
+<div class="flex" style="gap:6px"><h2 id="profile-name" class="tr" style="font-size:15px;font-weight:900">HK User</h2><span class="badge b-gd">VIP 1</span></div>
+<div id="profile-mobile" class="tgr xs" style="font-weight:700;margin-top:2px">+91 0000000000</div>
+<div class="flex" style="margin-top:4px;gap:6px"><span class="mu">ID: <b id="profile-short-uid">000000</b></span><button type="button" id="btn-copy-fb-uid" class="ibtn" style="padding:3px 7px;font-size:10px">Copy UID</button></div>
+</div>
+<svg width="32" height="32" class="shrink0"><use href="#hk-logo"/></svg>
+</div>
+<div class="card-sm sp2" style="border-style:dashed;border-color:rgba(16,185,129,.45)">
+<div class="xs mu" style="font-weight:800">YOUR FIREBASE AUTH UID (ADMIN SETUP)</div>
+<div id="profile-fb-uid" class="uidbox" style="border:0;padding:0;background:transparent">—</div>
+</div>
+<div class="mlist">
+<button type="button" id="btn-open-edit-profile" class="mitem"><span>Edit Profile (Name, Telegram)</span><span class="mu">→</span></button>
+<button type="button" class="mitem" data-nav-go="wallet"><span>My Wallets &amp; Bank Accounts</span><span class="mu">→</span></button>
+<button type="button" class="mitem" data-open-modal="pin-modal"><span>6-Digit App PIN Setup</span><span id="profile-pin-status" class="tgr xs" style="font-weight:700">Default: 123456</span></button>
+<button type="button" class="mitem" data-nav-go="referral"><span>Referral Program (₹51/Friend)</span><span class="mu">→</span></button>
+<button type="button" class="mitem" data-open-modal="privacy-modal"><span>Security &amp; Privacy</span><span class="mu">→</span></button>
+<button type="button" class="mitem" data-open-modal="support-modal"><span>Customer Support (24/7)</span><span class="tgr xs" style="font-weight:700">Live Chat</span></button>
+<button type="button" class="mitem" data-action="open-install-guide" style="background:rgba(16,185,129,.07)"><span class="tgr" style="font-weight:800">⬇ Install HK Pay Mobile App</span><span class="badge b-gr">Android / iOS</span></button>
+</div>
+<button type="button" id="btn-logout" class="btn br">Logout</button>
+</section>
+<section id="screen-admin" class="screen hidden sp4 fu">
+<div class="row">
+<div><h2 class="tgd" style="font-size:18px;font-weight:900">HK Pay Admin Panel</h2><p class="mu">Firestore UID Secured · Real-time Controls</p></div>
+<div class="flex" style="gap:6px"><button type="button" id="btn-admin-refresh" class="ibtn">↻</button><button type="button" id="btn-admin-exit" class="ibtn">Exit</button></div>
+</div>
+<div id="admin-err-box" class="hidden card-sm ter" style="border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.12);font-size:11.5px;line-height:1.45"></div>
+<div class="sp2"><div class="row"><span class="sec-h ter">1. Payment &amp; Task Proof Check</span><span id="admin-pending-ord-count" class="badge b-er">0 Pending</span></div><div id="admin-orders-verify-list" class="sp2"></div></div>
+<div class="card sp2" style="border-color:rgba(16,185,129,.35)">
+<span class="sec-h tgr">2. Give New Order to Users</span>
+<form id="form-admin-order" class="sp2">
+<div class="g2">
+<div><label class="lbl" for="admin-ord-amount">Amount (₹)</label><input id="admin-ord-amount" type="number" min="100" required placeholder="e.g. 2500"/></div>
+<div><label class="lbl" for="admin-ord-bonus">User Bonus (₹)</label><input id="admin-ord-bonus" type="number" min="0" step="0.01" required placeholder="Auto"/></div>
+</div>
+<div class="g2">
+<select id="admin-ord-method"><option>UPI</option><option>Paytm</option><option>PhonePe</option><option>IMPS / Bank</option></select>
+<button type="submit" id="btn-admin-publish" class="btn bg" style="padding:10px">+ Publish Order</button>
+</div>
+</form>
+</div>
+<div class="sp2"><span class="sec-h mu">3. Control Live Orders (On / Off)</span><div id="admin-manage-orders-list" class="sp2"></div></div>
+<div class="card sp2" style="border-color:rgba(245,158,11,.35)">
+<span class="sec-h tgd">4. Credit / Debit User INR Balance</span>
+<form id="form-admin-adjust" class="sp2">
+<select id="admin-adj-user" required><option value="">Select User...</option></select>
+<div class="g2">
+<select id="admin-adj-type"><option value="credit">+ Credit INR (₹)</option><option value="debit">- Debit INR (₹)</option></select>
+<input id="admin-adj-amount" type="number" min="1" step="0.01" required placeholder="Amount (₹)"/>
+</div>
+<input id="admin-adj-reason" type="text" required placeholder="Reason (e.g. Deposit Bonus)"/>
+<button type="submit" id="btn-admin-adjust" class="btn ba">Apply Balance Update</button>
+</form>
+</div>
+<div class="sp2"><span class="sec-h mu">5. Pending Wallet Requests</span><div id="admin-wallets-list" class="sp2"></div></div>
+<div class="sp2"><span class="sec-h mu">6. Registered Users</span><div id="admin-users-list" class="sp2"></div></div>
+<div class="card sp2" style="border-color:rgba(14,165,233,.35)">
+<span class="sec-h tsk">7. Telegram Support Handle</span>
+<form id="form-admin-tg" class="flex"><input id="admin-tg-handle" class="mono f1" type="text" required placeholder="HKPay_Support"/><button type="submit" class="btn bsk bsm shrink0" style="padding:10px 14px">Save</button></form>
+</div>
+<div class="card sp2" style="border-color:rgba(244,63,94,.35)">
+<span class="sec-h ter">8. Admin Security (Firebase UID)</span>
+<p class="mu">Hardcoded password hata diya gaya hai. Sirf niche wala UID Firestore Rules mein set karne par Admin access milega:</p>
+<div id="admin-uid-box" class="uidbox">—</div>
+<button type="button" id="btn-admin-copy-uid" class="btn bo bsm">Copy Admin UID</button>
+</div>
+</section>
+</main>
+<button type="button" id="telegram-fab" class="fab hidden" data-open-modal="telegram-modal" aria-label="Telegram Support"><span class="ring"></span><svg width="26" height="26" style="position:relative;z-index:2;margin-left:-2px"><use href="#tg-ico"/></svg></button>
+<nav class="bnav">
+<button type="button" class="nbtn on" data-nav="home"><span style="font-size:18px;line-height:1">🏠</span><span data-i18n="navHome">Home</span></button>
+<button type="button" class="nbtn" data-nav="orders"><span style="font-size:18px;line-height:1">📦</span><span data-i18n="navOrders">Orders</span></button>
+<button type="button" class="nbtn" data-nav="wallet"><span class="nplus" style="font-size:22px;font-weight:900">+</span><span data-i18n="navWallet">Wallet</span></button>
+<button type="button" class="nbtn" data-nav="profile"><span style="font-size:18px;line-height:1">👤</span><span data-i18n="navProfile">Profile</span></button>
+</nav>
+</div>
+<div id="add-wallet-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><div><h3 style="font-size:16px;font-weight:900">Add New Wallet</h3><p class="mu">Link UPI, Bank, or any Custom Wallet</p></div><button type="button" class="xbtn" data-close-modal="add-wallet-modal">✕</button></div>
+<form id="form-add-wallet" class="sp2">
+<div><label class="lbl" for="w-type">Wallet Type</label><select id="w-type"><option>Paytm</option><option>PhonePe</option><option>Google Pay</option><option>Amazon Pay</option><option>MobiKwik</option><option>Freecharge</option><option>Navi UPI</option><option>Bank Account</option><option>Custom Wallet</option></select></div>
+<div id="w-custom-wrap" class="hidden"><label class="lbl" for="w-custom-name">Custom Wallet Name</label><input id="w-custom-name" type="text" placeholder="e.g. Airtel Payments Bank, FamPay..."/></div>
+<div><label class="lbl" for="w-holder">Account Holder Name</label><input id="w-holder" type="text" required placeholder="Full name on account"/></div>
+<div id="w-upi-wrap"><label class="lbl" for="w-identifier">UPI ID / Wallet Number</label><input id="w-identifier" class="mono" type="text" required placeholder="e.g. name@paytm or 9876543210"/></div>
+<div id="w-bank-wrap" class="hidden sp2">
+<div><label class="lbl" for="w-bank-name">Bank Name</label><input id="w-bank-name" type="text" placeholder="e.g. SBI, HDFC"/></div>
+<div><label class="lbl" for="w-bank-acc">Account Number</label><input id="w-bank-acc" class="mono" type="text" inputmode="numeric" placeholder="Enter account number"/></div>
+<div><label class="lbl" for="w-bank-ifsc">IFSC Code</label><input id="w-bank-ifsc" class="mono" type="text" placeholder="e.g. SBIN0001234" style="text-transform:uppercase"/></div>
+</div>
+<div><label class="lbl" for="w-note">Short Note (Optional)</label><input id="w-note" type="text" placeholder="e.g. Primary UPI"/></div>
+<div><label class="lbl" for="w-pin">6-Digit App PIN (Default: 123456)</label><input id="w-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter 6-digit PIN" style="text-align:center;letter-spacing:4px"/></div>
+<button type="submit" id="btn-save-wallet" class="btn bp">Save Wallet to HK Pay</button>
+</form>
+</div>
+</div>
+<div id="forgot-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><h3 style="font-size:16px;font-weight:900">Reset Password via OTP</h3><button type="button" class="xbtn" data-close-modal="forgot-modal">✕</button></div>
+<form id="form-forgot" class="sp2">
+<div class="flex"><input id="reset-mobile" class="f1" type="tel" maxlength="10" inputmode="numeric" required placeholder="Registered 10-digit mobile"/><button type="button" id="reset-send-otp-btn" class="btn bg bsm shrink0" style="padding:10px 12px">Send OTP</button></div>
+<div id="recaptcha-forgot" class="rcap"></div>
+<div id="reset-otp-timer-badge" class="hidden tgd mono xs" style="text-align:center;font-weight:800">Resend in 30s</div>
+<input id="reset-otp" class="mono" type="text" maxlength="6" inputmode="numeric" required placeholder="Enter 6-digit OTP" style="text-align:center;letter-spacing:4px"/>
+<input id="reset-new-pass" type="password" minlength="6" required placeholder="New Password (min 6 chars)"/>
+<button type="submit" id="btn-reset-submit" class="btn bg">Verify OTP &amp; Update Password</button>
+</form>
+</div>
+</div>
+<div id="telegram-modal" class="mbg hidden">
+<div class="mod col fu" style="text-align:center;border-color:rgba(14,165,233,.4)">
+<div style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;display:grid;place-items:center"><svg width="30" height="30" style="margin-left:-2px"><use href="#tg-ico"/></svg></div>
+<div><h3 style="font-size:16px;font-weight:900">HK Pay Telegram Support</h3><p class="mu" style="margin-top:4px">24/7 Official Support for Wallets &amp; INR Orders</p><div id="tg-modal-handle" class="badge b-sk mono" style="margin-top:10px;padding:6px 12px;font-size:12px">@HKPay_Support</div></div>
+<div class="g2"><button type="button" id="btn-copy-tg" class="btn bsec">Copy Username</button><a id="tg-modal-link" href="https://t.me/HKPay_Support" target="_blank" rel="noopener noreferrer" class="btn bsk">Open Telegram</a></div>
+<button type="button" class="lbtn mu" data-close-modal="telegram-modal">Close</button>
+</div>
+</div>
+<div id="confirm-delete-modal" class="mbg hidden">
+<div class="mod col fu" style="max-width:300px;text-align:center">
+<h3 style="font-size:15px;font-weight:900">Delete Wallet?</h3>
+<p class="mu">Are you sure you want to remove this wallet from HK Pay?</p>
+<div class="g2"><button type="button" class="btn bsec" data-close-modal="confirm-delete-modal">Cancel</button><button type="button" id="btn-confirm-del-wallet" class="btn" style="background:var(--er);color:#fff">Delete</button></div>
+</div>
+</div>
+<div id="security-modal" class="mbg hidden">
+<div class="mod col fu" style="text-align:center">
+<div style="width:48px;height:48px;margin:0 auto;border-radius:14px;background:rgba(245,158,11,.15);color:#f59e0b;display:grid;place-items:center;font-size:24px">⚠️</div>
+<h3 style="font-size:16px;font-weight:900">Security Alert</h3>
+<p class="mu" style="line-height:1.5"><b>Never share OTP, password, UPI PIN, ATM PIN or CVV</b> with anyone. HK Pay staff never asks for your credentials.</p>
+<div class="g2"><button type="button" id="btn-sec-ok" class="btn bg">I Understand</button><button type="button" id="btn-sec-today" class="btn bsec">Don't show today</button></div>
+</div>
+</div>
+<div id="notifications-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><h3 style="font-size:16px;font-weight:900">Notifications</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
+<div class="card-sm" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25)"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay!</div><p class="mu" style="margin-top:3px">Add your first INR wallet from the center "+" tab to unlock rewards.</p></div>
+<div class="card-sm" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25)"><div class="tgd" style="font-size:12px;font-weight:800">3.9% + ₹6 INR Bonus Live</div><p class="mu" style="margin-top:3px">Process active INR orders using your linked wallet to earn extra bonus.</p></div>
+</div>
+</div>
+<div id="privacy-modal" class="mbg hidden">
+<div class="mod col fu">
+<h3 style="font-size:16px;font-weight:900">HK Pay Privacy &amp; Security</h3>
+<p class="mu" style="line-height:1.55">HK Pay is a 100% INR wallet &amp; rewards app powered by Firebase Authentication and Cloud Firestore. Your login credentials are protected by Firebase, and your wallets, orders, and balances sync in the cloud.</p>
+<button type="button" class="btn bsec" data-close-modal="privacy-modal">Close</button>
+</div>
+</div>
+<div id="edit-profile-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><h3 style="font-size:16px;font-weight:900">Edit Profile</h3><button type="button" class="xbtn" data-close-modal="edit-profile-modal">✕</button></div>
+<form id="form-edit-profile" class="sp2">
+<div><label class="lbl" for="edit-name">Display Name</label><input id="edit-name" type="text" required/></div>
+<div><label class="lbl" for="edit-telegram">Telegram Username (Optional)</label><input id="edit-telegram" type="text" placeholder="@username"/></div>
+<button type="submit" class="btn bg">Save Changes</button>
+</form>
+</div>
+</div>
+<div id="pin-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><h3 style="font-size:16px;font-weight:900">Set 6-Digit App PIN</h3><button type="button" class="xbtn" data-close-modal="pin-modal">✕</button></div>
+<form id="form-pin" class="sp2">
+<input id="new-app-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter new 6-digit PIN" style="text-align:center;letter-spacing:4px"/>
+<button type="submit" class="btn bg">Update App PIN</button>
+</form>
+</div>
+</div>
+<div id="support-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row" style="padding-bottom:8px;border-bottom:1px solid var(--bd)"><div><h3 style="font-size:14px;font-weight:900">HK Pay Customer Support</h3><p class="xs tgr" style="font-weight:700">● Online · 24/7 Assistance</p></div><button type="button" class="xbtn" data-close-modal="support-modal">✕</button></div>
+<div id="support-messages" class="chatbox"><div class="cb cb-in">Hello! Welcome to HK Pay Support. How can we help you today?</div></div>
+<form id="form-support" class="flex"><input id="support-input" class="f1" type="text" placeholder="Type your message..."/><button type="submit" class="btn bg bsm shrink0" style="padding:10px 14px">Send</button></form>
+</div>
+</div>
+<div id="submit-proof-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><div><h3 style="font-size:16px;font-weight:900">Submit Payment Proof</h3><p id="proof-modal-subtitle" class="mu">Order #HK-0000</p></div><button type="button" class="xbtn" data-close-modal="submit-proof-modal">✕</button></div>
+<form id="form-proof" class="sp2">
+<div><label class="lbl" for="proof-utr-input">12-Digit UTR / UPI Ref Number</label><input id="proof-utr-input" class="mono" type="text" maxlength="20" minlength="8" required placeholder="e.g. 435198274610"/></div>
+<div><label class="lbl" for="proof-file-input">Upload Payment Screenshot</label><input id="proof-file-input" type="file" accept="image/*"/><img id="proof-file-preview" class="hidden" style="margin-top:8px;max-height:140px;width:100%;object-fit:contain;border-radius:10px;border:1px solid var(--bd);background:#000" alt="Preview"/></div>
+<p class="xs" style="padding:9px;border-radius:10px;background:rgba(245,158,11,.12);color:#d97706">Fake UTR ya edited screenshot upload karne par order reject kar diya jayega. Admin verification ke baad bonus credit hoga.</p>
+<button type="submit" id="btn-proof-submit" class="btn bp">Send Proof to Admin Panel</button>
+</form>
+</div>
+</div>
+<div id="proof-preview-modal" class="mbg hidden">
+<div class="mod col fu" style="text-align:center">
+<div class="row"><h3 style="font-size:14px;font-weight:900">Payment Screenshot</h3><button type="button" class="xbtn" data-close-modal="proof-preview-modal">✕</button></div>
+<img id="admin-lightbox-img" src="" alt="Proof" style="width:100%;max-height:65vh;object-fit:contain;border-radius:12px;background:#000"/>
+</div>
+</div>
+<div id="install-modal" class="mbg hidden">
+<div class="mod col fu" style="border-color:rgba(16,185,129,.4)">
+<div class="row"><div class="flex"><svg width="36" height="36"><use href="#hk-logo"/></svg><div><h3 style="font-size:16px;font-weight:900">Install HK Pay App</h3><p class="mu">APK Download ya Home Screen Add</p></div></div><button type="button" class="xbtn" data-close-modal="install-modal">✕</button></div>
+<button type="button" id="btn-modal-apk" class="btn bo">⬇ Download HK-Pay.apk</button>
+<button type="button" id="native-install-btn" class="hidden btn bp">Install Web App (1-Tap)</button>
+<div class="card-sm" style="background:var(--in)"><div class="tgr xs" style="font-weight:800">🤖 Android (Chrome)</div><p class="mu" style="margin-top:4px;line-height:1.45">1. Top-right <b>⋮ (3 dots)</b> tap karein.<br/>2. <b>"Install app"</b> ya <b>"Add to Home screen"</b> chunein.</p></div>
+<div class="card-sm" style="background:var(--in)"><div class="tgd xs" style="font-weight:800">🍎 iPhone (Safari)</div><p class="mu" style="margin-top:4px;line-height:1.45">1. Neeche <b>Share (⬆️)</b> icon tap karein.<br/>2. <b>"Add to Home Screen"</b> par click karke Add dabayein.</p></div>
+<button type="button" class="btn bsec" data-close-modal="install-modal">Got It</button>
+</div>
+</div>
+<div id="toast-container" class="toast-w"></div>
+</div>
 <script>
 (function(){
-  var APK="./HK-Pay.apk",defInst=null,taps=0,tapT=null,cdT=null,cdS=360;
-  var lang=localStorage.getItem("hk_lang")||"en",theme=localStorage.getItem("hk_theme")||"dark";
-  var D={
-    en:{loginTab:"Login",registerTab:"Register",availBalance:"Available Balance",qaWallet:"My Wallets",qaOrders:"Orders",qaTasks:"Rewards",qaRefer:"Refer",inrBonus:"INR Bonus Rate",recentTx:"Recent INR Transactions",walletTitle:"My Wallets",ordersTitle:"Orders & History",navHome:"Home",navOrders:"Orders",navWallet:"Wallet",navProfile:"Profile"},
-    hi:{loginTab:"लॉगिन",registerTab:"रजिस्टर",availBalance:"उपलब्ध बैलेंस",qaWallet:"मेरे वॉलेट",qaOrders:"ऑर्डर्स",qaTasks:"रिवॉर्ड्स",qaRefer:"रेफर",inrBonus:"INR बोनस दर",recentTx:"हाल के INR लेनदेन",walletTitle:"मेरे वॉलेट",ordersTitle:"ऑर्डर्स और इतिहास",navHome:"होम",navOrders:"ऑर्डर्स",navWallet:"वॉलेट",navProfile:"प्रोफ़ाइल"}
-  };
-  function $(id){return document.getElementById(id);}
-  function toast(m,t){
-    var w=$("toast-container");if(!w)return;
-    var el=document.createElement("div");el.className="toast "+(t||"");el.textContent=m;w.appendChild(el);
-    setTimeout(function(){el.style.opacity="0";el.style.transition="opacity .25s";setTimeout(function(){el.remove();},260);},t==="sms"?6000:3600);
-  }
-  function applyTh(){document.documentElement.classList.toggle("dark",theme!=="light");}
-  function togTh(){theme=theme==="light"?"dark":"light";localStorage.setItem("hk_theme",theme);applyTh();}
-  function applyLg(){var d=D[lang==="hi"?"hi":"en"];document.querySelectorAll(".lang-badge").forEach(function(e){e.textContent=lang==="hi"?"हिं":"EN";});document.querySelectorAll("[data-i18n]").forEach(function(e){var k=e.getAttribute("data-i18n");if(d[k])e.textContent=d[k];});}
-  function togLg(){lang=lang==="hi"?"en":"hi";localStorage.setItem("hk_lang",lang);applyLg();}
-  function om(id){var e=$(id);if(e)e.classList.remove("hidden");}
-  function cm(id){var e=$(id);if(e)e.classList.add("hidden");}
-  function cp(t,m){
-    if(!t||t==="—")return toast("Copy karne ke liye kuch nahi hai.","error");
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(m||"Copied!");},function(){fbCp(t,m);});}else fbCp(t,m);
-  }
-  function fbCp(t,m){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(m||"Copied!");}catch(e){toast("Copy failed","error");}document.body.removeChild(a);}
-  function authTab(t){
-    var l=t==="login";$("login-form").classList.toggle("hidden",!l);$("register-form").classList.toggle("hidden",l);
-    $("auth-tab-login").classList.toggle("on",l);$("auth-tab-register").classList.toggle("on",!l);
-  }
-  function authMode(ok){$("auth-screen").classList.toggle("hidden",ok);$("main-app").classList.toggle("hidden",!ok);if(!ok){$("telegram-fab").classList.add("hidden");stopCd();}}
-  function nav(s){
-    document.querySelectorAll(".screen").forEach(function(e){e.classList.add("hidden");});
-    var el=$("screen-"+s);if(el)el.classList.remove("hidden");
-    document.querySelectorAll(".nbtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===s);});
-    $("telegram-fab").classList.toggle("hidden",!(s==="home"||s==="profile"));
-    if(s==="admin"&&window.HKFB&&window.HKFB.onOpenAdmin)window.HKFB.onOpenAdmin();
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-  function startCd(){stopCd();cdT=setInterval(function(){if(cdS<=0){hideNotice();return;}cdS--;var e=$("countdown-timer");if(e)e.textContent="00d : 00h : "+String(Math.floor(cdS/60)).padStart(2,"0")+"m : "+String(cdS%60).padStart(2,"0")+"s";},1000);}
-  function stopCd(){if(cdT){clearInterval(cdT);cdT=null;}}
-  function hideNotice(){stopCd();var b=$("temp-notice-banner");if(b)b.classList.add("hidden");}
-  function dl(){if(APK){location.href=APK;return;}openInst();}
-  function openInst(){$("native-install-btn").classList.toggle("hidden",!defInst);om("install-modal");}
-  applyTh();applyLg();
-  var sm=localStorage.getItem("hk_saved_mobile");if(sm)$("login-mobile").value=sm;
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defInst=e;$("native-install-btn").classList.remove("hidden");});
-  document.addEventListener("click",function(e){
-    var o=e.target.closest("[data-open-modal]");if(o){om(o.getAttribute("data-open-modal"));return;}
-    var c=e.target.closest("[data-close-modal]");if(c){cm(c.getAttribute("data-close-modal"));return;}
-    var n=e.target.closest("[data-nav],[data-nav-go]");if(n){var d=n.getAttribute("data-nav")||n.getAttribute("data-nav-go");if(d)nav(d);return;}
-    var a=e.target.closest("[data-action]");
-    if(a){
-      var v=a.getAttribute("data-action");
-      if(v==="toggle-theme")togTh();else if(v==="toggle-lang")togLg();else if(v==="download-app")dl();else if(v==="open-install-guide")openInst();
-      else if(v==="scroll-rewards"){nav("home");$("home-tasks-wrapper").classList.remove("hidden");$("home-rewards-toggle-btn").textContent="Hide Tasks ▴";$("home-rewards-section").scrollIntoView({behavior:"smooth",block:"center"});}
-      else if(v==="open-add-wallet"&&window.HKFB&&window.HKFB.openAddWallet)window.HKFB.openAddWallet();
-      return;
-    }
-    if(e.target.closest("[data-logo-tap]")){
-      taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0;},2200);
-      if(taps>=5){taps=0;if(window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn()){location.hash="admin";nav("admin");}else toast("Pehle login karein, phir logo 5 baar tap karein.","error");}
-    }
-  });
-  $("auth-tab-login").addEventListener("click",function(){authTab("login");});
-  $("auth-tab-register").addEventListener("click",function(){authTab("register");});
-  $("banner-go-register").addEventListener("click",function(){authTab("register");});
-  $("btn-dismiss-notice").addEventListener("click",hideNotice);
-  $("btn-modal-apk").addEventListener("click",dl);
-  $("native-install-btn").addEventListener("click",function(){if(!defInst)return;defInst.prompt();defInst=null;cm("install-modal");});
-  $("home-rewards-toggle-btn").addEventListener("click",function(){var h=$("home-tasks-wrapper").classList.toggle("hidden");$("home-rewards-toggle-btn").textContent=h?"Show Tasks ▾":"Hide Tasks ▴";});
-  $("btn-admin-exit").addEventListener("click",function(){history.replaceState(null,"",location.pathname+location.search);nav("home");});
-  window.addEventListener("hashchange",function(){if(location.hash==="#admin"&&window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn())nav("admin");});
-  window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav:nav,startCd:startCd,stopCd:stopCd,hideNotice:hideNotice};
+var APK="./HK-Pay.apk",defInst=null,taps=0,tapT=null,cdT=null,cdS=360;
+var lang=localStorage.getItem("hk_lang")||"en",theme=localStorage.getItem("hk_theme")||"dark";
+var D={
+en:{loginTab:"Login",registerTab:"Register",availBalance:"Available Balance",qaWallet:"My Wallets",qaOrders:"Orders",qaTasks:"Rewards",qaRefer:"Refer",inrBonus:"INR Bonus Rate",recentTx:"Recent INR Transactions",walletTitle:"My Wallets",ordersTitle:"Orders & History",navHome:"Home",navOrders:"Orders",navWallet:"Wallet",navProfile:"Profile"},
+hi:{loginTab:"लॉगिन",registerTab:"रजिस्टर",availBalance:"उपलब्ध बैलेंस",qaWallet:"मेरे वॉलेट",qaOrders:"ऑर्डर्स",qaTasks:"रिवॉर्ड्स",qaRefer:"रेफर",inrBonus:"INR बोनस दर",recentTx:"हाल के INR लेनदेन",walletTitle:"मेरे वॉलेट",ordersTitle:"ऑर्डर्स और इतिहास",navHome:"होम",navOrders:"ऑर्डर्स",navWallet:"वॉलेट",navProfile:"प्रोफ़ाइल"}
+};
+function $(id){return document.getElementById(id);}
+function toast(m,t){
+var w=$("toast-container");if(!w)return;
+var el=document.createElement("div");el.className="toast "+(t||"");el.textContent=m;w.appendChild(el);
+setTimeout(function(){el.style.opacity="0";el.style.transition="opacity .25s";setTimeout(function(){el.remove();},260);},t==="sms"?6000:3600);
+}
+function applyTh(){document.documentElement.classList.toggle("dark",theme!=="light");}
+function togTh(){theme=theme==="light"?"dark":"light";localStorage.setItem("hk_theme",theme);applyTh();}
+function applyLg(){var d=D[lang==="hi"?"hi":"en"];document.querySelectorAll(".lang-badge").forEach(function(e){e.textContent=lang==="hi"?"हिं":"EN";});document.querySelectorAll("[data-i18n]").forEach(function(e){var k=e.getAttribute("data-i18n");if(d[k])e.textContent=d[k];});}
+function togLg(){lang=lang==="hi"?"en":"hi";localStorage.setItem("hk_lang",lang);applyLg();}
+function om(id){var e=$(id);if(e)e.classList.remove("hidden");}
+function cm(id){var e=$(id);if(e)e.classList.add("hidden");}
+function cp(t,m){
+if(!t||t==="—")return toast("Copy karne ke liye kuch nahi hai.","error");
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(m||"Copied!");},function(){fbCp(t,m);});}else fbCp(t,m);
+}
+function fbCp(t,m){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(m||"Copied!");}catch(e){toast("Copy failed","error");}document.body.removeChild(a);}
+function authTab(t){
+var l=t==="login";$("login-form").classList.toggle("hidden",!l);$("register-form").classList.toggle("hidden",l);
+$("auth-tab-login").classList.toggle("on",l);$("auth-tab-register").classList.toggle("on",!l);
+}
+function authMode(ok){$("auth-screen").classList.toggle("hidden",ok);$("main-app").classList.toggle("hidden",!ok);if(!ok){$("telegram-fab").classList.add("hidden");stopCd();}}
+function nav(s){
+document.querySelectorAll(".screen").forEach(function(e){e.classList.add("hidden");});
+var el=$("screen-"+s);if(el)el.classList.remove("hidden");
+document.querySelectorAll(".nbtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===s);});
+$("telegram-fab").classList.toggle("hidden",!(s==="home"||s==="profile"));
+if(s==="admin"&&window.HKFB&&window.HKFB.onOpenAdmin)window.HKFB.onOpenAdmin();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function startCd(){stopCd();cdT=setInterval(function(){if(cdS<=0){hideNotice();return;}cdS--;var e=$("countdown-timer");if(e)e.textContent="00d : 00h : "+String(Math.floor(cdS/60)).padStart(2,"0")+"m : "+String(cdS%60).padStart(2,"0")+"s";},1000);}
+function stopCd(){if(cdT){clearInterval(cdT);cdT=null;}}
+function hideNotice(){stopCd();var b=$("temp-notice-banner");if(b)b.classList.add("hidden");}
+function dl(){if(APK){location.href=APK;return;}openInst();}
+function openInst(){$("native-install-btn").classList.toggle("hidden",!defInst);om("install-modal");}
+applyTh();applyLg();
+var sm=localStorage.getItem("hk_saved_mobile");if(sm)$("login-mobile").value=sm;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defInst=e;$("native-install-btn").classList.remove("hidden");});
+document.addEventListener("click",function(e){
+var o=e.target.closest("[data-open-modal]");if(o){om(o.getAttribute("data-open-modal"));return;}
+var c=e.target.closest("[data-close-modal]");if(c){cm(c.getAttribute("data-close-modal"));return;}
+var n=e.target.closest("[data-nav],[data-nav-go]");if(n){var d=n.getAttribute("data-nav")||n.getAttribute("data-nav-go");if(d)nav(d);return;}
+var a=e.target.closest("[data-action]");
+if(a){
+var v=a.getAttribute("data-action");
+if(v==="toggle-theme")togTh();else if(v==="toggle-lang")togLg();else if(v==="download-app")dl();else if(v==="open-install-guide")openInst();
+else if(v==="scroll-rewards"){nav("home");$("home-tasks-wrapper").classList.remove("hidden");$("home-rewards-toggle-btn").textContent="Hide Tasks ▴";$("home-rewards-section").scrollIntoView({behavior:"smooth",block:"center"});}
+else if(v==="open-add-wallet"&&window.HKFB&&window.HKFB.openAddWallet)window.HKFB.openAddWallet();
+return;
+}
+if(e.target.closest("[data-logo-tap]")){
+taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0;},2200);
+if(taps>=5){taps=0;if(window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn()){location.hash="admin";nav("admin");}else toast("Pehle login karein, phir logo 5 baar tap karein.","error");}
+}
+});
+$("auth-tab-login").addEventListener("click",function(){authTab("login");});
+$("auth-tab-register").addEventListener("click",function(){authTab("register");});
+$("banner-go-register").addEventListener("click",function(){authTab("register");});
+$("btn-dismiss-notice").addEventListener("click",hideNotice);
+$("btn-modal-apk").addEventListener("click",dl);
+$("native-install-btn").addEventListener("click",function(){if(!defInst)return;defInst.prompt();defInst=null;cm("install-modal");});
+$("home-rewards-toggle-btn").addEventListener("click",function(){var h=$("home-tasks-wrapper").classList.toggle("hidden");$("home-rewards-toggle-btn").textContent=h?"Show Tasks ▾":"Hide Tasks ▴";});
+$("btn-admin-exit").addEventListener("click",function(){history.replaceState(null,"",location.pathname+location.search);nav("home");});
+window.addEventListener("hashchange",function(){if(location.hash==="#admin"&&window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn())nav("admin");});
+window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav:nav,startCd:startCd,stopCd:stopCd,hideNotice:hideNotice};
 })();
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const firebaseConfig = {
-  apiKey: "AIzaSyAIadhWdwN5WF8ohNZ76etMLnXyEOVznGg",
-  authDomain: "hk-pay-web-9ec3a.firebaseapp.com",
-  projectId: "hk-pay-web-9ec3a",
-  storageBucket: "hk-pay-web-9ec3a.firebasestorage.app",
-  messagingSenderId: "456076381742",
-  appId: "1:456076381742:web:22d6c3055fb6d5907a99bf",
-  measurementId: "G-JXN87EMXGQ"
+apiKey: "AIzaSyAIadhWdwN5WF8ohNZ76etMLnXyEOVznGg",
+authDomain: "hk-pay-web-9ec3a.firebaseapp.com",
+projectId: "hk-pay-web-9ec3a",
+storageBucket: "hk-pay-web-9ec3a.firebasestorage.app",
+messagingSenderId: "456076381742",
+appId: "1:456076381742:web:22d6c3055fb6d5907a99bf",
+measurementId: "G-JXN87EMXGQ"
 };
 const TASKS=[
-  {id:"t_bank",title:"Bind Bank Account",reward:51},{id:"t_paytm",title:"Bind Paytm Wallet",reward:51},
-  {id:"t_phonepe",title:"Bind PhonePe UPI",reward:25},{id:"t_mobikwik",title:"Bind MobiKwik Wallet",reward:25},
-  {id:"t_navi",title:"Bind Navi UPI",reward:20},{id:"t_freecharge",title:"Bind Freecharge",reward:20},
-  {id:"t_paytmbiz",title:"Bind Paytm Business",reward:51},{id:"t_phonepebiz",title:"Bind PhonePe Business",reward:40},
-  {id:"t_gpaybiz",title:"Bind GPay Business",reward:40}
+{id:"t_bank",title:"Bind Bank Account",reward:51},{id:"t_paytm",title:"Bind Paytm Wallet",reward:51},
+{id:"t_phonepe",title:"Bind PhonePe UPI",reward:25},{id:"t_mobikwik",title:"Bind MobiKwik Wallet",reward:25},
+{id:"t_navi",title:"Bind Navi UPI",reward:20},{id:"t_freecharge",title:"Bind Freecharge",reward:20},
+{id:"t_paytmbiz",title:"Bind Paytm Business",reward:51},{id:"t_phonepebiz",title:"Bind PhonePe Business",reward:40},
+{id:"t_gpaybiz",title:"Bind GPay Business",reward:40}
 ];
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=(i)=>document.getElementById(i),U=window.HKUI,toast=(m,t)=>U.toast(m,t);
@@ -611,389 +579,377 @@ const newest=(a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0);
 const nowT=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const brk=(a)=>a<=700?"300-700":a<=1500?"700-1500":a<=4000?"1500-4000":a<=15000?"4000-15000":a<=25000?"15000-25000":"25000-50000";
 const dKey=(u)=>"hk_drf_"+u;
-
 let prof=null,ords=[],proofs=[],wlts=[],drafts=[],tg=localStorage.getItem("hk_tg_handle")||"HKPay_Support";
 let oTab="active",oBrk="all",delWid=null,pDrf=null,pImg="",pMap={},uList=[],subs=[];
 let afBusy=false,regCR=null,regU=null,regM="",regTm=null,rstCR=null,rstTm=null,rcV=null;
-
 function busy(b,on,txt){if(!b)return;if(on){b.dataset.o=b.textContent;b.textContent=txt;b.disabled=true;}else{b.textContent=b.dataset.o||b.textContent;b.disabled=false;}}
 function stopSubs(){subs.forEach((u)=>{try{u();}catch(_){}});subs=[];}
 function clrRC(){if(rcV){try{rcV.clear();}catch(_){}rcV=null;}$("recaptcha-reg").innerHTML="";$("recaptcha-forgot").innerHTML="";}
 function aErr(e){
-  const c=e?.code||"";
-  if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found")return"Galat mobile number ya password.";
-  if(c==="auth/invalid-verification-code")return"Invalid 6-digit OTP!";
-  if(c==="auth/code-expired")return"OTP expired! Send OTP dobara dabayein.";
-  if(c==="auth/too-many-requests")return"Bahut tries ho gayi. Thodi der baad try karein.";
-  if(c==="auth/unauthorized-domain")return"Firebase Authorized domains mein hk1343475-hue.github.io add karein.";
-  if(c==="auth/operation-not-allowed")return"Firebase SMS region (+91) ya Email/Password sign-in enabled check karein.";
-  if(c==="auth/email-already-in-use"||c==="auth/credential-already-in-use")return"Ye number pehle se registered hai. Login karein.";
-  if(c==="auth/billing-not-enabled")return"Real SIM OTP ke liye Blaze plan chahiye. Abhi test number use karein.";
-  return e?.message||"Error aa gaya. Dobara try karein.";
+const c=e?.code||"";
+if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found")return"Galat mobile number ya password.";
+if(c==="auth/invalid-verification-code")return"Invalid 6-digit OTP!";
+if(c==="auth/code-expired")return"OTP expired! Send OTP dobara dabayein.";
+if(c==="auth/too-many-requests")return"Bahut tries ho gayi. Thodi der baad try karein.";
+if(c==="auth/unauthorized-domain")return"Firebase Authorized domains mein hk1343475-hue.github.io add karein.";
+if(c==="auth/operation-not-allowed")return"Firebase SMS region (+91) ya Email/Password sign-in enabled check karein.";
+if(c==="auth/email-already-in-use"||c==="auth/credential-already-in-use")return"Ye number pehle se registered hai. Login karein.";
+if(c==="auth/billing-not-enabled")return"Real SIM OTP ke liye Blaze plan chahiye. Abhi test number use karein.";
+return e?.message||"Error aa gaya. Dobara try karein.";
 }
 function compImg(file,mw,q){
-  return new Promise((res,rej)=>{
-    const r=new FileReader();r.onerror=()=>rej(new Error("Read fail"));
-    r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("Invalid img"));im.onload=()=>{
-      const s=Math.min(1,mw/(im.width||mw)),c=document.createElement("canvas");
-      c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
-      c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q));
-    };im.src=r.result;};r.readAsDataURL(file);
-  });
+return new Promise((res,rej)=>{
+const r=new FileReader();r.onerror=()=>rej(new Error("Read fail"));
+r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("Invalid img"));im.onload=()=>{
+const s=Math.min(1,mw/(im.width||mw)),c=document.createElement("canvas");
+c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q));
+};im.src=r.result;};r.readAsDataURL(file);
+});
 }
 function loadDrf(u){try{drafts=JSON.parse(localStorage.getItem(dKey(u))||"[]");}catch(_){drafts=[];}}
 function saveDrf(){if(auth.currentUser)try{localStorage.setItem(dKey(auth.currentUser.uid),JSON.stringify(drafts));}catch(_){}}
-
 $("reg-send-otp-btn").addEventListener("click",async()=>{
-  const m=mob($("reg-mobile").value);if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
-  const btn=$("reg-send-otp-btn");busy(btn,true,"Sending...");
-  try{
-    clrRC();rcV=new RecaptchaVerifier(auth,"recaptcha-reg",{size:"normal"});await rcV.render();
-    regCR=await signInWithPhoneNumber(auth,"+91"+m,rcV);regU=null;regM=m;
-    $("reg-otp-wrap").classList.remove("hidden");$("reg-otp-verified-badge").classList.add("hidden");
-    $("reg-otp-input").value="";$("reg-otp-input").disabled=false;$("reg-verify-otp-btn").disabled=false;
-    if(regTm)clearInterval(regTm);
-    let l=30;$("reg-otp-timer-badge").classList.remove("hidden");$("reg-otp-timer-badge").textContent="Resend in 30s";btn.disabled=true;btn.textContent="30s";
-    regTm=setInterval(()=>{l--;if(l>0){$("reg-otp-timer-badge").textContent="Resend in "+l+"s";btn.textContent=l+"s";}else{clearInterval(regTm);regTm=null;$("reg-otp-timer-badge").textContent="Resend available";btn.disabled=false;btn.textContent="New OTP";}},1000);
-    toast("OTP bhej diya! SMS ya Firebase test OTP daalein.","sms");
-  }catch(e){clrRC();busy(btn,false);toast(aErr(e),"error");}
+const m=mob($("reg-mobile").value);if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
+const btn=$("reg-send-otp-btn");busy(btn,true,"Sending...");
+try{
+clrRC();rcV=new RecaptchaVerifier(auth,"recaptcha-reg",{size:"normal"});await rcV.render();
+regCR=await signInWithPhoneNumber(auth,"+91"+m,rcV);regU=null;regM=m;
+$("reg-otp-wrap").classList.remove("hidden");$("reg-otp-verified-badge").classList.add("hidden");
+$("reg-otp-input").value="";$("reg-otp-input").disabled=false;$("reg-verify-otp-btn").disabled=false;
+if(regTm)clearInterval(regTm);
+let l=30;$("reg-otp-timer-badge").classList.remove("hidden");$("reg-otp-timer-badge").textContent="Resend in 30s";btn.disabled=true;btn.textContent="30s";
+regTm=setInterval(()=>{l--;if(l>0){$("reg-otp-timer-badge").textContent="Resend in "+l+"s";btn.textContent=l+"s";}else{clearInterval(regTm);regTm=null;$("reg-otp-timer-badge").textContent="Resend available";btn.disabled=false;btn.textContent="New OTP";}},1000);
+toast("OTP bhej diya! SMS ya Firebase test OTP daalein.","sms");
+}catch(e){clrRC();busy(btn,false);toast(aErr(e),"error");}
 });
-
 async function verReg(){
-  const m=mob($("reg-mobile").value),otp=$("reg-otp-input").value.trim();
-  if(!regCR)throw new Error("Pehle Send OTP dabayein.");
-  if(m!==regM)throw new Error("Mobile badal gaya. New OTP bhejein.");
-  if(otp.length<4)throw new Error("Valid 6-digit OTP daalein.");
-  afBusy=true;const r=await regCR.confirm(otp),u=r.user;
-  if(u.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new Error("Ye number pehle se registered hai. Login karein.");}
-  regU=u;if(regTm){clearInterval(regTm);regTm=null;}
-  $("reg-otp-timer-badge").classList.add("hidden");$("reg-otp-verified-badge").classList.remove("hidden");
-  $("reg-otp-input").disabled=true;$("reg-verify-otp-btn").disabled=true;$("reg-send-otp-btn").disabled=true;clrRC();return u;
+const m=mob($("reg-mobile").value),otp=$("reg-otp-input").value.trim();
+if(!regCR)throw new Error("Pehle Send OTP dabayein.");
+if(m!==regM)throw new Error("Mobile badal gaya. New OTP bhejein.");
+if(otp.length<4)throw new Error("Valid 6-digit OTP daalein.");
+afBusy=true;const r=await regCR.confirm(otp),u=r.user;
+if(u.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new Error("Ye number pehle se registered hai. Login karein.");}
+regU=u;if(regTm){clearInterval(regTm);regTm=null;}
+$("reg-otp-timer-badge").classList.add("hidden");$("reg-otp-verified-badge").classList.remove("hidden");
+$("reg-otp-input").disabled=true;$("reg-verify-otp-btn").disabled=true;$("reg-send-otp-btn").disabled=true;clrRC();return u;
 }
 $("reg-verify-otp-btn").addEventListener("click",async()=>{
-  const b=$("reg-verify-otp-btn");busy(b,true,"...");
-  try{await verReg();toast("Mobile OTP Verified ✓");}catch(e){toast(aErr(e),"error");}finally{afBusy=false;if(!regU)busy(b,false);}
+const b=$("reg-verify-otp-btn");busy(b,true,"...");
+try{await verReg();toast("Mobile OTP Verified ✓");}catch(e){toast(aErr(e),"error");}finally{afBusy=false;if(!regU)busy(b,false);}
 });
 $("register-form").addEventListener("submit",async(e)=>{
-  e.preventDefault();
-  const name=$("reg-name").value.trim(),m=mob($("reg-mobile").value),pw=$("reg-password").value,cf=$("reg-confirm").value,b=$("btn-reg-submit");
-  if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
-  if(pw!==cf)return toast("Passwords match nahi kar rahe!","error");
-  if(!$("reg-privacy").checked)return toast("Privacy Policy agree karein.","error");
-  afBusy=true;busy(b,true,"Creating...");
-  try{
-    const u=regU||await verReg();
-    await linkWithCredential(u,EmailAuthProvider.credential(toMail(m),pw));
-    await setDoc(doc(db,"users",u.uid),{uid:u.uid,shortUid:String(Math.floor(100000+Math.random()*900000)),mobile:m,name:name||"HK Pay User",telegram:"",avatar:"",appPin:"123456",hideSecurityDate:"",balance:0,role:"user",transactions:[{title:"HK Pay Account Created",amount:0,type:"credit",status:"Verified",time:nowT()}],tasks:TASKS.map((t)=>({...t,claimed:false})),referrals:{registered:0,completed:0,earned:0},createdAt:serverTimestamp()});
-    localStorage.setItem("hk_saved_mobile",m);$("login-mobile").value=m;regCR=null;regU=null;
-    toast("Welcome to HK Pay! Account created.");await enterApp(u);
-  }catch(err){try{if(auth.currentUser&&!regU)await signOut(auth);}catch(_){}toast(aErr(err),"error");}
-  finally{afBusy=false;busy(b,false);}
+e.preventDefault();
+const name=$("reg-name").value.trim(),m=mob($("reg-mobile").value),pw=$("reg-password").value,cf=$("reg-confirm").value,b=$("btn-reg-submit");
+if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
+if(pw!==cf)return toast("Passwords match nahi kar rahe!","error");
+if(!$("reg-privacy").checked)return toast("Privacy Policy agree karein.","error");
+afBusy=true;busy(b,true,"Creating...");
+try{
+const u=regU||await verReg();
+await linkWithCredential(u,EmailAuthProvider.credential(toMail(m),pw));
+await setDoc(doc(db,"users",u.uid),{uid:u.uid,shortUid:String(Math.floor(100000+Math.random()*900000)),mobile:m,name:name||"HK Pay User",telegram:"",avatar:"",appPin:"123456",hideSecurityDate:"",balance:0,role:"user",transactions:[{title:"HK Pay Account Created",amount:0,type:"credit",status:"Verified",time:nowT()}],tasks:TASKS.map((t)=>({...t,claimed:false})),referrals:{registered:0,completed:0,earned:0},createdAt:serverTimestamp()});
+localStorage.setItem("hk_saved_mobile",m);$("login-mobile").value=m;regCR=null;regU=null;
+toast("Welcome to HK Pay! Account created.");await enterApp(u);
+}catch(err){try{if(auth.currentUser&&!regU)await signOut(auth);}catch(_){}toast(aErr(err),"error");}
+finally{afBusy=false;busy(b,false);}
 });
-
 $("login-form").addEventListener("submit",async(e)=>{
-  e.preventDefault();if(!$("login-privacy").checked)return toast("Privacy Policy agree karein.","error");
-  const m=mob($("login-mobile").value),pw=$("login-password").value,b=$("btn-login");
-  if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
-  busy(b,true,"Logging in...");
-  try{
-    await signInWithEmailAndPassword(auth,toMail(m),pw);
-    if($("login-remember").checked)localStorage.setItem("hk_saved_mobile",m);else localStorage.removeItem("hk_saved_mobile");
-    $("login-password").value="";toast("Welcome back to HK Pay!");
-  }catch(err){toast(aErr(err),"error");}finally{busy(b,false);}
+e.preventDefault();if(!$("login-privacy").checked)return toast("Privacy Policy agree karein.","error");
+const m=mob($("login-mobile").value),pw=$("login-password").value,b=$("btn-login");
+if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
+busy(b,true,"Logging in...");
+try{
+await signInWithEmailAndPassword(auth,toMail(m),pw);
+if($("login-remember").checked)localStorage.setItem("hk_saved_mobile",m);else localStorage.removeItem("hk_saved_mobile");
+$("login-password").value="";toast("Welcome back to HK Pay!");
+}catch(err){toast(aErr(err),"error");}finally{busy(b,false);}
 });
-
 $("reset-send-otp-btn").addEventListener("click",async()=>{
-  const m=mob($("reset-mobile").value);if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
-  const b=$("reset-send-otp-btn");busy(b,true,"Sending...");
-  try{
-    clrRC();rcV=new RecaptchaVerifier(auth,"recaptcha-forgot",{size:"normal"});await rcV.render();
-    rstCR=await signInWithPhoneNumber(auth,"+91"+m,rcV);
-    if(rstTm)clearInterval(rstTm);
-    let l=30;$("reset-otp-timer-badge").classList.remove("hidden");$("reset-otp-timer-badge").textContent="Resend in 30s";b.disabled=true;b.textContent="30s";
-    rstTm=setInterval(()=>{l--;if(l>0){$("reset-otp-timer-badge").textContent="Resend in "+l+"s";b.textContent=l+"s";}else{clearInterval(rstTm);rstTm=null;$("reset-otp-timer-badge").textContent="Resend available";b.disabled=false;b.textContent="New OTP";}},1000);
-    toast("Reset OTP bhej diya!","sms");
-  }catch(e){clrRC();busy(b,false);toast(aErr(e),"error");}
+const m=mob($("reset-mobile").value);if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
+const b=$("reset-send-otp-btn");busy(b,true,"Sending...");
+try{
+clrRC();rcV=new RecaptchaVerifier(auth,"recaptcha-forgot",{size:"normal"});await rcV.render();
+rstCR=await signInWithPhoneNumber(auth,"+91"+m,rcV);
+if(rstTm)clearInterval(rstTm);
+let l=30;$("reset-otp-timer-badge").classList.remove("hidden");$("reset-otp-timer-badge").textContent="Resend in 30s";b.disabled=true;b.textContent="30s";
+rstTm=setInterval(()=>{l--;if(l>0){$("reset-otp-timer-badge").textContent="Resend in "+l+"s";b.textContent=l+"s";}else{clearInterval(rstTm);rstTm=null;$("reset-otp-timer-badge").textContent="Resend available";b.disabled=false;b.textContent="New OTP";}},1000);
+toast("Reset OTP bhej diya!","sms");
+}catch(e){clrRC();busy(b,false);toast(aErr(e),"error");}
 });
 $("form-forgot").addEventListener("submit",async(e)=>{
-  e.preventDefault();const otp=$("reset-otp").value.trim(),pw=$("reset-new-pass").value,b=$("btn-reset-submit");
-  if(!rstCR)return toast("Pehle Send OTP dabayein.","error");if(pw.length<6)return toast("Password min 6 chars ka rakhein.","error");
-  afBusy=true;busy(b,true,"Updating...");
-  try{
-    const r=await rstCR.confirm(otp);
-    if(!r.user.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new Error("Ye number registered nahi hai.");}
-    await updatePassword(r.user,pw);rstCR=null;clrRC();if(rstTm){clearInterval(rstTm);rstTm=null;}
-    U.cm("forgot-modal");toast("Password updated!");await enterApp(r.user);
-  }catch(err){toast(aErr(err),"error");}finally{afBusy=false;busy(b,false);}
+e.preventDefault();const otp=$("reset-otp").value.trim(),pw=$("reset-new-pass").value,b=$("btn-reset-submit");
+if(!rstCR)return toast("Pehle Send OTP dabayein.","error");if(pw.length<6)return toast("Password min 6 chars ka rakhein.","error");
+afBusy=true;busy(b,true,"Updating...");
+try{
+const r=await rstCR.confirm(otp);
+if(!r.user.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new Error("Ye number registered nahi hai.");}
+await updatePassword(r.user,pw);rstCR=null;clrRC();if(rstTm){clearInterval(rstTm);rstTm=null;}
+U.cm("forgot-modal");toast("Password updated!");await enterApp(r.user);
+}catch(err){toast(aErr(err),"error");}finally{afBusy=false;busy(b,false);}
 });
 $("btn-logout").addEventListener("click",async()=>{stopSubs();prof=null;await signOut(auth);U.authMode(false);U.authTab("login");toast("Logged out safely.");});
-
 function listen(uid){
-  stopSubs();
-  subs.push(onSnapshot(doc(db,"users",uid),(s)=>{if(s.exists()){prof=s.data();render();}},()=>{}));
-  subs.push(onSnapshot(query(collection(db,"orders"),where("isActive","==",true)),(s)=>{ords=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);drawOrds();},()=>{}));
-  subs.push(onSnapshot(query(collection(db,"orderProofs"),where("ownerUid","==",uid)),(s)=>{proofs=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);render();},()=>{}));
-  subs.push(onSnapshot(query(collection(db,"wallets"),where("ownerUid","==",uid)),(s)=>{wlts=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);if(wlts.length)U.hideNotice();render();},()=>{}));
-  subs.push(onSnapshot(doc(db,"config","app"),(s)=>{if(s.exists()&&s.data().telegramSupport){tg=String(s.data().telegramSupport).replace(/^@/,"");localStorage.setItem("hk_tg_handle",tg);syncTG();}},()=>{}));
+stopSubs();
+subs.push(onSnapshot(doc(db,"users",uid),(s)=>{if(s.exists()){prof=s.data();render();}},()=>{}));
+subs.push(onSnapshot(query(collection(db,"orders"),where("isActive","==",true)),(s)=>{ords=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);drawOrds();},()=>{}));
+subs.push(onSnapshot(query(collection(db,"orderProofs"),where("ownerUid","==",uid)),(s)=>{proofs=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);render();},()=>{}));
+subs.push(onSnapshot(query(collection(db,"wallets"),where("ownerUid","==",uid)),(s)=>{wlts=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);if(wlts.length)U.hideNotice();render();},()=>{}));
+subs.push(onSnapshot(doc(db,"config","app"),(s)=>{if(s.exists()&&s.data().telegramSupport){tg=String(s.data().telegramSupport).replace(/^@/,"");localStorage.setItem("hk_tg_handle",tg);syncTG();}},()=>{}));
 }
 async function enterApp(u){
-  const s=await getDoc(doc(db,"users",u.uid));
-  if(!s.exists()){toast("Registration poora nahi hua tha. Register tab se complete karein.","error");U.authMode(false);U.authTab("register");return;}
-  prof=s.data();loadDrf(u.uid);U.authMode(true);listen(u.uid);render();
-  if(!wlts.length)U.startCd();
-  if(prof.hideSecurityDate!==new Date().toDateString())U.om("security-modal");
-  U.nav(location.hash==="#admin"?"admin":"home");
+const s=await getDoc(doc(db,"users",u.uid));
+if(!s.exists()){toast("Registration poora nahi hua tha. Register tab se complete karein.","error");U.authMode(false);U.authTab("register");return;}
+prof=s.data();loadDrf(u.uid);U.authMode(true);listen(u.uid);render();
+if(!wlts.length)U.startCd();
+if(prof.hideSecurityDate!==new Date().toDateString())U.om("security-modal");
+U.nav(location.hash==="#admin"?"admin":"home");
 }
 $("btn-sync-app").addEventListener("click",()=>{if(auth.currentUser){listen(auth.currentUser.uid);toast("Cloud data synced!");}});
-
 function syncTG(){
-  const h=(tg||"HKPay_Support").replace(/^@/,"");
-  $("tg-modal-handle").textContent="@"+h;$("tg-modal-link").href="https://t.me/"+h;
-  const i=$("admin-tg-handle");if(i&&document.activeElement!==i)i.value=h;
+const h=(tg||"HKPay_Support").replace(/^@/,"");
+$("tg-modal-handle").textContent="@"+h;$("tg-modal-link").href="https://t.me/"+h;
+const i=$("admin-tg-handle");if(i&&document.activeElement!==i)i.value=h;
 }
 function mergedTasks(){
-  const sv=Array.isArray(prof?.tasks)?prof.tasks:[];
-  return TASKS.map((dt)=>{
-    const m=sv.find((x)=>x.id===dt.id),ap=proofs.find((p)=>p.kind==="task"&&p.taskId===dt.id&&p.status==="approved"),pn=proofs.find((p)=>p.kind==="task"&&p.taskId===dt.id&&p.status==="pending");
-    const claimed=Boolean(m?.claimed||ap);return{...dt,claimed,pending:!claimed&&Boolean(pn)};
-  });
+const sv=Array.isArray(prof?.tasks)?prof.tasks:[];
+return TASKS.map((dt)=>{
+const m=sv.find((x)=>x.id===dt.id),ap=proofs.find((p)=>p.kind==="task"&&p.taskId===dt.id&&p.status==="approved"),pn=proofs.find((p)=>p.kind==="task"&&p.taskId===dt.id&&p.status==="pending");
+const claimed=Boolean(m?.claimed||ap);return{...dt,claimed,pending:!claimed&&Boolean(pn)};
+});
 }
 function render(){
-  if(!prof)return;
-  const b=Number(prof.balance||0).toFixed(2),sid=prof.shortUid||(prof.uid||"").slice(-6).toUpperCase();
-  $("home-balance").textContent=b;$("home-uid").textContent=sid;$("home-mobile").textContent="+91 "+(prof.mobile||"");
-  $("home-wallet-count").textContent=wlts.length;$("wallet-tab-balance").textContent=b;$("wallet-tab-count").textContent=wlts.length;
-  const txs=Array.isArray(prof.transactions)?prof.transactions:[];
-  $("home-tx-list").innerHTML=txs.length?txs.slice(0,5).map((t)=>{const cr=t.type==="credit";return`<div class="card-sm row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="xs mu">${esc(t.time)} · ${esc(t.status)}</div></div><div class="${cr?"tgr":"ter"}" style="font-size:12px;font-weight:800">${cr?"+":"-"}₹${Number(t.amount||0).toFixed(2)}</div></div>`;}).join(""):'<div class="card-sm mu" style="text-align:center">No INR transactions yet.</div>';
-  drawTasks();drawWlts();drawOrds();
-  const rf=prof.referrals||{registered:0,completed:0,earned:0};
-  $("ref-link-input").value=location.origin+location.pathname+"?ref="+sid;
-  $("ref-stat-reg").textContent=rf.registered||0;$("ref-stat-comp").textContent=rf.completed||0;$("ref-stat-earned").textContent="₹"+(rf.earned||0);
-  $("profile-name").textContent=prof.name||"HK User";$("profile-mobile").textContent="+91 "+(prof.mobile||"");
-  $("profile-short-uid").textContent=sid;$("profile-fb-uid").textContent=prof.uid||auth.currentUser?.uid||"—";
-  $("profile-pin-status").textContent=(!prof.appPin||prof.appPin==="123456")?"Default: 123456":"Custom PIN Set ✓";
-  if(prof.avatar){$("profile-avatar-img").src=prof.avatar;$("profile-avatar-img").classList.remove("hidden");$("profile-avatar-text").classList.add("hidden");}
-  else{$("profile-avatar-img").classList.add("hidden");$("profile-avatar-text").classList.remove("hidden");$("profile-avatar-text").textContent=(prof.name||"HK").slice(0,2).toUpperCase();}
-  syncTG();
+if(!prof)return;
+const b=Number(prof.balance||0).toFixed(2),sid=prof.shortUid||(prof.uid||"").slice(-6).toUpperCase();
+$("home-balance").textContent=b;$("home-uid").textContent=sid;$("home-mobile").textContent="+91 "+(prof.mobile||"");
+$("home-wallet-count").textContent=wlts.length;$("wallet-tab-balance").textContent=b;$("wallet-tab-count").textContent=wlts.length;
+const txs=Array.isArray(prof.transactions)?prof.transactions:[];
+$("home-tx-list").innerHTML=txs.length?txs.slice(0,5).map((t)=>{const cr=t.type==="credit";return`<div class="card-sm row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="xs mu">${esc(t.time)} · ${esc(t.status)}</div></div><div class="${cr?"tgr":"ter"}" style="font-size:12px;font-weight:800">${cr?"+":"-"}₹${Number(t.amount||0).toFixed(2)}</div></div>`;}).join(""):'<div class="card-sm mu" style="text-align:center">No INR transactions yet.</div>';
+drawTasks();drawWlts();drawOrds();
+const rf=prof.referrals||{registered:0,completed:0,earned:0};
+$("ref-link-input").value=location.origin+location.pathname+"?ref="+sid;
+$("ref-stat-reg").textContent=rf.registered||0;$("ref-stat-comp").textContent=rf.completed||0;$("ref-stat-earned").textContent="₹"+(rf.earned||0);
+$("profile-name").textContent=prof.name||"HK User";$("profile-mobile").textContent="+91 "+(prof.mobile||"");
+$("profile-short-uid").textContent=sid;$("profile-fb-uid").textContent=prof.uid||auth.currentUser?.uid||"—";
+$("profile-pin-status").textContent=(!prof.appPin||prof.appPin==="123456")?"Default: 123456":"Custom PIN Set ✓";
+if(prof.avatar){$("profile-avatar-img").src=prof.avatar;$("profile-avatar-img").classList.remove("hidden");$("profile-avatar-text").classList.add("hidden");}
+else{$("profile-avatar-img").classList.add("hidden");$("profile-avatar-text").classList.remove("hidden");$("profile-avatar-text").textContent=(prof.name||"HK").slice(0,2).toUpperCase();}
+syncTG();
 }
 function drawTasks(){
-  const ts=mergedTasks(),c=ts.filter((t)=>t.claimed).length;
-  $("home-task-progress-text").textContent=c+" / "+ts.length+" CLAIMED";
-  $("home-task-progress-bar").style.width=Math.round(c/ts.length*100)+"%";
-  $("home-tasks-list").innerHTML=ts.map((t)=>`<div class="card-sm row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="tgd xs" style="font-weight:800">+₹${t.reward} INR Bonus</div></div>${t.claimed?'<span class="badge b-gr">Claimed ✓</span>':t.pending?'<span class="badge b-gd">Pending</span>':`<button type="button" class="btn bg bsm" data-ct="${esc(t.id)}">Claim ₹${t.reward}</button>`}</div>`).join("");
+const ts=mergedTasks(),c=ts.filter((t)=>t.claimed).length;
+$("home-task-progress-text").textContent=c+" / "+ts.length+" CLAIMED";
+$("home-task-progress-bar").style.width=Math.round(c/ts.length*100)+"%";
+$("home-tasks-list").innerHTML=ts.map((t)=>`<div class="card-sm row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="tgd xs" style="font-weight:800">+₹${t.reward} INR Bonus</div></div>${t.claimed?'<span class="badge b-gr">Claimed ✓</span>':t.pending?'<span class="badge b-gd">Pending</span>':`<button type="button" class="btn bg bsm" data-ct="${esc(t.id)}">Claim ₹${t.reward}</button>`}</div>`).join("");
 }
 $("home-tasks-list").addEventListener("click",async(e)=>{
-  const btn=e.target.closest("[data-ct]");if(!btn)return;
-  if(!wlts.length){toast('Pehle "+" Wallet tab mein 1 wallet add karein!',"error");U.nav("wallet");return;}
-  const t=mergedTasks().find((x)=>x.id===btn.dataset.ct);if(!t||t.claimed||t.pending)return;
-  busy(btn,true,"...");
-  try{
-    await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:"TASK-"+t.id.replace("t_","").toUpperCase(),orderCode:"TASK-"+t.id.replace("t_","").toUpperCase(),kind:"task",taskId:t.id,method:t.title,amount:0,bonus:Number(t.reward),utr:"TASK:"+t.title,proofImg:"",status:"pending",createdAt:serverTimestamp()});
-    toast("Claim sent! Admin approve karne par ₹"+t.reward+" credit hoga.");
-  }catch(err){toast(err.message||"Claim fail","error");busy(btn,false);}
+const btn=e.target.closest("[data-ct]");if(!btn)return;
+if(!wlts.length){toast('Pehle "+" Wallet tab mein 1 wallet add karein!',"error");U.nav("wallet");return;}
+const t=mergedTasks().find((x)=>x.id===btn.dataset.ct);if(!t||t.claimed||t.pending)return;
+busy(btn,true,"...");
+try{
+await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:"TASK-"+t.id.replace("t_","").toUpperCase(),orderCode:"TASK-"+t.id.replace("t_","").toUpperCase(),kind:"task",taskId:t.id,method:t.title,amount:0,bonus:Number(t.reward),utr:"TASK:"+t.title,proofImg:"",status:"pending",createdAt:serverTimestamp()});
+toast("Claim sent! Admin approve karne par ₹"+t.reward+" credit hoga.");
+}catch(err){toast(err.message||"Claim fail","error");busy(btn,false);}
 });
-
 function togWF(){
-  const t=$("w-type").value,bk=t==="Bank Account",cs=t==="Custom Wallet";
-  $("w-custom-wrap").classList.toggle("hidden",!cs);$("w-upi-wrap").classList.toggle("hidden",bk);$("w-bank-wrap").classList.toggle("hidden",!bk);
-  $("w-identifier").required=!bk;$("w-custom-name").required=cs;$("w-bank-name").required=bk;$("w-bank-acc").required=bk;$("w-bank-ifsc").required=bk;
+const t=$("w-type").value,bk=t==="Bank Account",cs=t==="Custom Wallet";
+$("w-custom-wrap").classList.toggle("hidden",!cs);$("w-upi-wrap").classList.toggle("hidden",bk);$("w-bank-wrap").classList.toggle("hidden",!bk);
+$("w-identifier").required=!bk;$("w-custom-name").required=cs;$("w-bank-name").required=bk;$("w-bank-acc").required=bk;$("w-bank-ifsc").required=bk;
 }
 $("w-type").addEventListener("change",togWF);
 function openAddW(){
-  $("w-type").value="Paytm";$("w-custom-name").value="";$("w-holder").value=prof?.name||"";$("w-identifier").value="";
-  $("w-bank-name").value="";$("w-bank-acc").value="";$("w-bank-ifsc").value="";$("w-note").value="";$("w-pin").value="";
-  togWF();U.om("add-wallet-modal");
+$("w-type").value="Paytm";$("w-custom-name").value="";$("w-holder").value=prof?.name||"";$("w-identifier").value="";
+$("w-bank-name").value="";$("w-bank-acc").value="";$("w-bank-ifsc").value="";$("w-note").value="";$("w-pin").value="";
+togWF();U.om("add-wallet-modal");
 }
 $("form-add-wallet").addEventListener("submit",async(e)=>{
-  e.preventDefault();if(!auth.currentUser||!prof)return;
-  if($("w-pin").value.trim()!==(prof.appPin||"123456"))return toast("Galat 6-digit App PIN! (Default: 123456)","error");
-  const type=$("w-type").value,holder=$("w-holder").value.trim(),note=$("w-note").value.trim();
-  let label=type,val="",ifsc="",bankName="";
-  if(type==="Bank Account"){bankName=$("w-bank-name").value.trim();label=bankName;val=$("w-bank-acc").value.trim();ifsc=$("w-bank-ifsc").value.trim().toUpperCase();}
-  else{if(type==="Custom Wallet"&&$("w-custom-name").value.trim())label=$("w-custom-name").value.trim();val=$("w-identifier").value.trim();}
-  const b=$("btn-save-wallet");busy(b,true,"Saving...");
-  try{
-    await addDoc(collection(db,"wallets"),{ownerUid:auth.currentUser.uid,userName:prof.name||"HK User",mobile:prof.mobile||"",type,label,holder,bankName,upiOrAccount:val,ifsc,note,status:"pending",isPrimary:!wlts.length,createdAt:serverTimestamp()});
-    U.cm("add-wallet-modal");toast(label+" wallet added!");
-  }catch(err){toast(err.message||"Save failed","error");}finally{busy(b,false);}
+e.preventDefault();if(!auth.currentUser||!prof)return;
+if($("w-pin").value.trim()!==(prof.appPin||"123456"))return toast("Galat 6-digit App PIN! (Default: 123456)","error");
+const type=$("w-type").value,holder=$("w-holder").value.trim(),note=$("w-note").value.trim();
+let label=type,val="",ifsc="",bankName="";
+if(type==="Bank Account"){bankName=$("w-bank-name").value.trim();label=bankName;val=$("w-bank-acc").value.trim();ifsc=$("w-bank-ifsc").value.trim().toUpperCase();}
+else{if(type==="Custom Wallet"&&$("w-custom-name").value.trim())label=$("w-custom-name").value.trim();val=$("w-identifier").value.trim();}
+const b=$("btn-save-wallet");busy(b,true,"Saving...");
+try{
+await addDoc(collection(db,"wallets"),{ownerUid:auth.currentUser.uid,userName:prof.name||"HK User",mobile:prof.mobile||"",type,label,holder,bankName,upiOrAccount:val,ifsc,note,status:"pending",isPrimary:!wlts.length,createdAt:serverTimestamp()});
+U.cm("add-wallet-modal");toast(label+" wallet added!");
+}catch(err){toast(err.message||"Save failed","error");}finally{busy(b,false);}
 });
 function drawWlts(){
-  $("wallets-list").innerHTML=wlts.length?wlts.map((w)=>{
-    const idTxt=w.type==="Bank Account"&&String(w.upiOrAccount).length>4?"A/C ••••"+String(w.upiOrAccount).slice(-4):(w.upiOrAccount||"");
-    const sub=w.ifsc?("IFSC: "+w.ifsc+(w.note?" · "+w.note:"")):(w.note||"Linked INR Wallet");
-    const act=w.status==="verified"||w.status==="Active";
-    return`<div class="card sp2" style="${w.isPrimary?"border-color:rgba(16,185,129,.55)":""}"><div class="row" style="align-items:flex-start"><div class="f1"><div class="flex" style="gap:6px"><b style="font-size:13.5px">${esc(w.label||w.type)}</b>${w.isPrimary?'<span class="badge b-gr">Primary</span>':""}</div><div class="mono" style="font-size:12px;font-weight:700;margin-top:2px">${esc(idTxt)}</div><div class="xs mu">${esc(w.holder||prof?.name||"")} · ${esc(sub)}</div></div><span class="badge ${act?"b-gr":w.status==="rejected"?"b-er":"b-gd"}">${act?"Active":w.status==="rejected"?"Rejected":"Pending Review"}</span></div><div class="flex" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--bd)">${!w.isPrimary?`<button type="button" class="btn bsec bsm" data-pw="${esc(w.id)}">Set Primary</button>`:""}<button type="button" class="btn br bsm" data-dw="${esc(w.id)}">Delete</button></div></div>`;
-  }).join(""):'<div class="card" style="text-align:center"><b style="font-size:13px">No Wallets Added Yet</b><p class="mu" style="margin-top:4px">Tap "+ Add Wallet" above to bind Paytm, PhonePe, Bank or Custom Wallet.</p></div>';
+$("wallets-list").innerHTML=wlts.length?wlts.map((w)=>{
+const idTxt=w.type==="Bank Account"&&String(w.upiOrAccount).length>4?"A/C ••••"+String(w.upiOrAccount).slice(-4):(w.upiOrAccount||"");
+const sub=w.ifsc?("IFSC: "+w.ifsc+(w.note?" · "+w.note:"")):(w.note||"Linked INR Wallet");
+const act=w.status==="verified"||w.status==="Active";
+return`<div class="card sp2" style="${w.isPrimary?"border-color:rgba(16,185,129,.55)":""}"><div class="row" style="align-items:flex-start"><div class="f1"><div class="flex" style="gap:6px"><b style="font-size:13.5px">${esc(w.label||w.type)}</b>${w.isPrimary?'<span class="badge b-gr">Primary</span>':""}</div><div class="mono" style="font-size:12px;font-weight:700;margin-top:2px">${esc(idTxt)}</div><div class="xs mu">${esc(w.holder||prof?.name||"")} · ${esc(sub)}</div></div><span class="badge ${act?"b-gr":w.status==="rejected"?"b-er":"b-gd"}">${act?"Active":w.status==="rejected"?"Rejected":"Pending Review"}</span></div><div class="flex" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--bd)">${!w.isPrimary?`<button type="button" class="btn bsec bsm" data-pw="${esc(w.id)}">Set Primary</button>`:""}<button type="button" class="btn br bsm" data-dw="${esc(w.id)}">Delete</button></div></div>`;
+}).join(""):'<div class="card" style="text-align:center"><b style="font-size:13px">No Wallets Added Yet</b><p class="mu" style="margin-top:4px">Tap "+ Add Wallet" above to bind Paytm, PhonePe, Bank or Custom Wallet.</p></div>';
 }
 $("wallets-list").addEventListener("click",async(e)=>{
-  const p=e.target.closest("[data-pw]"),d=e.target.closest("[data-dw]");
-  if(p){try{const id=p.dataset.pw;await Promise.all(wlts.map((w)=>updateDoc(doc(db,"wallets",w.id),{isPrimary:w.id===id})));toast("Primary wallet updated!");}catch(_){toast("Updated Firestore Rules publish karein.","error");}}
-  else if(d){delWid=d.dataset.dw;U.om("confirm-delete-modal");}
+const p=e.target.closest("[data-pw]"),d=e.target.closest("[data-dw]");
+if(p){try{const id=p.dataset.pw;await Promise.all(wlts.map((w)=>updateDoc(doc(db,"wallets",w.id),{isPrimary:w.id===id})));toast("Primary wallet updated!");}catch(_){toast("Updated Firestore Rules publish karein.","error");}}
+else if(d){delWid=d.dataset.dw;U.om("confirm-delete-modal");}
 });
 $("btn-confirm-del-wallet").addEventListener("click",async()=>{
-  if(!delWid)return;try{await deleteDoc(doc(db,"wallets",delWid));delWid=null;U.cm("confirm-delete-modal");toast("Wallet removed");}catch(err){toast(err.message||"Delete failed","error");}
+if(!delWid)return;try{await deleteDoc(doc(db,"wallets",delWid));delWid=null;U.cm("confirm-delete-modal");toast("Wallet removed");}catch(err){toast(err.message||"Delete failed","error");}
 });
-
 function setOTab(t){
-  oTab=t;["active","pending","processed"].forEach((k)=>$("order-tab-"+k).classList.toggle("on",k===t));
-  $("order-bracket-wrap").classList.toggle("hidden",t!=="active");drawOrds();
+oTab=t;["active","pending","processed"].forEach((k)=>$("order-tab-"+k).classList.toggle("on",k===t));
+$("order-bracket-wrap").classList.toggle("hidden",t!=="active");drawOrds();
 }
 document.querySelectorAll("[data-order-tab]").forEach((b)=>b.addEventListener("click",()=>setOTab(b.dataset.orderTab)));
 document.querySelectorAll(".pill").forEach((p)=>p.addEventListener("click",()=>{
-  oBrk=p.dataset.bracket;document.querySelectorAll(".pill").forEach((x)=>x.classList.toggle("on",x.dataset.bracket===oBrk));drawOrds();
+oBrk=p.dataset.bracket;document.querySelectorAll(".pill").forEach((x)=>x.classList.toggle("on",x.dataset.bracket===oBrk));drawOrds();
 }));
 $("btn-see-all-tx").addEventListener("click",()=>{U.nav("orders");setOTab("processed");});
 function drawOrds(){
-  const el=$("orders-list");if(!el)return;
-  if(oTab==="active"){
-    let ls=ords.map((o)=>({...o,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),method:o.method||"UPI",bracket:o.bracket||brk(Number(o.amount||0))}));
-    if(oBrk!=="all")ls=ls.filter((o)=>o.bracket===oBrk);
-    el.innerHTML=ls.length?ls.map((o)=>`<div class="card row"><div><div class="flex" style="gap:6px"><span class="mono mu" style="font-weight:700">#${esc(o.code)}</span><span class="badge b-gr">${esc(o.method)}</span></div><div style="font-size:18px;font-weight:900;margin-top:4px">₹${Number(o.amount||0).toLocaleString("en-IN")}</div><div class="tgd xs" style="font-weight:800">Reward: +₹${Number(o.bonus||0).toFixed(2)} INR</div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Accept Order</button></div>`).join(""):'<div class="card mu" style="text-align:center">No active INR orders in this range right now.</div>';
-  }else if(oTab==="pending"){
-    const rev=proofs.filter((p)=>p.status==="pending");
-    const hd=drafts.map((d)=>`<div class="card sp2" style="border-color:rgba(245,158,11,.4)"><div class="row"><span class="mono xs" style="font-weight:700">#${esc(d.code)} · ${esc(d.method)}</span><span class="badge b-gd">Awaiting Proof</span></div><div class="row"><div><b style="font-size:16px">₹${Number(d.amount).toLocaleString("en-IN")}</b><div class="tgd xs" style="font-weight:700">Bonus: +₹${Number(d.bonus).toFixed(2)}</div></div><button type="button" class="btn bg bsm" data-ud="${esc(d.draftId)}">Upload Proof</button></div></div>`).join("");
-    const hr=rev.map((p)=>`<div class="card sp2" style="border-color:rgba(14,165,233,.4)"><div class="row"><span class="mono xs" style="font-weight:700">#${esc(p.orderCode||p.orderId)} · ${esc(p.method||"UPI")}</span><span class="badge b-sk">Under Review</span></div><div class="row"><div><b style="font-size:16px">${p.kind==="task"?"Task Reward":"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><div class="tgd xs" style="font-weight:700">Bonus: +₹${Number(p.bonus||0).toFixed(2)}</div></div><div class="xs mu">UTR: <b class="mono">${esc(p.utr)}</b></div></div></div>`).join("");
-    el.innerHTML=(hd+hr)||'<div class="card mu" style="text-align:center">No pending orders. Accept one from Active tab.</div>';
-  }else{
-    const dn=proofs.filter((p)=>p.status==="approved"||p.status==="rejected");
-    el.innerHTML=dn.length?dn.map((p)=>{const ok=p.status==="approved";return`<div class="card row" style="border-color:${ok?"rgba(16,185,129,.4)":"rgba(244,63,94,.4)"}"><div><div class="mono xs" style="font-weight:700">#${esc(p.orderCode||p.orderId)} · ${esc(p.utr||"N/A")}</div><b style="font-size:15px">${p.kind==="task"?esc(p.method||"Task"):"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><div class="xs ${ok?"tgr":"ter"}" style="font-weight:800">${ok?"Credited +₹"+Number(p.bonus||0).toFixed(2):"Rejected by Admin"}</div></div><span class="badge ${ok?"b-gr":"b-er"}">${ok?"Approved (Real)":"Rejected (Fake)"}</span></div>`;}).join(""):'<div class="card mu" style="text-align:center">No processed orders yet.</div>';
-  }
+const el=$("orders-list");if(!el)return;
+if(oTab==="active"){
+let ls=ords.map((o)=>({...o,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),method:o.method||"UPI",bracket:o.bracket||brk(Number(o.amount||0))}));
+if(oBrk!=="all")ls=ls.filter((o)=>o.bracket===oBrk);
+el.innerHTML=ls.length?ls.map((o)=>`<div class="card row"><div><div class="flex" style="gap:6px"><span class="mono mu" style="font-weight:700">#${esc(o.code)}</span><span class="badge b-gr">${esc(o.method)}</span></div><div style="font-size:18px;font-weight:900;margin-top:4px">₹${Number(o.amount||0).toLocaleString("en-IN")}</div><div class="tgd xs" style="font-weight:800">Reward: +₹${Number(o.bonus||0).toFixed(2)} INR</div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Accept Order</button></div>`).join(""):'<div class="card mu" style="text-align:center">No active INR orders in this range right now.</div>';
+}else if(oTab==="pending"){
+const rev=proofs.filter((p)=>p.status==="pending");
+const hd=drafts.map((d)=>`<div class="card sp2" style="border-color:rgba(245,158,11,.4)"><div class="row"><span class="mono xs" style="font-weight:700">#${esc(d.code)} · ${esc(d.method)}</span><span class="badge b-gd">Awaiting Proof</span></div><div class="row"><div><b style="font-size:16px">₹${Number(d.amount).toLocaleString("en-IN")}</b><div class="tgd xs" style="font-weight:700">Bonus: +₹${Number(d.bonus).toFixed(2)}</div></div><button type="button" class="btn bg bsm" data-ud="${esc(d.draftId)}">Upload Proof</button></div></div>`).join("");
+const hr=rev.map((p)=>`<div class="card sp2" style="border-color:rgba(14,165,233,.4)"><div class="row"><span class="mono xs" style="font-weight:700">#${esc(p.orderCode||p.orderId)} · ${esc(p.method||"UPI")}</span><span class="badge b-sk">Under Review</span></div><div class="row"><div><b style="font-size:16px">${p.kind==="task"?"Task Reward":"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><div class="tgd xs" style="font-weight:700">Bonus: +₹${Number(p.bonus||0).toFixed(2)}</div></div><div class="xs mu">UTR: <b class="mono">${esc(p.utr)}</b></div></div></div>`).join("");
+el.innerHTML=(hd+hr)||'<div class="card mu" style="text-align:center">No pending orders. Accept one from Active tab.</div>';
+}else{
+const dn=proofs.filter((p)=>p.status==="approved"||p.status==="rejected");
+el.innerHTML=dn.length?dn.map((p)=>{const ok=p.status==="approved";return`<div class="card row" style="border-color:${ok?"rgba(16,185,129,.4)":"rgba(244,63,94,.4)"}"><div><div class="mono xs" style="font-weight:700">#${esc(p.orderCode||p.orderId)} · ${esc(p.utr||"N/A")}</div><b style="font-size:15px">${p.kind==="task"?esc(p.method||"Task"):"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><div class="xs ${ok?"tgr":"ter"}" style="font-weight:800">${ok?"Credited +₹"+(p.kind==="task"?Number(p.bonus||0):Number(p.amount||0)+Number(p.bonus||0)).toFixed(2):"Rejected by Admin"}</div></div><span class="badge ${ok?"b-gr":"b-er"}">${ok?"Approved (Real)":"Rejected (Fake)"}</span></div>`;}).join(""):'<div class="card mu" style="text-align:center">No processed orders yet.</div>';
+}
 }
 $("orders-list").addEventListener("click",(e)=>{
-  const ao=e.target.closest("[data-ao]"),ud=e.target.closest("[data-ud]");
-  if(ao){
-    if(!wlts.length){toast("Pehle wallet add karein!","error");U.nav("wallet");return;}
-    const o=ords.find((x)=>x.id===ao.dataset.ao);if(!o)return;
-    const it={draftId:"DRF-"+Date.now(),orderId:o.id,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),amount:Number(o.amount),bonus:Number(o.bonus),method:o.method||"UPI"};
-    drafts.unshift(it);saveDrf();toast("Order accepted! Upload UTR & screenshot.");setOTab("pending");openPrf(it);
-  }else if(ud){const d=drafts.find((x)=>x.draftId===ud.dataset.ud);if(d)openPrf(d);}
+const ao=e.target.closest("[data-ao]"),ud=e.target.closest("[data-ud]");
+if(ao){
+if(!wlts.length){toast("Pehle wallet add karein!","error");U.nav("wallet");return;}
+const o=ords.find((x)=>x.id===ao.dataset.ao);if(!o)return;
+const it={draftId:"DRF-"+Date.now(),orderId:o.id,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),amount:Number(o.amount),bonus:Number(o.bonus),method:o.method||"UPI"};
+drafts.unshift(it);saveDrf();toast("Order accepted! Upload UTR & screenshot.");setOTab("pending");openPrf(it);
+}else if(ud){const d=drafts.find((x)=>x.draftId===ud.dataset.ud);if(d)openPrf(d);}
 });
 function openPrf(d){
-  pDrf=d.draftId;pImg="";$("proof-modal-subtitle").textContent="Order #"+d.code+" · ₹"+Number(d.amount).toLocaleString("en-IN");
-  $("proof-utr-input").value="";$("proof-file-input").value="";$("proof-file-preview").classList.add("hidden");U.om("submit-proof-modal");
+pDrf=d.draftId;pImg="";$("proof-modal-subtitle").textContent="Order #"+d.code+" · ₹"+Number(d.amount).toLocaleString("en-IN");
+$("proof-utr-input").value="";$("proof-file-input").value="";$("proof-file-preview").classList.add("hidden");U.om("submit-proof-modal");
 }
 $("proof-file-input").addEventListener("change",async(e)=>{
-  const f=e.target.files?.[0];if(!f)return;
-  try{let d=await compImg(f,640,.55);if(d.length>5e5)d=await compImg(f,480,.4);pImg=d;$("proof-file-preview").src=d;$("proof-file-preview").classList.remove("hidden");}catch(_){toast("Image process failed","error");}
+const f=e.target.files?.[0];if(!f)return;
+try{let d=await compImg(f,640,.55);if(d.length>5e5)d=await compImg(f,480,.4);pImg=d;$("proof-file-preview").src=d;$("proof-file-preview").classList.remove("hidden");}catch(_){toast("Image process failed","error");}
 });
 $("form-proof").addEventListener("submit",async(e)=>{
-  e.preventDefault();const d=drafts.find((x)=>x.draftId===pDrf);if(!d||!auth.currentUser||!prof)return;
-  const b=$("btn-proof-submit");busy(b,true,"Uploading...");
-  try{
-    await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:d.orderId,orderCode:d.code,kind:"order",method:d.method,amount:Number(d.amount),bonus:Number(d.bonus),utr:$("proof-utr-input").value.trim(),proofImg:pImg||"",status:"pending",createdAt:serverTimestamp()});
-    drafts=drafts.filter((x)=>x.draftId!==d.draftId);saveDrf();U.cm("submit-proof-modal");toast("Proof sent to Admin Panel!");
-  }catch(err){toast(err.message||"Submit failed","error");}finally{busy(b,false);}
+e.preventDefault();const d=drafts.find((x)=>x.draftId===pDrf);if(!d||!auth.currentUser||!prof)return;
+const b=$("btn-proof-submit");busy(b,true,"Uploading...");
+try{
+await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:d.orderId,orderCode:d.code,kind:"order",method:d.method,amount:Number(d.amount),bonus:Number(d.bonus),utr:$("proof-utr-input").value.trim(),proofImg:pImg||"",status:"pending",createdAt:serverTimestamp()});
+drafts=drafts.filter((x)=>x.draftId!==d.draftId);saveDrf();U.cm("submit-proof-modal");toast("Proof sent to Admin Panel!");
+}catch(err){toast(err.message||"Submit failed","error");}finally{busy(b,false);}
 });
-
 $("btn-copy-ref").addEventListener("click",()=>U.cp($("ref-link-input").value,"Invite link copied!"));
 $("btn-share-ref").addEventListener("click",()=>{
-  const lnk=$("ref-link-input").value,tx="Join HK Pay & manage your INR wallets & rewards: "+lnk;
-  if(navigator.share)navigator.share({title:"HK Pay",text:tx,url:lnk}).catch(()=>{});else U.cp(tx,"Invite message copied!");
+const lnk=$("ref-link-input").value,tx="Join HK Pay & manage your INR wallets & rewards: "+lnk;
+if(navigator.share)navigator.share({title:"HK Pay",text:tx,url:lnk}).catch(()=>{});else U.cp(tx,"Invite message copied!");
 });
 $("btn-copy-fb-uid").addEventListener("click",()=>U.cp($("profile-fb-uid").textContent.trim(),"Firebase UID copied!"));
 $("btn-copy-tg").addEventListener("click",()=>U.cp("@"+tg,"Telegram handle copied!"));
 $("avatar-file-input").addEventListener("change",async(e)=>{
-  const f=e.target.files?.[0];if(!f||!auth.currentUser)return;
-  try{await updateDoc(doc(db,"users",auth.currentUser.uid),{avatar:await compImg(f,220,.7)});toast("Profile photo updated!");}catch(_){toast("Photo update fail (Rules check karein).","error");}
+const f=e.target.files?.[0];if(!f||!auth.currentUser)return;
+try{await updateDoc(doc(db,"users",auth.currentUser.uid),{avatar:await compImg(f,220,.7)});toast("Profile photo updated!");}catch(_){toast("Photo update fail (Rules check karein).","error");}
 });
 $("btn-open-edit-profile").addEventListener("click",()=>{$("edit-name").value=prof?.name||"";$("edit-telegram").value=prof?.telegram||"";U.om("edit-profile-modal");});
 $("form-edit-profile").addEventListener("submit",async(e)=>{
-  e.preventDefault();if(!auth.currentUser)return;
-  try{await updateDoc(doc(db,"users",auth.currentUser.uid),{name:$("edit-name").value.trim(),telegram:$("edit-telegram").value.trim()});U.cm("edit-profile-modal");toast("Profile updated!");}catch(_){toast("Update failed","error");}
+e.preventDefault();if(!auth.currentUser)return;
+try{await updateDoc(doc(db,"users",auth.currentUser.uid),{name:$("edit-name").value.trim(),telegram:$("edit-telegram").value.trim()});U.cm("edit-profile-modal");toast("Profile updated!");}catch(_){toast("Update failed","error");}
 });
 $("form-pin").addEventListener("submit",async(e)=>{
-  e.preventDefault();if(!auth.currentUser)return;const p=$("new-app-pin").value.trim();if(!/^\d{6}$/.test(p))return toast("Valid 6-digit PIN daalein.","error");
-  try{await updateDoc(doc(db,"users",auth.currentUser.uid),{appPin:p});$("new-app-pin").value="";U.cm("pin-modal");toast("6-Digit PIN updated!");}catch(_){toast("PIN update failed","error");}
+e.preventDefault();if(!auth.currentUser)return;const p=$("new-app-pin").value.trim();if(!/^\d{6}$/.test(p))return toast("Valid 6-digit PIN daalein.","error");
+try{await updateDoc(doc(db,"users",auth.currentUser.uid),{appPin:p});$("new-app-pin").value="";U.cm("pin-modal");toast("6-Digit PIN updated!");}catch(_){toast("PIN update failed","error");}
 });
 $("btn-sec-ok").addEventListener("click",()=>U.cm("security-modal"));
 $("btn-sec-today").addEventListener("click",async()=>{U.cm("security-modal");if(auth.currentUser)try{await updateDoc(doc(db,"users",auth.currentUser.uid),{hideSecurityDate:new Date().toDateString()});}catch(_){}});
 $("form-support").addEventListener("submit",(e)=>{
-  e.preventDefault();const inp=$("support-input"),tx=inp.value.trim();if(!tx)return;
-  const bx=$("support-messages");bx.innerHTML+=`<div class="cb cb-out">${esc(tx)}</div>`;inp.value="";bx.scrollTop=bx.scrollHeight;
-  setTimeout(()=>{bx.innerHTML+=`<div class="cb cb-in">Thank you! Query noted for ID <b>${esc(prof?.shortUid||"")}</b>. Direct help: <b>@${esc(tg)}</b>.</div>`;bx.scrollTop=bx.scrollHeight;},500);
+e.preventDefault();const inp=$("support-input"),tx=inp.value.trim();if(!tx)return;
+const bx=$("support-messages");bx.innerHTML+=`<div class="cb cb-out">${esc(tx)}</div>`;inp.value="";bx.scrollTop=bx.scrollHeight;
+setTimeout(()=>{bx.innerHTML+=`<div class="cb cb-in">Thank you! Query noted for ID <b>${esc(prof?.shortUid||"")}</b>. Direct help: <b>@${esc(tg)}</b>.</div>`;bx.scrollTop=bx.scrollHeight;},500);
 });
-
 function aBox(err){
-  const el=$("admin-err-box");if(!err){el.classList.add("hidden");return;}
-  const m=String(err.message||err);
-  el.textContent=m.includes("insufficient permissions")?"Admin permission blocked hai. Niche Section 8 se UID Copy karein aur Firestore Rules mein AAPKA_ADMIN_UID ki jagah paste karke Publish karein.":m;
-  el.classList.remove("hidden");
+const el=$("admin-err-box");if(!err){el.classList.add("hidden");return;}
+const m=String(err.message||err);
+el.textContent=m.includes("insufficient permissions")?"Admin permission blocked hai. Niche Section 8 se UID Copy karein aur Firestore Rules mein AAPKA_ADMIN_UID ki jagah paste karke Publish karein.":m;
+el.classList.remove("hidden");
 }
 async function loadAdmin(){
-  const uid=auth.currentUser?.uid||"";$("admin-uid-box").textContent=uid||"Pehle login karein.";aBox(null);if(!uid)return;
-  try{
-    const [pS,oS,wS,uS]=await Promise.all([getDocs(collection(db,"orderProofs")),getDocs(collection(db,"orders")),getDocs(collection(db,"wallets")),getDocs(collection(db,"users"))]);
-    pMap={};const pp=pS.docs.map((d)=>({id:d.id,...d.data()})).filter((p)=>p.status==="pending").sort(newest);
-    $("admin-pending-ord-count").textContent=pp.length+" Pending";
-    $("admin-orders-verify-list").innerHTML=pp.length?pp.map((p)=>{pMap[p.id]=p;return`<div class="card-sm sp2" style="border-color:rgba(244,63,94,.4)"><div class="row xs"><b>#${esc(p.orderCode||p.orderId)} · ${p.kind==="task"?esc(p.method||"Task"):"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><b class="tgd">Bonus: ₹${Number(p.bonus||0).toFixed(2)}</b></div><div class="xs mu">User: <b>${esc(p.userName||"User")}</b> (+91 ${esc(p.mobile||"")})<br/>UTR: <b class="mono tgr">${esc(p.utr)}</b></div><div class="flex">${p.proofImg?`<button type="button" class="btn bsec bsm shrink0" data-ai="${esc(p.id)}">View</button>`:""}<button type="button" class="btn bg bsm f1" data-av="${esc(p.id)}" data-r="1">✓ Real</button><button type="button" class="btn bsm f1" style="background:var(--er);color:#fff" data-av="${esc(p.id)}" data-r="0">✕ Fake</button></div></div>`;}).join(""):'<div class="card-sm mu">No pending payment proofs.</div>';
-    const ao=oS.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);
-    $("admin-manage-orders-list").innerHTML=ao.length?ao.map((o)=>{const cd2=o.code||("HK-"+o.id.slice(-4).toUpperCase());return`<div class="card-sm row"><div><b style="font-size:12px">#${esc(cd2)} · ₹${Number(o.amount||0).toLocaleString("en-IN")} <span class="tgd">(+₹${Number(o.bonus||0).toFixed(2)})</span></b><div class="xs mu">${esc(o.method||"UPI")} · ₹${esc(o.bracket||brk(Number(o.amount||0)))}</div></div><div class="flex" style="gap:5px"><button type="button" class="badge ${o.isActive?"b-gr":"b-er"}" style="border:0;cursor:pointer" data-at="${esc(o.id)}" data-nx="${o.isActive?"0":"1"}">${o.isActive?"ON":"OFF"}</button><button type="button" class="badge b-er" style="border:0;cursor:pointer" data-ad="${esc(o.id)}">✕</button></div></div>`;}).join(""):'<div class="card-sm mu">No orders yet.</div>';
-    const pw=wS.docs.map((d)=>({id:d.id,...d.data()})).filter((w)=>w.status==="pending").sort(newest);
-    $("admin-wallets-list").innerHTML=pw.length?pw.map((w)=>`<div class="card-sm row"><div class="f1"><div class="tr" style="font-size:12px;font-weight:700">${esc(w.label||w.type)} · ${esc(w.upiOrAccount)}${w.ifsc?" ("+esc(w.ifsc)+")":""}</div><div class="xs mu">${esc(w.userName||w.holder||"")} ${w.mobile?"(+91 "+esc(w.mobile)+")":""}</div></div><div class="flex shrink0" style="gap:4px"><button type="button" class="btn bg bsm" data-aw="${esc(w.id)}" data-st="verified">Approve</button><button type="button" class="btn br bsm" data-aw="${esc(w.id)}" data-st="rejected">✕</button></div></div>`).join(""):'<div class="card-sm mu">All wallets verified.</div>';
-    uList=uS.docs.map((d)=>d.data()).sort(newest);
-    $("admin-users-list").innerHTML=uList.map((u)=>`<div class="card-sm row"><div class="f1"><div class="tr" style="font-size:12px;font-weight:700">${esc(u.name)} <span class="xs mu">(${esc(u.shortUid||(u.uid||"").slice(-6))})</span></div><div class="xs mu tr">+91 ${esc(u.mobile)} · ${esc(u.uid)}</div></div><b class="tgr shrink0" style="font-size:12px">₹${Number(u.balance||0).toFixed(2)}</b></div>`).join("");
-    $("admin-adj-user").innerHTML='<option value="">Select User...</option>'+uList.map((u)=>`<option value="${esc(u.uid)}">${esc(u.name)} (+91 ${esc(u.mobile)}) — ₹${Number(u.balance||0).toFixed(2)}</option>`).join("");
-  }catch(err){aBox(err);}
+const uid=auth.currentUser?.uid||"";$("admin-uid-box").textContent=uid||"Pehle login karein.";aBox(null);if(!uid)return;
+try{
+const [pS,oS,wS,uS]=await Promise.all([getDocs(collection(db,"orderProofs")),getDocs(collection(db,"orders")),getDocs(collection(db,"wallets")),getDocs(collection(db,"users"))]);
+pMap={};const pp=pS.docs.map((d)=>({id:d.id,...d.data()})).filter((p)=>p.status==="pending").sort(newest);
+$("admin-pending-ord-count").textContent=pp.length+" Pending";
+$("admin-orders-verify-list").innerHTML=pp.length?pp.map((p)=>{pMap[p.id]=p;return`<div class="card-sm sp2" style="border-color:rgba(244,63,94,.4)"><div class="row xs"><b>#${esc(p.orderCode||p.orderId)} · ${p.kind==="task"?esc(p.method||"Task"):"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><b class="tgd">Bonus: ₹${Number(p.bonus||0).toFixed(2)}</b></div><div class="xs mu">User: <b>${esc(p.userName||"User")}</b> (+91 ${esc(p.mobile||"")})<br/>UTR: <b class="mono tgr">${esc(p.utr)}</b></div><div class="flex">${p.proofImg?`<button type="button" class="btn bsec bsm shrink0" data-ai="${esc(p.id)}">View</button>`:""}<button type="button" class="btn bg bsm f1" data-av="${esc(p.id)}" data-r="1">✓ Real</button><button type="button" class="btn bsm f1" style="background:var(--er);color:#fff" data-av="${esc(p.id)}" data-r="0">✕ Fake</button></div></div>`;}).join(""):'<div class="card-sm mu">No pending payment proofs.</div>';
+const ao=oS.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);
+$("admin-manage-orders-list").innerHTML=ao.length?ao.map((o)=>{const cd2=o.code||("HK-"+o.id.slice(-4).toUpperCase());return`<div class="card-sm row"><div><b style="font-size:12px">#${esc(cd2)} · ₹${Number(o.amount||0).toLocaleString("en-IN")} <span class="tgd">(+₹${Number(o.bonus||0).toFixed(2)})</span></b><div class="xs mu">${esc(o.method||"UPI")} · ₹${esc(o.bracket||brk(Number(o.amount||0)))}</div></div><div class="flex" style="gap:5px"><button type="button" class="badge ${o.isActive?"b-gr":"b-er"}" style="border:0;cursor:pointer" data-at="${esc(o.id)}" data-nx="${o.isActive?"0":"1"}">${o.isActive?"ON":"OFF"}</button><button type="button" class="badge b-er" style="border:0;cursor:pointer" data-ad="${esc(o.id)}">✕</button></div></div>`;}).join(""):'<div class="card-sm mu">No orders yet.</div>';
+const pw=wS.docs.map((d)=>({id:d.id,...d.data()})).filter((w)=>w.status==="pending").sort(newest);
+$("admin-wallets-list").innerHTML=pw.length?pw.map((w)=>`<div class="card-sm row"><div class="f1"><div class="tr" style="font-size:12px;font-weight:700">${esc(w.label||w.type)} · ${esc(w.upiOrAccount)}${w.ifsc?" ("+esc(w.ifsc)+")":""}</div><div class="xs mu">${esc(w.userName||w.holder||"")} ${w.mobile?"(+91 "+esc(w.mobile)+")":""}</div></div><div class="flex shrink0" style="gap:4px"><button type="button" class="btn bg bsm" data-aw="${esc(w.id)}" data-st="verified">Approve</button><button type="button" class="btn br bsm" data-aw="${esc(w.id)}" data-st="rejected">✕</button></div></div>`).join(""):'<div class="card-sm mu">All wallets verified.</div>';
+uList=uS.docs.map((d)=>d.data()).sort(newest);
+$("admin-users-list").innerHTML=uList.map((u)=>`<div class="card-sm row"><div class="f1"><div class="tr" style="font-size:12px;font-weight:700">${esc(u.name)} <span class="xs mu">(${esc(u.shortUid||(u.uid||"").slice(-6))})</span></div><div class="xs mu tr">+91 ${esc(u.mobile)} · ${esc(u.uid)}</div></div><b class="tgr shrink0" style="font-size:12px">₹${Number(u.balance||0).toFixed(2)}</b></div>`).join("");
+$("admin-adj-user").innerHTML='<option value="">Select User...</option>'+uList.map((u)=>`<option value="${esc(u.uid)}">${esc(u.name)} (+91 ${esc(u.mobile)}) — ₹${Number(u.balance||0).toFixed(2)}</option>`).join("");
+}catch(err){aBox(err);}
 }
 $("btn-admin-refresh").addEventListener("click",loadAdmin);
 $("btn-admin-copy-uid").addEventListener("click",()=>U.cp($("admin-uid-box").textContent.trim(),"Admin UID copied!"));
 $("admin-ord-amount").addEventListener("input",()=>{const a=Number($("admin-ord-amount").value||0);if(a>0)$("admin-ord-bonus").value=(a*.039+6).toFixed(2);});
 $("form-admin-order").addEventListener("submit",async(e)=>{
-  e.preventDefault();const amt=Number($("admin-ord-amount").value),bn=Number($("admin-ord-bonus").value),md=$("admin-ord-method").value,code="HK-"+Math.floor(1000+Math.random()*9000),b=$("btn-admin-publish");
-  busy(b,true,"...");try{await addDoc(collection(db,"orders"),{code,amount:amt,bracket:brk(amt),bonus:bn,method:md,isActive:true,createdAt:serverTimestamp()});$("form-admin-order").reset();toast("Order #"+code+" published!");await loadAdmin();}catch(err){aBox(err);}finally{busy(b,false);}
+e.preventDefault();const amt=Number($("admin-ord-amount").value),bn=Number($("admin-ord-bonus").value),md=$("admin-ord-method").value,code="HK-"+Math.floor(1000+Math.random()*9000),b=$("btn-admin-publish");
+busy(b,true,"...");try{await addDoc(collection(db,"orders"),{code,amount:amt,bracket:brk(amt),bonus:bn,method:md,isActive:true,createdAt:serverTimestamp()});$("form-admin-order").reset();toast("Order #"+code+" published!");await loadAdmin();}catch(err){aBox(err);}finally{busy(b,false);}
 });
 $("admin-manage-orders-list").addEventListener("click",async(e)=>{
-  const tg2=e.target.closest("[data-at]"),dl2=e.target.closest("[data-ad]");
-  try{if(tg2){await updateDoc(doc(db,"orders",tg2.dataset.at),{isActive:tg2.dataset.nx==="1"});await loadAdmin();}else if(dl2){await deleteDoc(doc(db,"orders",dl2.dataset.ad));toast("Order deleted");await loadAdmin();}}catch(err){aBox(err);}
+const tg2=e.target.closest("[data-at]"),dl2=e.target.closest("[data-ad]");
+try{if(tg2){await updateDoc(doc(db,"orders",tg2.dataset.at),{isActive:tg2.dataset.nx==="1"});await loadAdmin();}else if(dl2){await deleteDoc(doc(db,"orders",dl2.dataset.ad));toast("Order deleted");await loadAdmin();}}catch(err){aBox(err);}
 });
 $("admin-orders-verify-list").addEventListener("click",async(e)=>{
-  const ib=e.target.closest("[data-ai]"),vb=e.target.closest("[data-av]");
-  if(ib){const p=pMap[ib.dataset.ai];if(p?.proofImg){$("admin-lightbox-img").src=p.proofImg;U.om("proof-preview-modal");}return;}
-  if(!vb)return;const real=vb.dataset.r==="1",pid=vb.dataset.av;busy(vb,true,"...");
-  try{
-    const pR=doc(db,"orderProofs",pid);
-    await runTransaction(db,async(tx)=>{
-      const ps=await tx.get(pR);if(!ps.exists())throw new Error("Proof nahi mila.");const p=ps.data();if(p.status!=="pending")throw new Error("Already processed.");
-      const uR=doc(db,"users",p.ownerUid),us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
-      const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
-      let ts=Array.isArray(u.tasks)?u.tasks.map((t)=>({...t})):TASKS.map((t)=>({...t,claimed:false}));
-      if(real){
-        txs.unshift({title:p.kind==="task"?"Reward: "+(p.method||"Task"):"Order #"+(p.orderCode||p.orderId)+" Bonus",amount:Number(p.bonus||0),type:"credit",status:"Real (Approved)",time:nowT()});
-        if(p.kind==="task"&&p.taskId)ts=ts.map((t)=>t.id===p.taskId?{...t,claimed:true}:t);
-        tx.update(pR,{status:"approved",reviewedAt:serverTimestamp()});tx.update(uR,{balance:Number(u.balance||0)+Number(p.bonus||0),transactions:txs,tasks:ts,updatedAt:serverTimestamp()});
-      }else{
-        txs.unshift({title:p.kind==="task"?"Rejected Task: "+(p.method||"Task"):"Order #"+(p.orderCode||p.orderId)+" Rejected",amount:0,type:"debit",status:"Fake / Rejected",time:nowT()});
-        tx.update(pR,{status:"rejected",reviewedAt:serverTimestamp()});tx.update(uR,{transactions:txs,updatedAt:serverTimestamp()});
-      }
-    });
-    toast(real?"✓ Approved & credited!":"✕ Rejected.",real?"":"error");await loadAdmin();
-  }catch(err){aBox(err);busy(vb,false);}
+const ib=e.target.closest("[data-ai]"),vb=e.target.closest("[data-av]");
+if(ib){const p=pMap[ib.dataset.ai];if(p?.proofImg){$("admin-lightbox-img").src=p.proofImg;U.om("proof-preview-modal");}return;}
+if(!vb)return;const real=vb.dataset.r==="1",pid=vb.dataset.av;busy(vb,true,"...");
+try{
+const pR=doc(db,"orderProofs",pid);
+await runTransaction(db,async(tx)=>{
+const ps=await tx.get(pR);if(!ps.exists())throw new Error("Proof nahi mila.");const p=ps.data();if(p.status!=="pending")throw new Error("Already processed.");
+const uR=doc(db,"users",p.ownerUid),us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
+const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
+let ts=Array.isArray(u.tasks)?u.tasks.map((t)=>({...t})):TASKS.map((t)=>({...t,claimed:false}));
+if(real){
+const addAmt=p.kind==="task"?Number(p.bonus||0):Number(p.amount||0)+Number(p.bonus||0);
+txs.unshift({title:p.kind==="task"?"Reward: "+(p.method||"Task"):"Order #"+(p.orderCode||p.orderId)+" Amount + Bonus",amount:addAmt,type:"credit",status:"Real (Approved)",time:nowT()});
+if(p.kind==="task"&&p.taskId)ts=ts.map((t)=>t.id===p.taskId?{...t,claimed:true}:t);
+tx.update(pR,{status:"approved",reviewedAt:serverTimestamp()});tx.update(uR,{balance:Number(u.balance||0)+addAmt,transactions:txs,tasks:ts,updatedAt:serverTimestamp()});
+}else{
+txs.unshift({title:p.kind==="task"?"Rejected Task: "+(p.method||"Task"):"Order #"+(p.orderCode||p.orderId)+" Rejected",amount:0,type:"debit",status:"Fake / Rejected",time:nowT()});
+tx.update(pR,{status:"rejected",reviewedAt:serverTimestamp()});tx.update(uR,{transactions:txs,updatedAt:serverTimestamp()});
+}
+});
+toast(real?"✓ Approved & credited!":"✕ Rejected.",real?"":"error");await loadAdmin();
+}catch(err){aBox(err);busy(vb,false);}
 });
 $("admin-wallets-list").addEventListener("click",async(e)=>{
-  const b=e.target.closest("[data-aw]");if(!b)return;
-  try{await updateDoc(doc(db,"wallets",b.dataset.aw),{status:b.dataset.st});toast(b.dataset.st==="verified"?"Wallet approved!":"Wallet rejected.");await loadAdmin();}catch(err){aBox(err);}
+const b=e.target.closest("[data-aw]");if(!b)return;
+try{await updateDoc(doc(db,"wallets",b.dataset.aw),{status:b.dataset.st});toast(b.dataset.st==="verified"?"Wallet approved!":"Wallet rejected.");await loadAdmin();}catch(err){aBox(err);}
 });
 $("form-admin-adjust").addEventListener("submit",async(e)=>{
-  e.preventDefault();const uId=$("admin-adj-user").value,ty=$("admin-adj-type").value,am=Number($("admin-adj-amount").value),rs=$("admin-adj-reason").value.trim();
-  if(!uId)return toast("Select user first.","error");const b=$("btn-admin-adjust");busy(b,true,"...");
-  try{
-    const uR=doc(db,"users",uId);
-    await runTransaction(db,async(tx)=>{
-      const us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
-      const nx=ty==="credit"?Number(u.balance||0)+am:Math.max(0,Number(u.balance||0)-am);
-      const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
-      txs.unshift({title:rs,amount:am,type:ty,status:"Admin Update",time:nowT()});
-      tx.update(uR,{balance:nx,transactions:txs,updatedAt:serverTimestamp()});
-    });
-    $("form-admin-adjust").reset();toast((ty==="credit"?"+₹":"-₹")+am.toFixed(2)+" updated!");await loadAdmin();
-  }catch(err){aBox(err);}finally{busy(b,false);}
+e.preventDefault();const uId=$("admin-adj-user").value,ty=$("admin-adj-type").value,am=Number($("admin-adj-amount").value),rs=$("admin-adj-reason").value.trim();
+if(!uId)return toast("Select user first.","error");const b=$("btn-admin-adjust");busy(b,true,"...");
+try{
+const uR=doc(db,"users",uId);
+await runTransaction(db,async(tx)=>{
+const us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
+const nx=ty==="credit"?Number(u.balance||0)+am:Math.max(0,Number(u.balance||0)-am);
+const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
+txs.unshift({title:rs,amount:am,type:ty,status:"Admin Update",time:nowT()});
+tx.update(uR,{balance:nx,transactions:txs,updatedAt:serverTimestamp()});
+});
+$("form-admin-adjust").reset();toast((ty==="credit"?"+₹":"-₹")+am.toFixed(2)+" updated!");await loadAdmin();
+}catch(err){aBox(err);}finally{busy(b,false);}
 });
 $("form-admin-tg").addEventListener("submit",async(e)=>{
-  e.preventDefault();const v=$("admin-tg-handle").value.trim().replace(/^@/,"");if(!v)return;
-  try{await setDoc(doc(db,"config","app"),{telegramSupport:v,updatedAt:serverTimestamp()},{merge:true});tg=v;localStorage.setItem("hk_tg_handle",v);syncTG();toast("Telegram updated: @"+v);}
-  catch(_){tg=v;localStorage.setItem("hk_tg_handle",v);syncTG();toast("Locally save hua; cloud sync ke liye /config rule add karein.","error");}
+e.preventDefault();const v=$("admin-tg-handle").value.trim().replace(/^@/,"");if(!v)return;
+try{await setDoc(doc(db,"config","app"),{telegramSupport:v,updatedAt:serverTimestamp()},{merge:true});tg=v;localStorage.setItem("hk_tg_handle",v);syncTG();toast("Telegram updated: @"+v);}
+catch(_){tg=v;localStorage.setItem("hk_tg_handle",v);syncTG();toast("Locally save hua; cloud sync ke liye /config rule add karein.","error");}
 });
-
 window.HKFB={isLoggedIn:()=>Boolean(auth.currentUser&&prof),onOpenAdmin:loadAdmin,openAddWallet:openAddW};
 onAuthStateChanged(auth,async(u)=>{if(afBusy)return;if(u)await enterApp(u);else{stopSubs();prof=null;U.authMode(false);}});
 </script>
