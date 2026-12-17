@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HK Pay — Pay · Manage · Grow</title>
+  <meta name="theme-color" content="#10b981" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #090e1a;
+      --card: #111827;
+      --card2: #182235;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-dark: #059669;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --input-bg: #0d1424;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card2: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --input-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
+    .shell { width: 100%; max-width: 460px; min-height: 100vh; padding: 14px 14px 86px; position: relative; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .logo-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      border: 1.5px solid rgba(245, 158, 11, 0.7);
+    }
+    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+    .icon-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+
+    /* Banner & Cards */
+    .notice {
+      background: linear-gradient(90deg, rgba(16,185,129,0.16), rgba(245,158,11,0.12));
+      border: 1px solid rgba(16,185,129,0.3); border-radius: 14px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; font-size: 12px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .balance-card {
+      background: linear-gradient(135deg, #065f46, #0f172a 70%);
+      border: 1px solid rgba(16, 185, 129, 0.35); color: #fff;
+    }
+    .bal-label { font-size: 12px; opacity: 0.85; }
+    .bal-amount { font-size: 32px; font-weight: 800; margin: 6px 0 12px; letter-spacing: -0.5px; }
+
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--input-bg);
+      border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted); font-weight: 700;
+      padding: 10px; border-radius: 9px; cursor: pointer; font-size: 14px;
+    }
+    .tab-btn.active { background: var(--card2); color: var(--text); }
+
+    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .admin-tabs button {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      padding: 8px 4px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .admin-tabs button.active { background: var(--green); color: #062118; border-color: var(--green); }
+
+    /* Forms */
+    label.fl { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+    .input-row { display: flex; align-items: center; background: var(--input-bg); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+    .prefix { padding: 11px 12px; color: var(--green); font-weight: 700; font-size: 14px; border-right: 1px solid var(--border); }
+    input, select {
+      width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
+      padding: 11px 12px; border-radius: 11px; font-size: 14px; outline: none;
+    }
+    .input-row input { border: none; border-radius: 0; }
+    input:focus, select:focus { border-color: var(--green); }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .checkline { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 10px; cursor: pointer; }
+    .checkline input { width: auto; accent-color: var(--green); }
+    .link-btn { background: none; border: none; color: var(--green); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+
+    /* Buttons */
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 14px;
+      font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; margin-top: 12px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(90deg, var(--green), var(--gold)); color: #0b1220; }
+    .btn-green { background: var(--green); color: #062118; }
+    .btn-outline { background: rgba(16, 185, 129, 0.12); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-sm { width: auto; padding: 7px 11px; font-size: 12px; margin-top: 0; border-radius: 9px; }
+
+    /* Quick grid & items */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: var(--card2); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-num { font-size: 18px; font-weight: 800; color: var(--green); }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+
+    .item-card {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px; margin-top: 10px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: capitalize;
+    }
+    .badge-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .badge-approved, .badge-verified, .badge-active { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge-rejected, .badge-off { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    .muted { color: var(--muted); font-size: 12px; }
+    .uid-box {
+      background: var(--input-bg); border: 1px dashed rgba(16,185,129,0.45); border-radius: 10px;
+      padding: 8px 10px; font-family: monospace; font-size: 11px; word-break: break-all; margin: 6px 0;
+    }
+    .recaptcha-wrap { margin-top: 12px; min-height: 10px; overflow-x: auto; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 20;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px;
+    }
+    .nav-btn.active { color: var(--green); }
+    .nav-ico { font-size: 18px; line-height: 1; }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: grid; place-items: center; padding: 16px; z-index: 50;
+    }
+    .modal { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; border: 1px solid var(--green); border-radius: 12px;
+      padding: 10px 14px; font-size: 13px; font-weight: 600; z-index: 100;
+      max-width: 92vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .toast.err { border-color: var(--danger); background: #3b1219; }
+    .section-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  </style>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="shell">
+    <!-- ==================== AUTH SCREEN ==================== -->
+    <div id="auth-screen">
+      <div class="topbar">
+        <div class="brand" data-logo-tap="1">
+          <div class="logo-badge">HK</div>
+          <div>
+            <div class="brand-title">HK Pay</div>
+            <div class="brand-sub">Pay · Manage · Grow</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="icon-btn" id="btn-theme-auth" title="Switch theme">☀️</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        <span>New to HK Pay? Register with your 10-digit mobile number!</span>
+        <button type="button" class="btn btn-green btn-sm" id="btn-go-register">Register</button>
+      </div>
+
+      <div class="card">
+        <div class="tabs" id="auth-tabs">
+          <button type="button" class="tab-btn active" id="tab-login">Login</button>
+          <button type="button" class="tab-btn" id="tab-register">Register</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login">
+          <label class="fl" for="login-mobile">Mobile Number</label>
+          <div class="input-row">
+            <span class="prefix">+91</span>
+            <input id="login-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required />
+          </div>
+
+          <div class="row-between" style="margin-top:10px;">
+            <label class="fl" for="login-password" style="margin:0;">Password</label>
+            <button type="button" class="link-btn" id="btn-go-forgot">Forgot Password?</button>
+          </div>
+          <input id="login-password" type="password" placeholder="Enter your password" style="margin-top:5px;" required />
+
+          <label class="checkline">
+            <input type="checkbox" id="chk-remember" checked />
+            <span>Remember mobile number</span>
+          </label>
+          <label class="checkline">
+            <input type="checkbox" id="chk-privacy" checked />
+            <span>I agree to the Privacy Policy</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary" id="btn-login">Login to HK Pay</button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="form-register" class="hidden">
+          <label class="fl" for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" placeholder="Enter your name" required />
+
+          <label class="fl" for="reg-mobile">Mobile Number</label>
+          <div class="input-row">
+            <span class="prefix">+91</span>
+            <input id="reg-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required />
+          </div>
+
+          <label class="fl" for="reg-password">Set Password (min 6 characters)</label>
+          <input id="reg-password" type="password" minlength="6" placeholder="Create password" required />
+
+          <div id="recaptcha-reg" class="recaptcha-wrap"></div>
+          <button type="button" class="btn btn-outline" id="btn-reg-send-otp">Send OTP</button>
+
+          <label class="fl" for="reg-otp">Enter 6-digit OTP</label>
+          <input id="reg-otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter OTP received via SMS" />
+
+          <button type="submit" class="btn btn-primary" id="btn-reg-verify">Verify OTP &amp; Register</button>
+          <p class="muted" style="margin-top:8px;">Tip: Spark free plan par Firebase Console ke <b>Phone numbers for testing</b> wale number se test karein.</p>
+        </form>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <form id="form-forgot" class="hidden">
+          <div class="section-title">Reset Password via OTP</div>
+          <label class="fl" for="forgot-mobile">Registered Mobile Number</label>
+          <div class="input-row">
+            <span class="prefix">+91</span>
+            <input id="forgot-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required />
+          </div>
+
+          <div id="recaptcha-forgot" class="recaptcha-wrap"></div>
+          <button type="button" class="btn btn-outline" id="btn-forgot-send-otp">Send OTP</button>
+
+          <label class="fl" for="forgot-otp">Enter 6-digit OTP</label>
+          <input id="forgot-otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter OTP" />
+
+          <label class="fl" for="forgot-new-password">New Password (min 6 characters)</label>
+          <input id="forgot-new-password" type="password" minlength="6" placeholder="Enter new password" />
+
+          <button type="submit" class="btn btn-primary" id="btn-forgot-reset">Reset Password</button>
+          <button type="button" class="btn btn-outline" id="btn-back-login">Back to Login</button>
+        </form>
+
+        <button type="button" class="btn btn-outline" id="btn-download-auth">⬇ Download HK Pay App</button>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN APP SCREEN ==================== -->
+    <div id="app-screen" class="hidden">
+      <div class="topbar">
+        <div class="brand" data-logo-tap="1">
+          <div class="logo-badge">HK</div>
+          <div>
+            <div class="brand-title">HK Pay</div>
+            <div class="brand-sub" id="hdr-mobile">+91 —</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="icon-btn" id="btn-refresh-app" title="Refresh">↻</button>
+          <button type="button" class="icon-btn" id="btn-theme-app" title="Switch theme">☀️</button>
+        </div>
+      </div>
+
+      <!-- HOME VIEW -->
+      <div id="view-home">
+        <div class="card balance-card">
+          <div class="bal-label" id="home-greeting">Welcome back</div>
+          <div class="bal-amount" id="home-balance">₹0.00</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-green btn-sm" id="qa-orders">Live Orders</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.35);" id="qa-wallet">Add Wallet</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.35);" id="qa-support">Support</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-box"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Total Proofs</div></div>
+          <div class="stat-box"><div class="stat-num" id="stat-pending" style="color:var(--gold);">0</div><div class="stat-lbl">Pending</div></div>
+          <div class="stat-box"><div class="stat-num" id="stat-approved">0</div><div class="stat-lbl">Approved</div></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div class="section-title" style="margin:0;">Active Orders</div>
+            <button type="button" class="link-btn" id="btn-see-all-orders">View All</button>
+          </div>
+          <div id="home-orders-list"></div>
+        </div>
+      </div>
+
+      <!-- ORDERS VIEW -->
+      <div id="view-orders" class="hidden">
+        <div class="card">
+          <div class="section-title">Live Available Orders</div>
+          <div id="orders-list"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">My Payment Proof History</div>
+          <div id="my-proofs-list"></div>
+        </div>
+      </div>
+
+      <!-- WALLET VIEW -->
+      <div id="view-wallet" class="hidden">
+        <div class="card">
+          <div class="section-title">Add UPI / Bank Account</div>
+          <form id="form-wallet">
+            <label class="fl" for="wallet-type">Account Type</label>
+            <select id="wallet-type">
+              <option value="UPI">UPI ID</option>
+              <option value="Bank">Bank Account</option>
+            </select>
+
+            <label class="fl" for="wallet-label">Holder Name / Label</label>
+            <input id="wallet-label" type="text" placeholder="e.g. Hariom Primary UPI" required />
+
+            <label class="fl" for="wallet-value" id="wallet-value-lbl">UPI ID</label>
+            <input id="wallet-value" type="text" placeholder="e.g. name@ybl" required />
+
+            <div id="ifsc-wrap" class="hidden">
+              <label class="fl" for="wallet-ifsc">IFSC Code</label>
+              <input id="wallet-ifsc" type="text" placeholder="e.g. SBIN0001234" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-add-wallet">Save Wallet</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-title">My Linked Wallets</div>
+          <div id="wallets-list"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE VIEW -->
+      <div id="view-profile" class="hidden">
+        <div class="card">
+          <div class="section-title" id="prof-name">HK Pay User</div>
+          <div class="muted" id="prof-mobile">+91 —</div>
+          <div style="margin-top:8px; font-size:20px; font-weight:800; color:var(--green);" id="prof-balance">₹0.00</div>
+          <label class="fl" style="margin-top:12px;">Your Firebase User UID (Admin setup ke liye)</label>
+          <div class="uid-box" id="prof-uid">—</div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-copy-uid">Copy UID</button>
+        </div>
+
+        <div class="card">
+          <button type="button" class="btn btn-outline" id="btn-support-profile" style="margin-top:0;">Telegram Support</button>
+          <button type="button" class="btn btn-green" id="btn-download-profile">⬇ Download HK Pay App</button>
+          <button type="button" class="btn btn-danger" id="btn-logout">Logout</button>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button type="button" class="nav-btn active" data-tab="home"><span class="nav-ico">🏠</span><span>Home</span></button>
+        <button type="button" class="nav-btn" data-tab="orders"><span class="nav-ico">📦</span><span>Orders</span></button>
+        <button type="button" class="nav-btn" data-tab="wallet"><span class="nav-ico">👛</span><span>Wallet</span></button>
+        <button type="button" class="nav-btn" data-tab="profile"><span class="nav-ico">👤</span><span>Profile</span></button>
+      </nav>
+    </div>
+
+    <!-- ==================== SECRET ADMIN SCREEN ==================== -->
+    <div id="admin-screen" class="hidden">
+      <div class="topbar">
+        <div>
+          <div class="brand-title">HK Pay Admin</div>
+          <div class="brand-sub">Firestore Secured Panel</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="icon-btn" id="btn-admin-refresh">↻</button>
+          <button type="button" class="icon-btn" id="btn-admin-back">Back</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="muted">Logged-in Admin UID (ise Firestore Rules mein <b>AAPKA_ADMIN_UID</b> ki jagah dalein):</div>
+        <div class="uid-box" id="admin-uid-box">Please login first</div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-admin-copy-uid">Copy UID</button>
+      </div>
+
+      <div id="admin-err" class="card hidden" style="border-color:var(--danger); color:#fca5a5; font-size:12px;"></div>
+
+      <div class="admin-tabs">
+        <button type="button" class="active" data-admtab="orders">Orders</button>
+        <button type="button" data-admtab="proofs">Proofs</button>
+        <button type="button" data-admtab="wallets">Wallets</button>
+        <button type="button" data-admtab="users">Users</button>
+      </div>
+
+      <div id="adm-view-orders">
+        <div class="card">
+          <div class="section-title">Publish New Order</div>
+          <form id="form-admin-order">
+            <label class="fl" for="adm-order-amount">Order Amount (₹)</label>
+            <input id="adm-order-amount" type="number" min="1" placeholder="e.g. 500" required />
+            <label class="fl" for="adm-order-bonus">Bonus / Reward (₹)</label>
+            <input id="adm-order-bonus" type="number" min="0" placeholder="e.g. 25" required />
+            <button type="submit" class="btn btn-primary" id="btn-adm-publish">Publish Order</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="section-title">All Orders</div>
+          <div id="adm-orders-list"></div>
+        </div>
+      </div>
+
+      <div id="adm-view-proofs" class="hidden">
+        <div class="card">
+          <div class="section-title">Payment Proofs (UTR)</div>
+          <div class="muted" style="margin-bottom:6px;">Approve karne se pehle apne bank statement mein exact amount aur UTR zaroor match karein.</div>
+          <div id="adm-proofs-list"></div>
+        </div>
+      </div>
+
+      <div id="adm-view-wallets" class="hidden">
+        <div class="card">
+          <div class="section-title">User Wallets</div>
+          <div id="adm-wallets-list"></div>
+        </div>
+      </div>
+
+      <div id="adm-view-users" class="hidden">
+        <div class="card">
+          <div class="section-title">Registered Users</div>
+          <div id="adm-users-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UTR SUBMIT MODAL ==================== -->
+  <div id="utr-modal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="section-title">Submit Payment Proof (UTR)</div>
+      <div class="muted" id="utr-order-info">—</div>
+      <form id="form-utr">
+        <label class="fl" for="utr-input">12-Digit UTR / Reference Number</label>
+        <input id="utr-input" type="text" placeholder="e.g. 435198765432" minlength="6" required />
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="btn btn-outline" id="btn-utr-cancel" style="margin-top:0;">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-utr-submit" style="margin-top:0;">Submit Proof</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE SDK + APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+      EmailAuthProvider,
+      linkWithCredential,
+      signInWithEmailAndPassword,
+      updatePassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      addDoc,
+      query,
+      where,
+      getDocs,
+      onSnapshot,
+      serverTimestamp,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ====== APNI SETTINGS YAHAN UPDATE KAREIN ======
+    const TELEGRAM_SUPPORT_URL = https://t.me/+5GGnBIQecn1hZjg1
+    const APK_DOWNLOAD_URL = "./HK-Pay.apk";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAIadhWdwN5WF8ohNZ76etMLnXyEOVznGg",
+      authDomain: "hk-pay-web-9ec3a.firebaseapp.com",
+      projectId: "hk-pay-web-9ec3a",
+      storageBucket: "hk-pay-web-9ec3a.firebasestorage.app",
+      messagingSenderId: "456076381742",
+      appId: "1:456076381742:web:22d6c3055fb6d5907a99bf",
+      measurementId: "G-JXN87EMXGQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const mobileToEmail = (m) => `${m}@hkpay.local`;
+    const cleanMobile = (v) => String(v || "").replace(/\D/g, "").slice(-10);
+    const fmtInr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const byNewest = (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
+    const $ = (id) => document.getElementById(id);
+
+    let currentProfile = null;
+    let activeOrders = [];
+    let myProofs = [];
+    let myWallets = [];
+    let selectedOrder = null;
+    let isCompletingAuthFlow = false;
+    let confirmationResult = null;
+    let recaptchaVerifier = null;
+    let userUnsubs = [];
+    let deferredInstallPrompt = null;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    // Toast & helpers
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.className = "toast" + (isErr ? " err" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3800);
+    }
+
+    function setBusy(btn, busy, busyText) {
+      if (!btn) return;
+      if (busy) {
+        btn.dataset.orig = btn.textContent;
+        btn.textContent = busyText;
+        btn.disabled = true;
+      } else {
+        btn.textContent = btn.dataset.orig || btn.textContent;
+        btn.disabled = false;
+      }
+    }
+
+    function clearUnsubs() {
+      userUnsubs.forEach((u) => { try { u(); } catch (_) {} });
+      userUnsubs = [];
+    }
+
+    function mapAuthError(err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return "Galat mobile number ya password.";
+      }
+      if (code === "auth/invalid-verification-code") return "Galat OTP. Dobara check karein.";
+      if (code === "auth/too-many-requests") return "Bahut zyada tries ho gayi. Thodi der baad try karein.";
+      if (code === "auth/unauthorized-domain") return "Ye domain Firebase Authorized domains mein added nahi hai.";
+      if (code === "auth/email-already-in-use") return "Ye mobile number pehle se registered hai. Please Login karein.";
+      if (code === "auth/billing-not-enabled") return "Real SIM OTP ke liye Firebase Blaze plan chahiye. Abhi test number use karein.";
+      return err?.message || "Kuch error aa gaya. Dobara try karein.";
+    }
+
+    // Theme
+    if (localStorage.getItem("hk_theme") === "light") document.body.classList.add("light");
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      localStorage.setItem("hk_theme", document.body.classList.contains("light") ? "light" : "dark");
+    }
+    $("btn-theme-auth").addEventListener("click", toggleTheme);
+    $("btn-theme-app").addEventListener("click", toggleTheme);
+
+    // Remembered mobile (ONLY mobile number, never password)
+    const savedMob = localStorage.getItem("hk_saved_mobile");
+    if (savedMob) $("login-mobile").value = savedMob;
+
+    // App download / PWA install
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+    function triggerDownload() {
+      if (APK_DOWNLOAD_URL) {
+        window.location.href = APK_DOWNLOAD_URL;
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt = null;
+        return;
+      }
+      showToast("Chrome menu (⋮) → Install app / Add to Home screen chunein.");
+    }
+    $("btn-download-auth").addEventListener("click", triggerDownload);
+    $("btn-download-profile").addEventListener("click", triggerDownload);
+
+    function openSupport() {
+      window.open(TELEGRAM_SUPPORT_URL, "_blank", "noopener");
+    }
+    $("qa-support").addEventListener("click", openSupport);
+    $("btn-support-profile").addEventListener("click", openSupport);
+
+    // Screens & Tabs
+    function showScreen(name) {
+      $("auth-screen").classList.toggle("hidden", name !== "auth");
+      $("app-screen").classList.toggle("hidden", name !== "app");
+      $("admin-screen").classList.toggle("hidden", name !== "admin");
+    }
+
+    function showAuthMode(mode) {
+      $("form-login").classList.toggle("hidden", mode !== "login");
+      $("form-register").classList.toggle("hidden", mode !== "register");
+      $("form-forgot").classList.toggle("hidden", mode !== "forgot");
+      $("auth-tabs").classList.toggle("hidden", mode === "forgot");
+      $("tab-login").classList.toggle("active", mode === "login");
+      $("tab-register").classList.toggle("active", mode === "register");
+      confirmationResult = null;
+    }
+    $("tab-login").addEventListener("click", () => showAuthMode("login"));
+    $("tab-register").addEventListener("click", () => showAuthMode("register"));
+    $("btn-go-register").addEventListener("click", () => showAuthMode("register"));
+    $("btn-go-forgot").addEventListener("click", () => showAuthMode("forgot"));
+    $("btn-back-login").addEventListener("click", () => showAuthMode("login"));
+
+    function showAppTab(tab) {
+      ["home", "orders", "wallet", "profile"].forEach((t) => {
+        $("view-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+    }
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => showAppTab(b.dataset.tab)));
+    $("qa-orders").addEventListener("click", () => showAppTab("orders"));
+    $("btn-see-all-orders").addEventListener("click", () => showAppTab("orders"));
+    $("qa-wallet").addEventListener("click", () => showAppTab("wallet"));
+
+    // Secret 5-tap logo or #admin
+    function openAdminScreen() {
+      showScreen("admin");
+      const uid = auth.currentUser?.uid || "";
+      $("admin-uid-box").textContent = uid || "Pehle apna HK Pay account login karein.";
+      if (uid) loadAdminTab("orders");
+    }
+    document.querySelectorAll("[data-logo-tap]").forEach((el) => {
+      el.addEventListener("click", () => {
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2000);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          location.hash = "admin";
+          openAdminScreen();
+        }
+      });
+    });
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#admin") openAdminScreen();
+    });
+    $("btn-admin-back").addEventListener("click", () => {
+      history.replaceState(null, "", location.pathname + location.search);
+      showScreen(auth.currentUser && currentProfile ? "app" : "auth");
+    });
+
+    function copyText(text) {
+      if (!text || text.includes(" ")) return showToast("Copy karne ke liye pehle login karein.", true);
+      navigator.clipboard?.writeText(text).then(
+        () => showToast("UID copy ho gaya!"),
+        () => showToast("Copy fail hua, manually select karke copy karein.", true)
+      );
+    }
+    $("btn-copy-uid").addEventListener("click", () => copyText(auth.currentUser?.uid || ""));
+    $("btn-admin-copy-uid").addEventListener("click", () => copyText(auth.currentUser?.uid || ""));
+
+    // reCAPTCHA & OTP
+    async function sendOtp(rawMobile, containerId, btn) {
+      const mobile = cleanMobile(rawMobile);
+      if (mobile.length !== 10) return showToast("Sahi 10-digit mobile number daalein.", true);
+      setBusy(btn, true, "Sending...");
+      try {
+        if (recaptchaVerifier) {
+          try { recaptchaVerifier.clear(); } catch (_) {}
+          recaptchaVerifier = null;
+        }
+        $("recaptcha-reg").innerHTML = "";
+        $("recaptcha-forgot").innerHTML = "";
+        recaptchaVerifier = new RecaptchaVerifier(auth, containerId, { size: "normal" });
+        await recaptchaVerifier.render();
+        confirmationResult = await signInWithPhoneNumber(auth, `+91${mobile}`, recaptchaVerifier);
+        showToast("OTP bhej diya gaya! SMS (ya test code) check karein.");
+      } catch (err) {
+        showToast(mapAuthError(err), true);
+      } finally {
+        setBusy(btn, false);
+      }
+    }
+
+    $("btn-reg-send-otp").addEventListener("click", (e) => sendOtp($("reg-mobile").value, "recaptcha-reg", e.currentTarget));
+    $("btn-forgot-send-otp").addEventListener("click", (e) => sendOtp($("forgot-mobile").value, "recaptcha-forgot", e.currentTarget));
+
+    // REGISTER
+    $("form-register").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("reg-name").value.trim();
+      const mobile = cleanMobile($("reg-mobile").value);
+      const password = $("reg-password").value;
+      const otp = $("reg-otp").value.trim();
+      const btn = $("btn-reg-verify");
+
+      if (mobile.length !== 10) return showToast("Sahi 10-digit mobile number daalein.", true);
+      if (password.length < 6) return showToast("Password kam se kam 6 characters ka rakhein.", true);
+      if (!confirmationResult) return showToast("Pehle 'Send OTP' button dabayein.", true);
+      if (otp.length < 4) return showToast("Sahi OTP daalein.", true);
+
+      isCompletingAuthFlow = true;
+      setBusy(btn, true, "Verifying...");
+      try {
+        const res = await confirmationResult.confirm(otp);
+        const user = res.user;
+        const hasPassword = user.providerData.some((p) => p.providerId === "password");
+        if (hasPassword) {
+          await signOut(auth);
+          throw new Error("Ye mobile number pehle se registered hai. Please Login karein.");
+        }
+
+        const emailCred = EmailAuthProvider.credential(mobileToEmail(mobile), password);
+        await linkWithCredential(user, emailCred);
+
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          mobile,
+          name: name || "HK Pay User",
+          balance: 0,
+          role: "user",
+          createdAt: serverTimestamp()
+        });
+
+        localStorage.setItem("hk_saved_mobile", mobile);
+        $("login-mobile").value = mobile;
+        confirmationResult = null;
+        showToast("Account ban gaya! Welcome to HK Pay.");
+        await loadAndEnterApp(user);
+      } catch (err) {
+        try { if (auth.currentUser) await signOut(auth); } catch (_) {}
+        showToast(mapAuthError(err), true);
+      } finally {
+        isCompletingAuthFlow = false;
+        setBusy(btn, false);
+      }
+    });
+
+    // LOGIN
+    $("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!$("chk-privacy").checked) return showToast("Please Privacy Policy agree karein.", true);
+      const mobile = cleanMobile($("login-mobile").value);
+      const password = $("login-password").value;
+      const btn = $("btn-login");
+      if (mobile.length !== 10) return showToast("Sahi 10-digit mobile number daalein.", true);
+
+      setBusy(btn, true, "Logging in...");
+      try {
+        await signInWithEmailAndPassword(auth, mobileToEmail(mobile), password);
+        if ($("chk-remember").checked) localStorage.setItem("hk_saved_mobile", mobile);
+        else localStorage.removeItem("hk_saved_mobile");
+        $("login-password").value = "";
+        showToast("Login successful!");
+      } catch (err) {
+        showToast(mapAuthError(err), true);
+      } finally {
+        setBusy(btn, false);
+      }
+    });
+
+    // FORGOT PASSWORD
+    $("form-forgot").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const otp = $("forgot-otp").value.trim();
+      const newPass = $("forgot-new-password").value;
+      const btn = $("btn-forgot-reset");
+      if (!confirmationResult) return showToast("Pehle 'Send OTP' button dabayein.", true);
+      if (newPass.length < 6) return showToast("Naya password kam se kam 6 characters ka rakhein.", true);
+
+      isCompletingAuthFlow = true;
+      setBusy(btn, true, "Updating...");
+      try {
+        const res = await confirmationResult.confirm(otp);
+        const hasPassword = res.user.providerData.some((p) => p.providerId === "password");
+        if (!hasPassword) {
+          await signOut(auth);
+          throw new Error("Ye mobile number abhi registered nahi hai. Pehle Register karein.");
+        }
+        await updatePassword(res.user, newPass);
+        confirmationResult = null;
+        showToast("Password change ho gaya!");
+        await loadAndEnterApp(res.user);
+      } catch (err) {
+        showToast(mapAuthError(err), true);
+      } finally {
+        isCompletingAuthFlow = false;
+        setBusy(btn, false);
+      }
+    });
+
+    // LOGOUT (safe: Firestore data untouched)
+    $("btn-logout").addEventListener("click", async () => {
+      clearUnsubs();
+      currentProfile = null;
+      await signOut(auth);
+      showAuthMode("login");
+      showScreen("auth");
+      showToast("Logout ho gaya. Aapka data cloud mein safe hai.");
+    });
+
+    // RENDER USER DATA
+    function renderProfile() {
+      if (!currentProfile) return;
+      const bal = fmtInr(currentProfile.balance);
+      $("hdr-mobile").textContent = "+91 " + currentProfile.mobile;
+      $("home-greeting").textContent = "Welcome, " + (currentProfile.name || "User");
+      $("home-balance").textContent = bal;
+      $("prof-name").textContent = currentProfile.name || "HK Pay User";
+      $("prof-mobile").textContent = "+91 " + currentProfile.mobile;
+      $("prof-balance").textContent = bal;
+      $("prof-uid").textContent = currentProfile.uid || auth.currentUser?.uid || "—";
+    }
+
+    function orderCardHtml(o) {
+      return `
+        <div class="item-card row-between">
+          <div>
+            <div style="font-weight:800; font-size:15px;">${fmtInr(o.amount)}</div>
+            <div class="muted">Bonus: <b style="color:var(--green);">+${fmtInr(o.bonus)}</b></div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" data-submit-order="${esc(o.id)}">Submit UTR</button>
+        </div>`;
+    }
+
+    function renderOrders() {
+      const homeEl = $("home-orders-list");
+      const listEl = $("orders-list");
+      if (!activeOrders.length) {
+        const empty = `<p class="muted" style="margin-top:8px;">Abhi koi active order nahi hai.</p>`;
+        homeEl.innerHTML = empty;
+        listEl.innerHTML = empty;
+        return;
+      }
+      homeEl.innerHTML = activeOrders.slice(0, 2).map(orderCardHtml).join("");
+      listEl.innerHTML = activeOrders.map(orderCardHtml).join("");
+    }
+
+    function renderProofs() {
+      $("stat-total").textContent = myProofs.length;
+      $("stat-pending").textContent = myProofs.filter((p) => p.status === "pending").length;
+      $("stat-approved").textContent = myProofs.filter((p) => p.status === "approved").length;
+
+      const el = $("my-proofs-list");
+      if (!myProofs.length) {
+        el.innerHTML = `<p class="muted" style="margin-top:8px;">Abhi koi payment proof submit nahi hua hai.</p>`;
+        return;
+      }
+      el.innerHTML = myProofs.map((p) => `
+        <div class="item-card row-between">
+          <div>
+            <div style="font-weight:700;">${fmtInr(p.amount)} <span class="muted">(+${fmtInr(p.bonus)})</span></div>
+            <div class="muted">UTR: ${esc(p.utr)}</div>
+          </div>
+          <span class="badge badge-${esc(p.status)}">${esc(p.status)}</span>
+        </div>`).join("");
+    }
+
+    function renderWallets() {
+      const el = $("wallets-list");
+      if (!myWallets.length) {
+        el.innerHTML = `<p class="muted" style="margin-top:8px;">Abhi koi wallet link nahi hai.</p>`;
+        return;
+      }
+      el.innerHTML = myWallets.map((w) => `
+        <div class="item-card">
+          <div class="row-between">
+            <b>${esc(w.label)} (${esc(w.type)})</b>
+            <span class="badge badge-${esc(w.status)}">${esc(w.status)}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">${esc(w.upiOrAccount)}${w.ifsc ? " · IFSC: " + esc(w.ifsc) : ""}</div>
+          <button type="button" class="btn btn-danger btn-sm" style="margin-top:8px;" data-del-wallet="${esc(w.id)}">Remove</button>
+        </div>`).join("");
+    }
+
+    function startUserListeners(uid) {
+      clearUnsubs();
+
+      userUnsubs.push(onSnapshot(doc(db, "users", uid), (snap) => {
+        if (snap.exists()) {
+          currentProfile = snap.data();
+          renderProfile();
+        }
+      }, (err) => console.warn("Profile listener:", err)));
+
+      userUnsubs.push(onSnapshot(query(collection(db, "orders"), where("isActive", "==", true)), (snap) => {
+        activeOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byNewest);
+        renderOrders();
+      }, (err) => console.warn("Orders listener:", err)));
+
+      userUnsubs.push(onSnapshot(query(collection(db, "orderProofs"), where("ownerUid", "==", uid)), (snap) => {
+        myProofs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byNewest);
+        renderProofs();
+      }, (err) => console.warn("Proofs listener:", err)));
+
+      userUnsubs.push(onSnapshot(query(collection(db, "wallets"), where("ownerUid", "==", uid)), (snap) => {
+        myWallets = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byNewest);
+        renderWallets();
+      }, (err) => console.warn("Wallets listener:", err)));
+    }
+
+    async function loadAndEnterApp(user) {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (!snap.exists()) {
+        showToast("Registration poora nahi hua tha. Please Register tab se complete karein.", true);
+        showScreen("auth");
+        return;
+      }
+      currentProfile = snap.data();
+      renderProfile();
+      startUserListeners(user.uid);
+      if (location.hash === "#admin") openAdminScreen();
+      else showScreen("app");
+    }
+
+    $("btn-refresh-app").addEventListener("click", () => {
+      if (auth.currentUser) {
+        startUserListeners(auth.currentUser.uid);
+        showToast("Data synced!");
+      }
+    });
+
+    // Wallet Add & Remove
+    $("wallet-type").addEventListener("change", (e) => {
+      const isBank = e.target.value === "Bank";
+      $("wallet-value-lbl").textContent = isBank ? "Account Number" : "UPI ID";
+      $("wallet-value").placeholder = isBank ? "Enter bank account number" : "e.g. name@ybl";
+      $("ifsc-wrap").classList.toggle("hidden", !isBank);
+    });
+
+    $("form-wallet").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+      const type = $("wallet-type").value;
+      const label = $("wallet-label").value.trim();
+      const upiOrAccount = $("wallet-value").value.trim();
+      const ifsc = type === "Bank" ? $("wallet-ifsc").value.trim().toUpperCase() : "";
+      if (type === "Bank" && !ifsc) return showToast("IFSC code zaroori hai.", true);
+
+      const btn = $("btn-add-wallet");
+      setBusy(btn, true, "Saving...");
+      try {
+        await addDoc(collection(db, "wallets"), {
+          ownerUid: auth.currentUser.uid,
+          type, label, upiOrAccount, ifsc,
+          status: "pending", isPrimary: false,
+          createdAt: serverTimestamp()
+        });
+        $("form-wallet").reset();
+        $("ifsc-wrap").classList.add("hidden");
+        showToast("Wallet save ho gaya!");
+      } catch (err) {
+        showToast(err.message || "Wallet save fail hua.", true);
+      } finally {
+        setBusy(btn, false);
+      }
+    });
+
+    $("wallets-list").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-del-wallet]");
+      if (!btn) return;
+      try {
+        await deleteDoc(doc(db, "wallets", btn.dataset.delWallet));
+        showToast("Wallet remove ho gaya.");
+      } catch (err) {
+        showToast(err.message || "Remove fail hua.", true);
+      }
+    });
+
+    // UTR Modal Submit
+    function openUtrModal(orderId) {
+      const order = activeOrders.find((o) => o.id === orderId);
+      if (!order) return;
+      selectedOrder = order;
+      $("utr-order-info").textContent = `Order: ${fmtInr(order.amount)} · Bonus: +${fmtInr(order.bonus)}`;
+      $("utr-input").value = "";
+      $("utr-modal").classList.remove("hidden");
+    }
+    $("home-orders-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-submit-order]");
+      if (btn) openUtrModal(btn.dataset.submitOrder);
+    });
+    $("orders-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-submit-order]");
+      if (btn) openUtrModal(btn.dataset.submitOrder);
+    });
+    $("btn-utr-cancel").addEventListener("click", () => $("utr-modal").classList.add("hidden"));
+
+    $("form-utr").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser || !currentProfile || !selectedOrder) return;
+      const utr = $("utr-input").value.trim();
+      const btn = $("btn-utr-submit");
+      setBusy(btn, true, "Submitting...");
+      try {
+        await addDoc(collection(db, "orderProofs"), {
+          ownerUid: auth.currentUser.uid,
+          mobile: currentProfile.mobile,
+          orderId: selectedOrder.id,
+          amount: Number(selectedOrder.amount),
+          bonus: Number(selectedOrder.bonus),
+          utr,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        $("utr-modal").classList.add("hidden");
+        showToast("Proof submit ho gaya! Admin approval ka wait karein.");
+      } catch (err) {
+        showToast(err.message || "Submit fail hua.", true);
+      } finally {
+        setBusy(btn, false);
+      }
+    });
+
+    // ==================== ADMIN LOGIC ====================
+    let currentAdmTab = "orders";
+    function showAdminError(err) {
+      const el = $("admin-err");
+      if (!err) { el.classList.add("hidden"); return; }
+      const msg = String(err.message || err);
+      el.textContent = msg.includes("insufficient permissions")
+        ? "Admin permission blocked hai. Upar apna UID Copy karein aur Firestore Database → Rules mein 'AAPKA_ADMIN_UID' ki jagah paste karke Publish karein."
+        : msg;
+      el.classList.remove("hidden");
+    }
+
+    async function loadAdminTab(tab) {
+      currentAdmTab = tab;
+      ["orders", "proofs", "wallets", "users"].forEach((t) => {
+        $("adm-view-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll("[data-admtab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.admtab === tab);
+      });
+      showAdminError(null);
+
+      try {
+        if (tab === "orders") {
+          const snap = await getDocs(collection(db, "orders"));
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byNewest);
+          $("adm-orders-list").innerHTML = list.length ? list.map((o) => `
+            <div class="item-card row-between">
+              <div>
+                <b>${fmtInr(o.amount)}</b> <span class="muted">(+${fmtInr(o.bonus)})</span><br />
+                <span class="badge ${o.isActive ? "badge-active" : "badge-off"}">${o.isActive ? "Active" : "Off"}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" data-adm-toggle="${esc(o.id)}" data-next="${o.isActive ? "0" : "1"}">${o.isActive ? "Turn Off" : "Turn On"}</button>
+                <button type="button" class="btn btn-danger btn-sm" data-adm-delorder="${esc(o.id)}">Del</button>
+              </div>
+            </div>`).join("") : `<p class="muted">No orders yet.</p>`;
+        } else if (tab === "proofs") {
+          const snap = await getDocs(collection(db, "orderProofs"));
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => {
+            if (a.status === "pending" && b.status !== "pending") return -1;
+            if (b.status === "pending" && a.status !== "pending") return 1;
+            return byNewest(a, b);
+          });
+          $("adm-proofs-list").innerHTML = list.length ? list.map((p) => `
+            <div class="item-card">
+              <div class="row-between">
+                <b>+91 ${esc(p.mobile)} · ${fmtInr(p.amount)}</b>
+                <span class="badge badge-${esc(p.status)}">${esc(p.status)}</span>
+              </div>
+              <div class="muted" style="margin:4px 0;">UTR: <b>${esc(p.utr)}</b> · Bonus: +${fmtInr(p.bonus)}</div>
+              ${p.status === "pending" ? `
+                <div style="display:flex; gap:6px; margin-top:8px;">
+                  <button type="button" class="btn btn-green btn-sm" data-adm-approve="${esc(p.id)}">Approve (+${fmtInr(p.bonus)})</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-adm-reject="${esc(p.id)}">Reject</button>
+                </div>` : ""}
+            </div>`).join("") : `<p class="muted">No proofs yet.</p>`;
+        } else if (tab === "wallets") {
+          const snap = await getDocs(collection(db, "wallets"));
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byNewest);
+          $("adm-wallets-list").innerHTML = list.length ? list.map((w) => `
+            <div class="item-card">
+              <div class="row-between">
+                <b>${esc(w.label)} (${esc(w.type)})</b>
+                <span class="badge badge-${esc(w.status)}">${esc(w.status)}</span>
+              </div>
+              <div class="muted" style="margin:4px 0;">${esc(w.upiOrAccount)}${w.ifsc ? " · " + esc(w.ifsc) : ""}</div>
+              ${w.status === "pending" ? `
+                <div style="display:flex; gap:6px; margin-top:8px;">
+                  <button type="button" class="btn btn-green btn-sm" data-adm-wverify="${esc(w.id)}">Verify</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-adm-wreject="${esc(w.id)}">Reject</button>
+                </div>` : ""}
+            </div>`).join("") : `<p class="muted">No wallets yet.</p>`;
+        } else if (tab === "users") {
+          const snap = await getDocs(collection(db, "users"));
+          const list = snap.docs.map((d) => d.data()).sort(byNewest);
+          $("adm-users-list").innerHTML = list.length ? list.map((u) => `
+            <div class="item-card">
+              <div class="row-between"><b>${esc(u.name)}</b><b style="color:var(--green);">${fmtInr(u.balance)}</b></div>
+              <div class="muted">+91 ${esc(u.mobile)} · UID: ${esc(u.uid)}</div>
+            </div>`).join("") : `<p class="muted">No users yet.</p>`;
+        }
+      } catch (err) {
+        showAdminError(err);
+      }
+    }
+
+    document.querySelectorAll("[data-admtab]").forEach((b) => b.addEventListener("click", () => loadAdminTab(b.dataset.admtab)));
+    $("btn-admin-refresh").addEventListener("click", () => loadAdminTab(currentAdmTab));
+
+    $("form-admin-order").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const amount = Number($("adm-order-amount").value);
+      const bonus = Number($("adm-order-bonus").value);
+      const btn = $("btn-adm-publish");
+      setBusy(btn, true, "Publishing...");
+      try {
+        await addDoc(collection(db, "orders"), { amount, bonus, isActive: true, createdAt: serverTimestamp() });
+        $("form-admin-order").reset();
+        showToast("Order publish ho gaya!");
+        await loadAdminTab("orders");
+      } catch (err) {
+        showAdminError(err);
+      } finally {
+        setBusy(btn, false);
+      }
+    });
+
+    $("adm-orders-list").addEventListener("click", async (e) => {
+      const tgl = e.target.closest("[data-adm-toggle]");
+      const del = e.target.closest("[data-adm-delorder]");
+      try {
+        if (tgl) {
+          await updateDoc(doc(db, "orders", tgl.dataset.admToggle), { isActive: tgl.dataset.next === "1" });
+          await loadAdminTab("orders");
+        } else if (del) {
+          await deleteDoc(doc(db, "orders", del.dataset.admDelorder));
+          await loadAdminTab("orders");
+        }
+      } catch (err) { showAdminError(err); }
+    });
+
+    $("adm-proofs-list").addEventListener("click", async (e) => {
+      const appBtn = e.target.closest("[data-adm-approve]");
+      const rejBtn = e.target.closest("[data-adm-reject]");
+      try {
+        if (appBtn) {
+          setBusy(appBtn, true, "Approving...");
+          const proofRef = doc(db, "orderProofs", appBtn.dataset.admApprove);
+          await runTransaction(db, async (tx) => {
+            const pSnap = await tx.get(proofRef);
+            if (!pSnap.exists()) throw new Error("Proof nahi mila.");
+            const p = pSnap.data();
+            if (p.status !== "pending") throw new Error("Ye proof pehle hi process ho chuka hai.");
+            const uRef = doc(db, "users", p.ownerUid);
+            const uSnap = await tx.get(uRef);
+            if (!uSnap.exists()) throw new Error("User record nahi mila.");
+            tx.update(proofRef, { status: "approved", reviewedAt: serverTimestamp() });
+            tx.update(uRef, { balance: Number(uSnap.data().balance || 0) + Number(p.bonus || 0), updatedAt: serverTimestamp() });
+          });
+          showToast("Proof approved & bonus credited!");
+          await loadAdminTab("proofs");
+        } else if (rejBtn) {
+          await updateDoc(doc(db, "orderProofs", rejBtn.dataset.admReject), { status: "rejected", reviewedAt: serverTimestamp() });
+          showToast("Proof rejected.");
+          await loadAdminTab("proofs");
+        }
+      } catch (err) {
+        showAdminError(err);
+        if (appBtn) setBusy(appBtn, false);
+      }
+    });
+
+    $("adm-wallets-list").addEventListener("click", async (e) => {
+      const vBtn = e.target.closest("[data-adm-wverify]");
+      const rBtn = e.target.closest("[data-adm-wreject]");
+      try {
+        if (vBtn) {
+          await updateDoc(doc(db, "wallets", vBtn.dataset.admWverify), { status: "verified" });
+          showToast("Wallet verified!");
+          await loadAdminTab("wallets");
+        } else if (rBtn) {
+          await updateDoc(doc(db, "wallets", rBtn.dataset.admWreject), { status: "rejected" });
+          showToast("Wallet rejected.");
+          await loadAdminTab("wallets");
+        }
+      } catch (err) { showAdminError(err); }
+    });
+
+    // AUTO-RESTORE SESSION
+    onAuthStateChanged(auth, async (user) => {
+      if (isCompletingAuthFlow) return;
+      if (user) {
+        await loadAndEnterApp(user);
+      } else {
+        clearUnsubs();
+        currentProfile = null;
+        if (location.hash === "#admin") openAdminScreen();
+        else showScreen("auth");
+      }
+    });
+  </script>
+</body>
+</html>

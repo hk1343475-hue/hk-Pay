@@ -1,0 +1,15 @@
+self.addEventListener("install", () => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  // Firebase API calls aur APK download ko direct browser par rehne dein
+  if (url.origin !== self.location.origin || url.pathname.endsWith(".apk")) return;
+  event.respondWith(fetch(event.request));
+});
