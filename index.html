@@ -227,15 +227,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- Task Bonus Center (Self-claim ONLY if task completed) -->
-<div id="home-tasks-box" class="card sp2">
-<div class="row">
-<div class="sec-bar" style="margin:0">Task Bonus Center</div>
-<span id="task-prog-badge" class="badge b-gr">0 / 9 Claimed</span>
-</div>
-<p class="mu">Jo task aap pura karenge (jaise UPI/Bank add karna), uska <b>Claim</b> button apne-aap unlock ho jayega. Adhura task claim nahi hoga.</p>
-<div id="home-tasks-list" class="sp2"></div>
-</div>
+
 
 <div class="card sp2">
 <div class="row"><div class="sec-bar" style="margin:0">Recent Transactions</div><button type="button" class="lbtn" data-nav-go="payment">View all</button></div>
@@ -456,6 +448,14 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 
 <!-- MODALS -->
+<div id="tasks-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row"><div><h3 style="font-size:16px;font-weight:900">Task Bonus Center</h3><span id="task-prog-badge" class="badge b-gr">0 / 9 Claimed</span></div><button type="button" class="xbtn" data-close-modal="tasks-modal">✕</button></div>
+<p class="mu">Jo task aap pura karenge (jaise UPI/Bank add karna), uska <b>Claim</b> button apne-aap unlock ho jayega. Adhura task claim nahi hoga.</p>
+<div id="home-tasks-list" class="sp2"></div>
+</div>
+</div>
+
 <div id="add-wallet-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><div><h3 style="font-size:16px;font-weight:900">Add My UPI / Bank</h3><p class="mu">Sirf aapke wallet mein show hoga</p></div><button type="button" class="xbtn" data-close-modal="add-wallet-modal">✕</button></div>
@@ -487,7 +487,8 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <form id="form-proof" class="sp2">
 <div><label class="lbl" for="proof-utr-input">12-Digit UTR / UPI Ref Number</label><input id="proof-utr-input" class="mono" type="text" maxlength="20" minlength="8" required placeholder="e.g. 435198274610"/></div>
 <div><label class="lbl" for="proof-file-input">Payment Screenshot</label><input id="proof-file-input" type="file" accept="image/*"/><img id="proof-file-preview" class="hidden" style="margin-top:8px;max-height:140px;width:100%;object-fit:contain;border-radius:10px;border:1px solid var(--bd)" alt=""/></div>
-<button type="submit" id="btn-proof-submit" class="btn bp">Submit Proof</button>
+<div><label class="lbl" for="proof-pin-input">6-Digit Payment PIN (Default: 123456)</label><input id="proof-pin-input" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter 6-digit PIN" style="text-align:center;letter-spacing:4px"/></div>
+<button type="submit" id="btn-proof-submit" class="btn bp">Verify PIN &amp; Submit Proof</button>
 </form>
 </div>
 </div>
@@ -519,10 +520,11 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 
 <div id="pin-modal" class="mbg hidden">
 <div class="mod col fu">
-<div class="row"><h3 style="font-size:16px;font-weight:900">Set 6-Digit App PIN</h3><button type="button" class="xbtn" data-close-modal="pin-modal">✕</button></div>
+<div class="row"><div><h3 style="font-size:16px;font-weight:900">Wallet &amp; Payment PIN</h3><p class="mu">Sirf Wallet/Payment PIN badlega (Login Password nahi)</p></div><button type="button" class="xbtn" data-close-modal="pin-modal">✕</button></div>
 <form id="form-pin" class="sp2">
-<input id="new-app-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter new 6-digit PIN" style="text-align:center;letter-spacing:4px"/>
-<button type="submit" class="btn bp">Update PIN</button>
+<div><label class="lbl" for="old-app-pin">Current 6-Digit PIN (Default: 123456)</label><input id="old-app-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="123456" style="text-align:center;letter-spacing:4px"/></div>
+<div><label class="lbl" for="new-app-pin">New 6-Digit Wallet &amp; Payment PIN</label><input id="new-app-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="New 6-digit PIN" style="text-align:center;letter-spacing:4px"/></div>
+<button type="submit" class="btn bp">Update Wallet &amp; Payment PIN</button>
 </form>
 </div>
 </div>
@@ -594,7 +596,7 @@ document.addEventListener("click",function(e){
   if(a){
     var v=a.getAttribute("data-action");
     if(v==="open-install")openInst();
-    else if(v==="open-tasks"){nav("home");setTimeout(function(){$("home-tasks-box").scrollIntoView({behavior:"smooth",block:"center"});},80);}
+    else if(v==="open-tasks"){om("tasks-modal");}
     else if(v==="open-add-wallet"&&window.HKFB&&window.HKFB.openAddWallet)window.HKFB.openAddWallet();
     return;
   }
@@ -713,10 +715,19 @@ function listen(uid){
   subs.push(onSnapshot(doc(db,"config","app"),(s)=>{if(s.exists()){const d=s.data();if(d.telegramSupport){tg=String(d.telegramSupport).trim();localStorage.setItem("hk_tg_handle",tg);}if(d.paymentUpi){payUpi=String(d.paymentUpi).trim();localStorage.setItem("hk_pay_upi",payUpi);}if(typeof d.paymentQrImg==="string"){payQr=d.paymentQrImg;localStorage.setItem("hk_pay_qr",payQr);}syncTG();}},()=>{}));
 }
 
+function numId6(uid){
+  let h=0;const s=String(uid||"100000");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%900000;
+  return String(100000+Math.abs(h));
+}
 async function enterApp(u){
   const s=await getDoc(doc(db,"users",u.uid));
   if(!s.exists()){toast("Account data nahi mila. Dobara register karein.","error");U.authMode(false);return;}
-  prof=s.data();loadDrf(u.uid);U.authMode(true);listen(u.uid);render();
+  prof=s.data();
+  if(!/^\d{6}$/.test(String(prof.shortUid||""))){
+    const nid=numId6(u.uid);prof.shortUid=nid;
+    try{await updateDoc(doc(db,"users",u.uid),{shortUid:nid});}catch(_){}
+  }
+  loadDrf(u.uid);U.authMode(true);listen(u.uid);render();
   U.nav(location.hash==="#admin"?"admin":"home");
 }
 
@@ -754,7 +765,7 @@ function mergedTasks(){
 
 function render(){
   if(!prof)return;
-  const bal=Number(prof.balance||0),sid=prof.shortUid||(prof.uid||"").slice(-6).toUpperCase();
+  const bal=Number(prof.balance||0),sid=/^\d{6}$/.test(String(prof.shortUid||""))?String(prof.shortUid):numId6(prof.uid||auth.currentUser?.uid);
   const appOrders=proofs.filter((p)=>p.kind!=="task"&&p.status==="approved");
   const penOrders=proofs.filter((p)=>p.kind!=="task"&&p.status==="pending");
   const depSum=appOrders.reduce((s,p)=>s+Number(p.amount||0),0);
@@ -889,9 +900,9 @@ document.querySelectorAll(".pill").forEach((p)=>p.addEventListener("click",()=>{
 function drawOrds(){
   const el=$("orders-list");if(!el)return;
   if(oTab==="active"){
-    let ls=ords.map((o)=>({...o,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),method:o.method||"UPI",bracket:brk(Number(o.amount||0))}));
+    let ls=ords.map((o)=>{const am=Number(o.amount||0),bn=Number((am*0.04).toFixed(2));return{...o,amount:am,bonus:bn,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),method:o.method||"UPI",bracket:brk(am)};});
     if(oBrk!=="all")ls=ls.filter((o)=>o.bracket===oBrk);
-    el.innerHTML=ls.length?ls.map((o)=>`<div class="card sp2"><div class="row"><b class="tgr" style="font-size:16px">INR</b><span class="xs mu"><span class="badge b-gr">Code</span> <b class="mono" style="color:var(--tx)">${esc(o.code)}</b></span></div><div class="row"><div><div style="font-size:13.5px;color:#334155">Amount: <b class="tgr" style="font-size:16px">₹${Number(o.amount||0).toLocaleString("en-IN")}</b></div><div class="flex" style="margin-top:4px;gap:6px"><span style="font-size:12.5px">Income:<b class="ter">+${Number(o.bonus||0).toFixed(2)}</b></span><span class="badge b-sk">+₹1.00 Special</span></div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Buy Order</button></div></div>`).join(""):'<div class="card mu" style="text-align:center">No active orders in this range.</div>';
+    el.innerHTML=ls.length?ls.map((o)=>`<div class="card sp2"><div class="row"><b class="tgr" style="font-size:16px">INR</b><span class="xs mu"><span class="badge b-gr">Code</span> <b class="mono" style="color:var(--tx)">${esc(o.code)}</b></span></div><div class="row"><div><div style="font-size:13.5px;color:#334155">Amount: <b class="tgr" style="font-size:16px">₹${o.amount.toLocaleString("en-IN")}</b></div><div class="flex" style="margin-top:4px;gap:6px"><span style="font-size:12.5px">4% Comm:<b class="ter">+₹${o.bonus.toFixed(2)}</b></span><span class="badge b-sk">Total: ₹${(o.amount+o.bonus).toFixed(2)}</span></div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Buy Order</button></div></div>`).join(""):'<div class="card mu" style="text-align:center">No active orders in this range.</div>';
   }else if(oTab==="pending"){
     const rev=proofs.filter((p)=>p.kind!=="task"&&p.status==="pending");
     const hd=drafts.map((d)=>`<div class="card sp2" style="border-color:var(--gd)"><div class="row"><b class="mono xs">#${esc(d.code)}</b><span class="badge b-gd">Awaiting Proof</span></div><div class="row"><div><b>₹${Number(d.amount).toLocaleString("en-IN")}</b> <span class="xs tgd">(+₹${Number(d.bonus).toFixed(2)})</span></div><button type="button" class="btn bp bsm" data-ud="${esc(d.draftId)}">Upload Proof</button></div></div>`).join("");
@@ -907,7 +918,7 @@ $("orders-list").addEventListener("click",(e)=>{
   if(ao){
     if(!wlts.length){toast("Pehle Wallet mein apna UPI/Bank add karein!","error");U.nav("wallet");return;}
     const o=ords.find((x)=>x.id===ao.dataset.ao);if(!o)return;
-    const it={draftId:"DRF-"+Date.now(),orderId:o.id,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),amount:Number(o.amount),bonus:Number(o.bonus),method:o.method||"UPI"};
+    const am=Number(o.amount||0),bn=Number((am*0.04).toFixed(2));const it={draftId:"DRF-"+Date.now(),orderId:o.id,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),amount:am,bonus:bn,method:o.method||"UPI"};
     drafts.unshift(it);saveDrf();setOTab("pending");openPrf(it);
   }else if(ud){const d=drafts.find((x)=>x.draftId===ud.dataset.ud);if(d)openPrf(d);}
 });
@@ -917,7 +928,7 @@ function openPrf(d){
   $("proof-qr-upi").textContent=payUpi||"hkpay@upi";
   const upiUrl="upi://pay?pa="+encodeURIComponent(payUpi||"hkpay@upi")+"&pn="+encodeURIComponent("HK Pay")+"&am="+encodeURIComponent(Number(d.amount).toFixed(2))+"&cu=INR&tn="+encodeURIComponent("Order "+d.code);
   $("proof-qr-img").src=payQr||("https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(upiUrl));
-  $("proof-utr-input").value="";$("proof-file-input").value="";$("proof-file-preview").classList.add("hidden");U.om("submit-proof-modal");
+  $("proof-utr-input").value="";$("proof-file-input").value="";$("proof-pin-input").value="";$("proof-file-preview").classList.add("hidden");U.om("submit-proof-modal");
 }
 $("proof-file-input").addEventListener("change",async(e)=>{
   const f=e.target.files?.[0];if(!f)return;
@@ -925,6 +936,7 @@ $("proof-file-input").addEventListener("change",async(e)=>{
 });
 $("form-proof").addEventListener("submit",async(e)=>{
   e.preventDefault();const d=drafts.find((x)=>x.draftId===pDrf);if(!d||!auth.currentUser||!prof)return;
+  if($("proof-pin-input").value.trim()!==(prof.appPin||"123456"))return toast("Galat 6-digit Payment PIN! (Default: 123456)","error");
   const b=$("btn-proof-submit");busy(b,true,"Uploading...");
   try{
     await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:d.orderId,orderCode:d.code,kind:"order",method:d.method,amount:Number(d.amount),bonus:Number(d.bonus),utr:$("proof-utr-input").value.trim(),proofImg:pImg||"",status:"pending",createdAt:serverTimestamp()});
@@ -940,8 +952,11 @@ $("btn-copy-tg").addEventListener("click",()=>{const m=tgMeta(tg);U.cp(m.copy,"C
 $("btn-copy-upi").addEventListener("click",()=>U.cp(payUpi||"hkpay@upi","UPI ID copied!"));
 $("btn-sell-toggle").addEventListener("click",()=>{sellingOn=!sellingOn;$("btn-sell-toggle").textContent=sellingOn?"Selling Active ✓":"Closed Selling";toast(sellingOn?"Selling ON":"Selling Closed");});
 $("form-pin").addEventListener("submit",async(e)=>{
-  e.preventDefault();if(!auth.currentUser)return;const p=$("new-app-pin").value.trim();if(!/^\d{6}$/.test(p))return toast("6-digit PIN daalein.","error");
-  try{await updateDoc(doc(db,"users",auth.currentUser.uid),{appPin:p});$("new-app-pin").value="";U.cm("pin-modal");toast("PIN updated!");}catch(_){toast("PIN update failed","error");}
+  e.preventDefault();if(!auth.currentUser||!prof)return;
+  const op=$("old-app-pin").value.trim(),p=$("new-app-pin").value.trim();
+  if(op!==(prof.appPin||"123456"))return toast("Current PIN galat hai! (Default: 123456)","error");
+  if(!/^\d{6}$/.test(p))return toast("New PIN 6-digit number hona chahiye.","error");
+  try{await updateDoc(doc(db,"users",auth.currentUser.uid),{appPin:p});$("old-app-pin").value="";$("new-app-pin").value="";U.cm("pin-modal");toast("Wallet & Payment PIN updated!");}catch(_){toast("PIN update failed","error");}
 });
 
 // Admin Panel
@@ -966,7 +981,7 @@ $("btn-admin-refresh").addEventListener("click",loadAdmin);
 $("btn-admin-copy-uid").addEventListener("click",()=>U.cp($("admin-uid-box").textContent.trim(),"Admin UID copied!"));
 $("admin-ord-amount").addEventListener("input",()=>{const a=Number($("admin-ord-amount").value||0);if(a>0)$("admin-ord-bonus").value=(a*0.04).toFixed(2);});
 $("form-admin-order").addEventListener("submit",async(e)=>{
-  e.preventDefault();const amt=Number($("admin-ord-amount").value),bn=Number($("admin-ord-bonus").value),md=$("admin-ord-method").value,code="HK-"+Math.floor(1000+Math.random()*9000),b=$("btn-admin-publish");
+  e.preventDefault();const amt=Number($("admin-ord-amount").value),bn=Number((amt*0.04).toFixed(2)),md=$("admin-ord-method").value,code="HK-"+Math.floor(1000+Math.random()*9000),b=$("btn-admin-publish");
   busy(b,true,"...");try{await addDoc(collection(db,"orders"),{code,amount:amt,bonus:bn,method:md,isActive:true,createdAt:serverTimestamp()});$("form-admin-order").reset();toast("Order #"+code+" published!");await loadAdmin();}catch(err){aBox(err);}finally{busy(b,false);}
 });
 $("admin-manage-orders-list").addEventListener("click",async(e)=>{
@@ -984,7 +999,7 @@ $("admin-orders-verify-list").addEventListener("click",async(e)=>{
       const uR=doc(db,"users",p.ownerUid),us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
       const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
       if(real){
-        const addAmt=Number(p.amount||0)+Number(p.bonus||0);
+        const baseAmt=Number(p.amount||0),commAmt=Number((baseAmt*0.04).toFixed(2)),addAmt=Number((baseAmt+commAmt).toFixed(2));
         txs.unshift({title:"Order #"+(p.orderCode||p.orderId)+" Amount + Bonus",amount:addAmt,type:"credit",status:"Real (Approved)",time:nowT()});
         tx.update(pR,{status:"approved",reviewedAt:serverTimestamp()});tx.update(uR,{balance:Number(u.balance||0)+addAmt,transactions:txs,updatedAt:serverTimestamp()});
       }else{
