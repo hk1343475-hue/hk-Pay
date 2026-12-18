@@ -150,18 +150,13 @@ html.dark .notice{color:#fcd34d}
 <div><label class="lbl" for="reg-name">Full Name</label><input id="reg-name" type="text" required placeholder="e.g. Rahul Kumar"/></div>
 <div>
 <label class="lbl" for="reg-mobile">Mobile Number (10 digits)</label>
-<div class="flex"><div class="irow f1"><span class="pfx">+91</span><input id="reg-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210"/></div><button type="button" id="reg-send-otp-btn" class="btn bg bsm shrink0" style="padding:11px 12px">Send OTP</button></div>
-<div id="recaptcha-reg" class="rcap"></div>
-</div>
-<div id="reg-otp-wrap" class="hidden otpbox sp2">
-<div class="row"><label class="lbl tgr" for="reg-otp-input" style="margin:0">Enter 6-Digit OTP</label><span id="reg-otp-timer-badge" class="badge b-gd mono">Resend in 30s</span><span id="reg-otp-verified-badge" class="hidden badge b-gr">OTP Verified ✓</span></div>
-<div class="flex"><input id="reg-otp-input" class="mono" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="text-align:center;letter-spacing:4px;font-weight:800"/><button type="button" id="reg-verify-otp-btn" class="btn ba bsm shrink0" style="padding:10px 12px">Verify OTP</button></div>
+<div class="irow"><span class="pfx">+91</span><input id="reg-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210"/></div>
 </div>
 <div><label class="lbl" for="reg-password">Password (Min 6 characters)</label><input id="reg-password" type="password" minlength="6" required placeholder="Create strong password"/></div>
 <div><label class="lbl" for="reg-confirm">Confirm Password</label><input id="reg-confirm" type="password" minlength="6" required placeholder="Re-enter password"/></div>
 <label class="chk"><input id="reg-privacy" type="checkbox" required checked/><span>I agree to the <button type="button" class="lbtn" data-open-modal="privacy-modal" style="text-decoration:underline">Privacy Policy</button></span></label>
 <button type="submit" id="btn-reg-submit" class="btn bp">Create HK Pay Account</button>
-<p class="mu" style="text-align:center">Spark free plan par Firebase test number (e.g. 7061815176 / 123456) use karein.</p>
+<p class="mu" style="text-align:center">Koi bhi 10-digit mobile number se turant free account banayein.</p>
 </form>
 </div>
 <p class="mu" style="text-align:center;margin-top:20px">HK Pay · 100% INR Wallet &amp; Rewards · Secured by Firebase Cloud.</p>
@@ -565,7 +560,7 @@ window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, createUserWithEmailAndPassword, signInWithEmailAndPassword, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
 apiKey: "AIzaSyAIadhWdwN5WF8ohNZ76etMLnXyEOVznGg",
@@ -596,7 +591,7 @@ let oTab="active",oBrk="all",delWid=null,pDrf=null,pImg="",pMap={},uList=[],subs
 let afBusy=false,regCR=null,regU=null,regM="",regTm=null,rstCR=null,rstTm=null,rcV=null;
 function busy(b,on,txt){if(!b)return;if(on){b.dataset.o=b.textContent;b.textContent=txt;b.disabled=true;}else{b.textContent=b.dataset.o||b.textContent;b.disabled=false;}}
 function stopSubs(){subs.forEach((u)=>{try{u();}catch(_){}});subs=[];}
-function clrRC(){if(rcV){try{rcV.clear();}catch(_){}rcV=null;}$("recaptcha-reg").innerHTML="";$("recaptcha-forgot").innerHTML="";}
+function clrRC(){if(rcV){try{rcV.clear();}catch(_){}rcV=null;}const f=$("recaptcha-forgot");if(f)f.innerHTML="";}
 function aErr(e){
 const c=e?.code||"";
 if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found")return"Galat mobile number ya password.";
@@ -621,49 +616,20 @@ c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpe
 }
 function loadDrf(u){try{drafts=JSON.parse(localStorage.getItem(dKey(u))||"[]");}catch(_){drafts=[];}}
 function saveDrf(){if(auth.currentUser)try{localStorage.setItem(dKey(auth.currentUser.uid),JSON.stringify(drafts));}catch(_){}}
-$("reg-send-otp-btn").addEventListener("click",async()=>{
-const m=mob($("reg-mobile").value);if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
-const btn=$("reg-send-otp-btn");busy(btn,true,"Sending...");
-try{
-clrRC();rcV=new RecaptchaVerifier(auth,"recaptcha-reg",{size:"normal"});await rcV.render();
-regCR=await signInWithPhoneNumber(auth,"+91"+m,rcV);regU=null;regM=m;
-$("reg-otp-wrap").classList.remove("hidden");$("reg-otp-verified-badge").classList.add("hidden");
-$("reg-otp-input").value="";$("reg-otp-input").disabled=false;$("reg-verify-otp-btn").disabled=false;
-if(regTm)clearInterval(regTm);
-let l=30;$("reg-otp-timer-badge").classList.remove("hidden");$("reg-otp-timer-badge").textContent="Resend in 30s";btn.disabled=true;btn.textContent="30s";
-regTm=setInterval(()=>{l--;if(l>0){$("reg-otp-timer-badge").textContent="Resend in "+l+"s";btn.textContent=l+"s";}else{clearInterval(regTm);regTm=null;$("reg-otp-timer-badge").textContent="Resend available";btn.disabled=false;btn.textContent="New OTP";}},1000);
-toast("OTP bhej diya! SMS ya Firebase test OTP daalein.","sms");
-}catch(e){clrRC();busy(btn,false);toast(aErr(e),"error");}
-});
-async function verReg(){
-const m=mob($("reg-mobile").value),otp=$("reg-otp-input").value.trim();
-if(!regCR)throw new Error("Pehle Send OTP dabayein.");
-if(m!==regM)throw new Error("Mobile badal gaya. New OTP bhejein.");
-if(otp.length<4)throw new Error("Valid 6-digit OTP daalein.");
-afBusy=true;const r=await regCR.confirm(otp),u=r.user;
-if(u.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new Error("Ye number pehle se registered hai. Login karein.");}
-regU=u;if(regTm){clearInterval(regTm);regTm=null;}
-$("reg-otp-timer-badge").classList.add("hidden");$("reg-otp-verified-badge").classList.remove("hidden");
-$("reg-otp-input").disabled=true;$("reg-verify-otp-btn").disabled=true;$("reg-send-otp-btn").disabled=true;clrRC();return u;
-}
-$("reg-verify-otp-btn").addEventListener("click",async()=>{
-const b=$("reg-verify-otp-btn");busy(b,true,"...");
-try{await verReg();toast("Mobile OTP Verified ✓");}catch(e){toast(aErr(e),"error");}finally{afBusy=false;if(!regU)busy(b,false);}
-});
 $("register-form").addEventListener("submit",async(e)=>{
 e.preventDefault();
 const name=$("reg-name").value.trim(),m=mob($("reg-mobile").value),pw=$("reg-password").value,cf=$("reg-confirm").value,b=$("btn-reg-submit");
 if(m.length!==10)return toast("Valid 10-digit mobile daalein.","error");
+if(pw.length<6)return toast("Password min 6 chars ka rakhein.","error");
 if(pw!==cf)return toast("Passwords match nahi kar rahe!","error");
 if(!$("reg-privacy").checked)return toast("Privacy Policy agree karein.","error");
 afBusy=true;busy(b,true,"Creating...");
 try{
-const u=regU||await verReg();
-await linkWithCredential(u,EmailAuthProvider.credential(toMail(m),pw));
+const r=await createUserWithEmailAndPassword(auth,toMail(m),pw),u=r.user;
 await setDoc(doc(db,"users",u.uid),{uid:u.uid,shortUid:String(Math.floor(100000+Math.random()*900000)),mobile:m,name:name||"HK Pay User",telegram:"",avatar:"",appPin:"123456",hideSecurityDate:"",balance:0,role:"user",transactions:[{title:"HK Pay Account Created",amount:0,type:"credit",status:"Verified",time:nowT()}],tasks:TASKS.map((t)=>({...t,claimed:false})),referrals:{registered:0,completed:0,earned:0},createdAt:serverTimestamp()});
-localStorage.setItem("hk_saved_mobile",m);$("login-mobile").value=m;regCR=null;regU=null;
+localStorage.setItem("hk_saved_mobile",m);$("login-mobile").value=m;$("register-form").reset();
 toast("Welcome to HK Pay! Account created.");await enterApp(u);
-}catch(err){try{if(auth.currentUser&&!regU)await signOut(auth);}catch(_){}toast(aErr(err),"error");}
+}catch(err){toast(aErr(err),"error");}
 finally{afBusy=false;busy(b,false);}
 });
 $("login-form").addEventListener("submit",async(e)=>{
