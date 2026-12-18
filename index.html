@@ -333,8 +333,16 @@ html.dark .notice{color:#fcd34d}
 <div class="sp2"><span class="sec-h mu">5. Pending Wallet Requests</span><div id="admin-wallets-list" class="sp2"></div></div>
 <div class="sp2"><span class="sec-h mu">6. Registered Users</span><div id="admin-users-list" class="sp2"></div></div>
 <div class="card sp2" style="border-color:rgba(14,165,233,.35)">
-<span class="sec-h tsk">7. Telegram Support Handle</span>
-<form id="form-admin-tg" class="flex"><input id="admin-tg-handle" class="mono f1" type="text" required placeholder="HKPay_Support"/><button type="submit" class="btn bsk bsm shrink0" style="padding:10px 14px">Save</button></form>
+<span class="sec-h tsk">7. Telegram Channel / Support Link</span>
+<form id="form-admin-tg" class="flex"><input id="admin-tg-handle" class="mono f1" type="text" required placeholder="https://t.me/+... ya @username"/><button type="submit" class="btn bsk bsm shrink0" style="padding:10px 14px">Save</button></form>
+</div>
+<div class="card sp2" style="border-color:rgba(16,185,129,.35)">
+<span class="sec-h tgr">7B. Payment UPI ID &amp; QR Code</span>
+<form id="form-admin-qr" class="sp2">
+<input id="admin-upi-id" class="mono" type="text" placeholder="e.g. yourname@ybl (auto QR banega)"/>
+<div><label class="lbl" for="admin-qr-file">Ya apna custom QR Image upload karein (optional)</label><input id="admin-qr-file" type="file" accept="image/*"/></div>
+<div class="flex"><button type="submit" class="btn bg bsm f1">Save UPI / QR</button><button type="button" id="btn-admin-qr-clear" class="btn br bsm">Clear QR Img</button></div>
+</form>
 </div>
 <div class="card sp2" style="border-color:rgba(244,63,94,.35)">
 <span class="sec-h ter">8. Admin Security (Firebase UID)</span>
@@ -387,8 +395,8 @@ html.dark .notice{color:#fcd34d}
 <div id="telegram-modal" class="mbg hidden">
 <div class="mod col fu" style="text-align:center;border-color:rgba(14,165,233,.4)">
 <div style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;display:grid;place-items:center"><svg width="30" height="30" style="margin-left:-2px"><use href="#tg-ico"/></svg></div>
-<div><h3 style="font-size:16px;font-weight:900">HK Pay Telegram Support</h3><p class="mu" style="margin-top:4px">24/7 Official Support for Wallets &amp; INR Orders</p><div id="tg-modal-handle" class="badge b-sk mono" style="margin-top:10px;padding:6px 12px;font-size:12px">@HKPay_Support</div></div>
-<div class="g2"><button type="button" id="btn-copy-tg" class="btn bsec">Copy Username</button><a id="tg-modal-link" href="https://t.me/HKPay_Support" target="_blank" rel="noopener noreferrer" class="btn bsk">Open Telegram</a></div>
+<div><h3 style="font-size:16px;font-weight:900">HK Pay Telegram Support</h3><p class="mu" style="margin-top:4px">24/7 Official Support for Wallets &amp; INR Orders</p><div id="tg-modal-handle" class="badge b-sk mono" style="margin-top:10px;padding:6px 12px;font-size:11px;word-break:break-all">https://t.me/+5GGnBIQecn1hZjg1</div></div>
+<div class="g2"><button type="button" id="btn-copy-tg" class="btn bsec">Copy Link</button><a id="tg-modal-link" href="https://t.me/+5GGnBIQecn1hZjg1" target="_blank" rel="noopener noreferrer" class="btn bsk">Join Channel</a></div>
 <button type="button" class="lbtn mu" data-close-modal="telegram-modal">Close</button>
 </div>
 </div>
@@ -449,7 +457,13 @@ html.dark .notice{color:#fcd34d}
 </div>
 <div id="submit-proof-modal" class="mbg hidden">
 <div class="mod col fu">
-<div class="row"><div><h3 style="font-size:16px;font-weight:900">Submit Payment Proof</h3><p id="proof-modal-subtitle" class="mu">Order #HK-0000</p></div><button type="button" class="xbtn" data-close-modal="submit-proof-modal">✕</button></div>
+<div class="row"><div><h3 style="font-size:16px;font-weight:900">Pay via QR &amp; Submit Proof</h3><p id="proof-modal-subtitle" class="mu">Order #HK-0000</p></div><button type="button" class="xbtn" data-close-modal="submit-proof-modal">✕</button></div>
+<div id="proof-qr-box" class="card-sm sp2" style="text-align:center;background:#fff;color:#0f172a;border-color:rgba(16,185,129,.45)">
+<div class="xs" style="font-weight:800;color:#059669">SCAN &amp; PAY EXACT AMOUNT</div>
+<img id="proof-qr-img" src="" alt="Payment QR" style="width:185px;height:185px;margin:4px auto;border-radius:10px;border:1px solid #e2e8f0;object-fit:contain;background:#fff"/>
+<div id="proof-qr-amt" style="font-size:20px;font-weight:900;color:#0f172a">₹0.00</div>
+<div class="flex" style="justify-content:center;gap:6px"><span id="proof-qr-upi" class="mono xs" style="font-weight:700;color:#334155">Set UPI ID in Admin</span><button type="button" id="btn-copy-upi" class="btn bg bsm" style="padding:4px 8px;font-size:10px">Copy</button></div>
+</div>
 <form id="form-proof" class="sp2">
 <div><label class="lbl" for="proof-utr-input">12-Digit UTR / UPI Ref Number</label><input id="proof-utr-input" class="mono" type="text" maxlength="20" minlength="8" required placeholder="e.g. 435198274610"/></div>
 <div><label class="lbl" for="proof-file-input">Upload Payment Screenshot</label><input id="proof-file-input" type="file" accept="image/*"/><img id="proof-file-preview" class="hidden" style="margin-top:8px;max-height:140px;width:100%;object-fit:contain;border-radius:10px;border:1px solid var(--bd);background:#000" alt="Preview"/></div>
@@ -579,7 +593,7 @@ const newest=(a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0);
 const nowT=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const brk=(a)=>a<=700?"300-700":a<=1500?"700-1500":a<=4000?"1500-4000":a<=15000?"4000-15000":a<=25000?"15000-25000":"25000-50000";
 const dKey=(u)=>"hk_drf_"+u;
-let prof=null,ords=[],proofs=[],wlts=[],drafts=[],tg=localStorage.getItem("hk_tg_handle")||"HKPay_Support";
+let prof=null,ords=[],proofs=[],wlts=[],drafts=[],tg=localStorage.getItem("hk_tg_handle")||"https://t.me/+5GGnBIQecn1hZjg1",payUpi=localStorage.getItem("hk_pay_upi")||"hkpay@upi",payQr=localStorage.getItem("hk_pay_qr")||"";
 let oTab="active",oBrk="all",delWid=null,pDrf=null,pImg="",pMap={},uList=[],subs=[];
 let afBusy=false,regCR=null,regU=null,regM="",regTm=null,rstCR=null,rstTm=null,rcV=null;
 function busy(b,on,txt){if(!b)return;if(on){b.dataset.o=b.textContent;b.textContent=txt;b.disabled=true;}else{b.textContent=b.dataset.o||b.textContent;b.disabled=false;}}
@@ -683,275 +697,4 @@ if(!rstCR)return toast("Pehle Send OTP dabayein.","error");if(pw.length<6)return
 afBusy=true;busy(b,true,"Updating...");
 try{
 const r=await rstCR.confirm(otp);
-if(!r.user.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new Error("Ye number registered nahi hai.");}
-await updatePassword(r.user,pw);rstCR=null;clrRC();if(rstTm){clearInterval(rstTm);rstTm=null;}
-U.cm("forgot-modal");toast("Password updated!");await enterApp(r.user);
-}catch(err){toast(aErr(err),"error");}finally{afBusy=false;busy(b,false);}
-});
-$("btn-logout").addEventListener("click",async()=>{stopSubs();prof=null;await signOut(auth);U.authMode(false);U.authTab("login");toast("Logged out safely.");});
-function listen(uid){
-stopSubs();
-subs.push(onSnapshot(doc(db,"users",uid),(s)=>{if(s.exists()){prof=s.data();render();}},()=>{}));
-subs.push(onSnapshot(query(collection(db,"orders"),where("isActive","==",true)),(s)=>{ords=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);drawOrds();},()=>{}));
-subs.push(onSnapshot(query(collection(db,"orderProofs"),where("ownerUid","==",uid)),(s)=>{proofs=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);render();},()=>{}));
-subs.push(onSnapshot(query(collection(db,"wallets"),where("ownerUid","==",uid)),(s)=>{wlts=s.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);if(wlts.length)U.hideNotice();render();},()=>{}));
-subs.push(onSnapshot(doc(db,"config","app"),(s)=>{if(s.exists()&&s.data().telegramSupport){tg=String(s.data().telegramSupport).replace(/^@/,"");localStorage.setItem("hk_tg_handle",tg);syncTG();}},()=>{}));
-}
-async function enterApp(u){
-const s=await getDoc(doc(db,"users",u.uid));
-if(!s.exists()){toast("Registration poora nahi hua tha. Register tab se complete karein.","error");U.authMode(false);U.authTab("register");return;}
-prof=s.data();loadDrf(u.uid);U.authMode(true);listen(u.uid);render();
-if(!wlts.length)U.startCd();
-if(prof.hideSecurityDate!==new Date().toDateString())U.om("security-modal");
-U.nav(location.hash==="#admin"?"admin":"home");
-}
-$("btn-sync-app").addEventListener("click",()=>{if(auth.currentUser){listen(auth.currentUser.uid);toast("Cloud data synced!");}});
-function syncTG(){
-const h=(tg||"HKPay_Support").replace(/^@/,"");
-$("tg-modal-handle").textContent="@"+h;$("tg-modal-link").href="https://t.me/"+h;
-const i=$("admin-tg-handle");if(i&&document.activeElement!==i)i.value=h;
-}
-function mergedTasks(){
-const sv=Array.isArray(prof?.tasks)?prof.tasks:[];
-return TASKS.map((dt)=>{
-const m=sv.find((x)=>x.id===dt.id),ap=proofs.find((p)=>p.kind==="task"&&p.taskId===dt.id&&p.status==="approved"),pn=proofs.find((p)=>p.kind==="task"&&p.taskId===dt.id&&p.status==="pending");
-const claimed=Boolean(m?.claimed||ap);return{...dt,claimed,pending:!claimed&&Boolean(pn)};
-});
-}
-function render(){
-if(!prof)return;
-const b=Number(prof.balance||0).toFixed(2),sid=prof.shortUid||(prof.uid||"").slice(-6).toUpperCase();
-$("home-balance").textContent=b;$("home-uid").textContent=sid;$("home-mobile").textContent="+91 "+(prof.mobile||"");
-$("home-wallet-count").textContent=wlts.length;$("wallet-tab-balance").textContent=b;$("wallet-tab-count").textContent=wlts.length;
-const txs=Array.isArray(prof.transactions)?prof.transactions:[];
-$("home-tx-list").innerHTML=txs.length?txs.slice(0,5).map((t)=>{const cr=t.type==="credit";return`<div class="card-sm row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="xs mu">${esc(t.time)} · ${esc(t.status)}</div></div><div class="${cr?"tgr":"ter"}" style="font-size:12px;font-weight:800">${cr?"+":"-"}₹${Number(t.amount||0).toFixed(2)}</div></div>`;}).join(""):'<div class="card-sm mu" style="text-align:center">No INR transactions yet.</div>';
-drawTasks();drawWlts();drawOrds();
-const rf=prof.referrals||{registered:0,completed:0,earned:0};
-$("ref-link-input").value=location.origin+location.pathname+"?ref="+sid;
-$("ref-stat-reg").textContent=rf.registered||0;$("ref-stat-comp").textContent=rf.completed||0;$("ref-stat-earned").textContent="₹"+(rf.earned||0);
-$("profile-name").textContent=prof.name||"HK User";$("profile-mobile").textContent="+91 "+(prof.mobile||"");
-$("profile-short-uid").textContent=sid;$("profile-fb-uid").textContent=prof.uid||auth.currentUser?.uid||"—";
-$("profile-pin-status").textContent=(!prof.appPin||prof.appPin==="123456")?"Default: 123456":"Custom PIN Set ✓";
-if(prof.avatar){$("profile-avatar-img").src=prof.avatar;$("profile-avatar-img").classList.remove("hidden");$("profile-avatar-text").classList.add("hidden");}
-else{$("profile-avatar-img").classList.add("hidden");$("profile-avatar-text").classList.remove("hidden");$("profile-avatar-text").textContent=(prof.name||"HK").slice(0,2).toUpperCase();}
-syncTG();
-}
-function drawTasks(){
-const ts=mergedTasks(),c=ts.filter((t)=>t.claimed).length;
-$("home-task-progress-text").textContent=c+" / "+ts.length+" CLAIMED";
-$("home-task-progress-bar").style.width=Math.round(c/ts.length*100)+"%";
-$("home-tasks-list").innerHTML=ts.map((t)=>`<div class="card-sm row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="tgd xs" style="font-weight:800">+₹${t.reward} INR Bonus</div></div>${t.claimed?'<span class="badge b-gr">Claimed ✓</span>':t.pending?'<span class="badge b-gd">Pending</span>':`<button type="button" class="btn bg bsm" data-ct="${esc(t.id)}">Claim ₹${t.reward}</button>`}</div>`).join("");
-}
-$("home-tasks-list").addEventListener("click",async(e)=>{
-const btn=e.target.closest("[data-ct]");if(!btn)return;
-if(!wlts.length){toast('Pehle "+" Wallet tab mein 1 wallet add karein!',"error");U.nav("wallet");return;}
-const t=mergedTasks().find((x)=>x.id===btn.dataset.ct);if(!t||t.claimed||t.pending)return;
-busy(btn,true,"...");
-try{
-await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:"TASK-"+t.id.replace("t_","").toUpperCase(),orderCode:"TASK-"+t.id.replace("t_","").toUpperCase(),kind:"task",taskId:t.id,method:t.title,amount:0,bonus:Number(t.reward),utr:"TASK:"+t.title,proofImg:"",status:"pending",createdAt:serverTimestamp()});
-toast("Claim sent! Admin approve karne par ₹"+t.reward+" credit hoga.");
-}catch(err){toast(err.message||"Claim fail","error");busy(btn,false);}
-});
-function togWF(){
-const t=$("w-type").value,bk=t==="Bank Account",cs=t==="Custom Wallet";
-$("w-custom-wrap").classList.toggle("hidden",!cs);$("w-upi-wrap").classList.toggle("hidden",bk);$("w-bank-wrap").classList.toggle("hidden",!bk);
-$("w-identifier").required=!bk;$("w-custom-name").required=cs;$("w-bank-name").required=bk;$("w-bank-acc").required=bk;$("w-bank-ifsc").required=bk;
-}
-$("w-type").addEventListener("change",togWF);
-function openAddW(){
-$("w-type").value="Paytm";$("w-custom-name").value="";$("w-holder").value=prof?.name||"";$("w-identifier").value="";
-$("w-bank-name").value="";$("w-bank-acc").value="";$("w-bank-ifsc").value="";$("w-note").value="";$("w-pin").value="";
-togWF();U.om("add-wallet-modal");
-}
-$("form-add-wallet").addEventListener("submit",async(e)=>{
-e.preventDefault();if(!auth.currentUser||!prof)return;
-if($("w-pin").value.trim()!==(prof.appPin||"123456"))return toast("Galat 6-digit App PIN! (Default: 123456)","error");
-const type=$("w-type").value,holder=$("w-holder").value.trim(),note=$("w-note").value.trim();
-let label=type,val="",ifsc="",bankName="";
-if(type==="Bank Account"){bankName=$("w-bank-name").value.trim();label=bankName;val=$("w-bank-acc").value.trim();ifsc=$("w-bank-ifsc").value.trim().toUpperCase();}
-else{if(type==="Custom Wallet"&&$("w-custom-name").value.trim())label=$("w-custom-name").value.trim();val=$("w-identifier").value.trim();}
-const b=$("btn-save-wallet");busy(b,true,"Saving...");
-try{
-await addDoc(collection(db,"wallets"),{ownerUid:auth.currentUser.uid,userName:prof.name||"HK User",mobile:prof.mobile||"",type,label,holder,bankName,upiOrAccount:val,ifsc,note,status:"pending",isPrimary:!wlts.length,createdAt:serverTimestamp()});
-U.cm("add-wallet-modal");toast(label+" wallet added!");
-}catch(err){toast(err.message||"Save failed","error");}finally{busy(b,false);}
-});
-function drawWlts(){
-$("wallets-list").innerHTML=wlts.length?wlts.map((w)=>{
-const idTxt=w.type==="Bank Account"&&String(w.upiOrAccount).length>4?"A/C ••••"+String(w.upiOrAccount).slice(-4):(w.upiOrAccount||"");
-const sub=w.ifsc?("IFSC: "+w.ifsc+(w.note?" · "+w.note:"")):(w.note||"Linked INR Wallet");
-const act=w.status==="verified"||w.status==="Active";
-return`<div class="card sp2" style="${w.isPrimary?"border-color:rgba(16,185,129,.55)":""}"><div class="row" style="align-items:flex-start"><div class="f1"><div class="flex" style="gap:6px"><b style="font-size:13.5px">${esc(w.label||w.type)}</b>${w.isPrimary?'<span class="badge b-gr">Primary</span>':""}</div><div class="mono" style="font-size:12px;font-weight:700;margin-top:2px">${esc(idTxt)}</div><div class="xs mu">${esc(w.holder||prof?.name||"")} · ${esc(sub)}</div></div><span class="badge ${act?"b-gr":w.status==="rejected"?"b-er":"b-gd"}">${act?"Active":w.status==="rejected"?"Rejected":"Pending Review"}</span></div><div class="flex" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--bd)">${!w.isPrimary?`<button type="button" class="btn bsec bsm" data-pw="${esc(w.id)}">Set Primary</button>`:""}<button type="button" class="btn br bsm" data-dw="${esc(w.id)}">Delete</button></div></div>`;
-}).join(""):'<div class="card" style="text-align:center"><b style="font-size:13px">No Wallets Added Yet</b><p class="mu" style="margin-top:4px">Tap "+ Add Wallet" above to bind Paytm, PhonePe, Bank or Custom Wallet.</p></div>';
-}
-$("wallets-list").addEventListener("click",async(e)=>{
-const p=e.target.closest("[data-pw]"),d=e.target.closest("[data-dw]");
-if(p){try{const id=p.dataset.pw;await Promise.all(wlts.map((w)=>updateDoc(doc(db,"wallets",w.id),{isPrimary:w.id===id})));toast("Primary wallet updated!");}catch(_){toast("Updated Firestore Rules publish karein.","error");}}
-else if(d){delWid=d.dataset.dw;U.om("confirm-delete-modal");}
-});
-$("btn-confirm-del-wallet").addEventListener("click",async()=>{
-if(!delWid)return;try{await deleteDoc(doc(db,"wallets",delWid));delWid=null;U.cm("confirm-delete-modal");toast("Wallet removed");}catch(err){toast(err.message||"Delete failed","error");}
-});
-function setOTab(t){
-oTab=t;["active","pending","processed"].forEach((k)=>$("order-tab-"+k).classList.toggle("on",k===t));
-$("order-bracket-wrap").classList.toggle("hidden",t!=="active");drawOrds();
-}
-document.querySelectorAll("[data-order-tab]").forEach((b)=>b.addEventListener("click",()=>setOTab(b.dataset.orderTab)));
-document.querySelectorAll(".pill").forEach((p)=>p.addEventListener("click",()=>{
-oBrk=p.dataset.bracket;document.querySelectorAll(".pill").forEach((x)=>x.classList.toggle("on",x.dataset.bracket===oBrk));drawOrds();
-}));
-$("btn-see-all-tx").addEventListener("click",()=>{U.nav("orders");setOTab("processed");});
-function drawOrds(){
-const el=$("orders-list");if(!el)return;
-if(oTab==="active"){
-let ls=ords.map((o)=>({...o,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),method:o.method||"UPI",bracket:o.bracket||brk(Number(o.amount||0))}));
-if(oBrk!=="all")ls=ls.filter((o)=>o.bracket===oBrk);
-el.innerHTML=ls.length?ls.map((o)=>`<div class="card row"><div><div class="flex" style="gap:6px"><span class="mono mu" style="font-weight:700">#${esc(o.code)}</span><span class="badge b-gr">${esc(o.method)}</span></div><div style="font-size:18px;font-weight:900;margin-top:4px">₹${Number(o.amount||0).toLocaleString("en-IN")}</div><div class="tgd xs" style="font-weight:800">Reward: +₹${Number(o.bonus||0).toFixed(2)} INR</div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Accept Order</button></div>`).join(""):'<div class="card mu" style="text-align:center">No active INR orders in this range right now.</div>';
-}else if(oTab==="pending"){
-const rev=proofs.filter((p)=>p.status==="pending");
-const hd=drafts.map((d)=>`<div class="card sp2" style="border-color:rgba(245,158,11,.4)"><div class="row"><span class="mono xs" style="font-weight:700">#${esc(d.code)} · ${esc(d.method)}</span><span class="badge b-gd">Awaiting Proof</span></div><div class="row"><div><b style="font-size:16px">₹${Number(d.amount).toLocaleString("en-IN")}</b><div class="tgd xs" style="font-weight:700">Bonus: +₹${Number(d.bonus).toFixed(2)}</div></div><button type="button" class="btn bg bsm" data-ud="${esc(d.draftId)}">Upload Proof</button></div></div>`).join("");
-const hr=rev.map((p)=>`<div class="card sp2" style="border-color:rgba(14,165,233,.4)"><div class="row"><span class="mono xs" style="font-weight:700">#${esc(p.orderCode||p.orderId)} · ${esc(p.method||"UPI")}</span><span class="badge b-sk">Under Review</span></div><div class="row"><div><b style="font-size:16px">${p.kind==="task"?"Task Reward":"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><div class="tgd xs" style="font-weight:700">Bonus: +₹${Number(p.bonus||0).toFixed(2)}</div></div><div class="xs mu">UTR: <b class="mono">${esc(p.utr)}</b></div></div></div>`).join("");
-el.innerHTML=(hd+hr)||'<div class="card mu" style="text-align:center">No pending orders. Accept one from Active tab.</div>';
-}else{
-const dn=proofs.filter((p)=>p.status==="approved"||p.status==="rejected");
-el.innerHTML=dn.length?dn.map((p)=>{const ok=p.status==="approved";return`<div class="card row" style="border-color:${ok?"rgba(16,185,129,.4)":"rgba(244,63,94,.4)"}"><div><div class="mono xs" style="font-weight:700">#${esc(p.orderCode||p.orderId)} · ${esc(p.utr||"N/A")}</div><b style="font-size:15px">${p.kind==="task"?esc(p.method||"Task"):"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><div class="xs ${ok?"tgr":"ter"}" style="font-weight:800">${ok?"Credited +₹"+(p.kind==="task"?Number(p.bonus||0):Number(p.amount||0)+Number(p.bonus||0)).toFixed(2):"Rejected by Admin"}</div></div><span class="badge ${ok?"b-gr":"b-er"}">${ok?"Approved (Real)":"Rejected (Fake)"}</span></div>`;}).join(""):'<div class="card mu" style="text-align:center">No processed orders yet.</div>';
-}
-}
-$("orders-list").addEventListener("click",(e)=>{
-const ao=e.target.closest("[data-ao]"),ud=e.target.closest("[data-ud]");
-if(ao){
-if(!wlts.length){toast("Pehle wallet add karein!","error");U.nav("wallet");return;}
-const o=ords.find((x)=>x.id===ao.dataset.ao);if(!o)return;
-const it={draftId:"DRF-"+Date.now(),orderId:o.id,code:o.code||("HK-"+o.id.slice(-4).toUpperCase()),amount:Number(o.amount),bonus:Number(o.bonus),method:o.method||"UPI"};
-drafts.unshift(it);saveDrf();toast("Order accepted! Upload UTR & screenshot.");setOTab("pending");openPrf(it);
-}else if(ud){const d=drafts.find((x)=>x.draftId===ud.dataset.ud);if(d)openPrf(d);}
-});
-function openPrf(d){
-pDrf=d.draftId;pImg="";$("proof-modal-subtitle").textContent="Order #"+d.code+" · ₹"+Number(d.amount).toLocaleString("en-IN");
-$("proof-utr-input").value="";$("proof-file-input").value="";$("proof-file-preview").classList.add("hidden");U.om("submit-proof-modal");
-}
-$("proof-file-input").addEventListener("change",async(e)=>{
-const f=e.target.files?.[0];if(!f)return;
-try{let d=await compImg(f,640,.55);if(d.length>5e5)d=await compImg(f,480,.4);pImg=d;$("proof-file-preview").src=d;$("proof-file-preview").classList.remove("hidden");}catch(_){toast("Image process failed","error");}
-});
-$("form-proof").addEventListener("submit",async(e)=>{
-e.preventDefault();const d=drafts.find((x)=>x.draftId===pDrf);if(!d||!auth.currentUser||!prof)return;
-const b=$("btn-proof-submit");busy(b,true,"Uploading...");
-try{
-await addDoc(collection(db,"orderProofs"),{ownerUid:auth.currentUser.uid,mobile:prof.mobile,userName:prof.name||"HK User",orderId:d.orderId,orderCode:d.code,kind:"order",method:d.method,amount:Number(d.amount),bonus:Number(d.bonus),utr:$("proof-utr-input").value.trim(),proofImg:pImg||"",status:"pending",createdAt:serverTimestamp()});
-drafts=drafts.filter((x)=>x.draftId!==d.draftId);saveDrf();U.cm("submit-proof-modal");toast("Proof sent to Admin Panel!");
-}catch(err){toast(err.message||"Submit failed","error");}finally{busy(b,false);}
-});
-$("btn-copy-ref").addEventListener("click",()=>U.cp($("ref-link-input").value,"Invite link copied!"));
-$("btn-share-ref").addEventListener("click",()=>{
-const lnk=$("ref-link-input").value,tx="Join HK Pay & manage your INR wallets & rewards: "+lnk;
-if(navigator.share)navigator.share({title:"HK Pay",text:tx,url:lnk}).catch(()=>{});else U.cp(tx,"Invite message copied!");
-});
-$("btn-copy-fb-uid").addEventListener("click",()=>U.cp($("profile-fb-uid").textContent.trim(),"Firebase UID copied!"));
-$("btn-copy-tg").addEventListener("click",()=>U.cp("@"+tg,"Telegram handle copied!"));
-$("avatar-file-input").addEventListener("change",async(e)=>{
-const f=e.target.files?.[0];if(!f||!auth.currentUser)return;
-try{await updateDoc(doc(db,"users",auth.currentUser.uid),{avatar:await compImg(f,220,.7)});toast("Profile photo updated!");}catch(_){toast("Photo update fail (Rules check karein).","error");}
-});
-$("btn-open-edit-profile").addEventListener("click",()=>{$("edit-name").value=prof?.name||"";$("edit-telegram").value=prof?.telegram||"";U.om("edit-profile-modal");});
-$("form-edit-profile").addEventListener("submit",async(e)=>{
-e.preventDefault();if(!auth.currentUser)return;
-try{await updateDoc(doc(db,"users",auth.currentUser.uid),{name:$("edit-name").value.trim(),telegram:$("edit-telegram").value.trim()});U.cm("edit-profile-modal");toast("Profile updated!");}catch(_){toast("Update failed","error");}
-});
-$("form-pin").addEventListener("submit",async(e)=>{
-e.preventDefault();if(!auth.currentUser)return;const p=$("new-app-pin").value.trim();if(!/^\d{6}$/.test(p))return toast("Valid 6-digit PIN daalein.","error");
-try{await updateDoc(doc(db,"users",auth.currentUser.uid),{appPin:p});$("new-app-pin").value="";U.cm("pin-modal");toast("6-Digit PIN updated!");}catch(_){toast("PIN update failed","error");}
-});
-$("btn-sec-ok").addEventListener("click",()=>U.cm("security-modal"));
-$("btn-sec-today").addEventListener("click",async()=>{U.cm("security-modal");if(auth.currentUser)try{await updateDoc(doc(db,"users",auth.currentUser.uid),{hideSecurityDate:new Date().toDateString()});}catch(_){}});
-$("form-support").addEventListener("submit",(e)=>{
-e.preventDefault();const inp=$("support-input"),tx=inp.value.trim();if(!tx)return;
-const bx=$("support-messages");bx.innerHTML+=`<div class="cb cb-out">${esc(tx)}</div>`;inp.value="";bx.scrollTop=bx.scrollHeight;
-setTimeout(()=>{bx.innerHTML+=`<div class="cb cb-in">Thank you! Query noted for ID <b>${esc(prof?.shortUid||"")}</b>. Direct help: <b>@${esc(tg)}</b>.</div>`;bx.scrollTop=bx.scrollHeight;},500);
-});
-function aBox(err){
-const el=$("admin-err-box");if(!err){el.classList.add("hidden");return;}
-const m=String(err.message||err);
-el.textContent=m.includes("insufficient permissions")?"Admin permission blocked hai. Niche Section 8 se UID Copy karein aur Firestore Rules mein AAPKA_ADMIN_UID ki jagah paste karke Publish karein.":m;
-el.classList.remove("hidden");
-}
-async function loadAdmin(){
-const uid=auth.currentUser?.uid||"";$("admin-uid-box").textContent=uid||"Pehle login karein.";aBox(null);if(!uid)return;
-try{
-const [pS,oS,wS,uS]=await Promise.all([getDocs(collection(db,"orderProofs")),getDocs(collection(db,"orders")),getDocs(collection(db,"wallets")),getDocs(collection(db,"users"))]);
-pMap={};const pp=pS.docs.map((d)=>({id:d.id,...d.data()})).filter((p)=>p.status==="pending").sort(newest);
-$("admin-pending-ord-count").textContent=pp.length+" Pending";
-$("admin-orders-verify-list").innerHTML=pp.length?pp.map((p)=>{pMap[p.id]=p;return`<div class="card-sm sp2" style="border-color:rgba(244,63,94,.4)"><div class="row xs"><b>#${esc(p.orderCode||p.orderId)} · ${p.kind==="task"?esc(p.method||"Task"):"₹"+Number(p.amount||0).toLocaleString("en-IN")}</b><b class="tgd">Bonus: ₹${Number(p.bonus||0).toFixed(2)}</b></div><div class="xs mu">User: <b>${esc(p.userName||"User")}</b> (+91 ${esc(p.mobile||"")})<br/>UTR: <b class="mono tgr">${esc(p.utr)}</b></div><div class="flex">${p.proofImg?`<button type="button" class="btn bsec bsm shrink0" data-ai="${esc(p.id)}">View</button>`:""}<button type="button" class="btn bg bsm f1" data-av="${esc(p.id)}" data-r="1">✓ Real</button><button type="button" class="btn bsm f1" style="background:var(--er);color:#fff" data-av="${esc(p.id)}" data-r="0">✕ Fake</button></div></div>`;}).join(""):'<div class="card-sm mu">No pending payment proofs.</div>';
-const ao=oS.docs.map((d)=>({id:d.id,...d.data()})).sort(newest);
-$("admin-manage-orders-list").innerHTML=ao.length?ao.map((o)=>{const cd2=o.code||("HK-"+o.id.slice(-4).toUpperCase());return`<div class="card-sm row"><div><b style="font-size:12px">#${esc(cd2)} · ₹${Number(o.amount||0).toLocaleString("en-IN")} <span class="tgd">(+₹${Number(o.bonus||0).toFixed(2)})</span></b><div class="xs mu">${esc(o.method||"UPI")} · ₹${esc(o.bracket||brk(Number(o.amount||0)))}</div></div><div class="flex" style="gap:5px"><button type="button" class="badge ${o.isActive?"b-gr":"b-er"}" style="border:0;cursor:pointer" data-at="${esc(o.id)}" data-nx="${o.isActive?"0":"1"}">${o.isActive?"ON":"OFF"}</button><button type="button" class="badge b-er" style="border:0;cursor:pointer" data-ad="${esc(o.id)}">✕</button></div></div>`;}).join(""):'<div class="card-sm mu">No orders yet.</div>';
-const pw=wS.docs.map((d)=>({id:d.id,...d.data()})).filter((w)=>w.status==="pending").sort(newest);
-$("admin-wallets-list").innerHTML=pw.length?pw.map((w)=>`<div class="card-sm row"><div class="f1"><div class="tr" style="font-size:12px;font-weight:700">${esc(w.label||w.type)} · ${esc(w.upiOrAccount)}${w.ifsc?" ("+esc(w.ifsc)+")":""}</div><div class="xs mu">${esc(w.userName||w.holder||"")} ${w.mobile?"(+91 "+esc(w.mobile)+")":""}</div></div><div class="flex shrink0" style="gap:4px"><button type="button" class="btn bg bsm" data-aw="${esc(w.id)}" data-st="verified">Approve</button><button type="button" class="btn br bsm" data-aw="${esc(w.id)}" data-st="rejected">✕</button></div></div>`).join(""):'<div class="card-sm mu">All wallets verified.</div>';
-uList=uS.docs.map((d)=>d.data()).sort(newest);
-$("admin-users-list").innerHTML=uList.map((u)=>`<div class="card-sm row"><div class="f1"><div class="tr" style="font-size:12px;font-weight:700">${esc(u.name)} <span class="xs mu">(${esc(u.shortUid||(u.uid||"").slice(-6))})</span></div><div class="xs mu tr">+91 ${esc(u.mobile)} · ${esc(u.uid)}</div></div><b class="tgr shrink0" style="font-size:12px">₹${Number(u.balance||0).toFixed(2)}</b></div>`).join("");
-$("admin-adj-user").innerHTML='<option value="">Select User...</option>'+uList.map((u)=>`<option value="${esc(u.uid)}">${esc(u.name)} (+91 ${esc(u.mobile)}) — ₹${Number(u.balance||0).toFixed(2)}</option>`).join("");
-}catch(err){aBox(err);}
-}
-$("btn-admin-refresh").addEventListener("click",loadAdmin);
-$("btn-admin-copy-uid").addEventListener("click",()=>U.cp($("admin-uid-box").textContent.trim(),"Admin UID copied!"));
-$("admin-ord-amount").addEventListener("input",()=>{const a=Number($("admin-ord-amount").value||0);if(a>0)$("admin-ord-bonus").value=(a*.039+6).toFixed(2);});
-$("form-admin-order").addEventListener("submit",async(e)=>{
-e.preventDefault();const amt=Number($("admin-ord-amount").value),bn=Number($("admin-ord-bonus").value),md=$("admin-ord-method").value,code="HK-"+Math.floor(1000+Math.random()*9000),b=$("btn-admin-publish");
-busy(b,true,"...");try{await addDoc(collection(db,"orders"),{code,amount:amt,bracket:brk(amt),bonus:bn,method:md,isActive:true,createdAt:serverTimestamp()});$("form-admin-order").reset();toast("Order #"+code+" published!");await loadAdmin();}catch(err){aBox(err);}finally{busy(b,false);}
-});
-$("admin-manage-orders-list").addEventListener("click",async(e)=>{
-const tg2=e.target.closest("[data-at]"),dl2=e.target.closest("[data-ad]");
-try{if(tg2){await updateDoc(doc(db,"orders",tg2.dataset.at),{isActive:tg2.dataset.nx==="1"});await loadAdmin();}else if(dl2){await deleteDoc(doc(db,"orders",dl2.dataset.ad));toast("Order deleted");await loadAdmin();}}catch(err){aBox(err);}
-});
-$("admin-orders-verify-list").addEventListener("click",async(e)=>{
-const ib=e.target.closest("[data-ai]"),vb=e.target.closest("[data-av]");
-if(ib){const p=pMap[ib.dataset.ai];if(p?.proofImg){$("admin-lightbox-img").src=p.proofImg;U.om("proof-preview-modal");}return;}
-if(!vb)return;const real=vb.dataset.r==="1",pid=vb.dataset.av;busy(vb,true,"...");
-try{
-const pR=doc(db,"orderProofs",pid);
-await runTransaction(db,async(tx)=>{
-const ps=await tx.get(pR);if(!ps.exists())throw new Error("Proof nahi mila.");const p=ps.data();if(p.status!=="pending")throw new Error("Already processed.");
-const uR=doc(db,"users",p.ownerUid),us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
-const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
-let ts=Array.isArray(u.tasks)?u.tasks.map((t)=>({...t})):TASKS.map((t)=>({...t,claimed:false}));
-if(real){
-const addAmt=p.kind==="task"?Number(p.bonus||0):Number(p.amount||0)+Number(p.bonus||0);
-txs.unshift({title:p.kind==="task"?"Reward: "+(p.method||"Task"):"Order #"+(p.orderCode||p.orderId)+" Amount + Bonus",amount:addAmt,type:"credit",status:"Real (Approved)",time:nowT()});
-if(p.kind==="task"&&p.taskId)ts=ts.map((t)=>t.id===p.taskId?{...t,claimed:true}:t);
-tx.update(pR,{status:"approved",reviewedAt:serverTimestamp()});tx.update(uR,{balance:Number(u.balance||0)+addAmt,transactions:txs,tasks:ts,updatedAt:serverTimestamp()});
-}else{
-txs.unshift({title:p.kind==="task"?"Rejected Task: "+(p.method||"Task"):"Order #"+(p.orderCode||p.orderId)+" Rejected",amount:0,type:"debit",status:"Fake / Rejected",time:nowT()});
-tx.update(pR,{status:"rejected",reviewedAt:serverTimestamp()});tx.update(uR,{transactions:txs,updatedAt:serverTimestamp()});
-}
-});
-toast(real?"✓ Approved & credited!":"✕ Rejected.",real?"":"error");await loadAdmin();
-}catch(err){aBox(err);busy(vb,false);}
-});
-$("admin-wallets-list").addEventListener("click",async(e)=>{
-const b=e.target.closest("[data-aw]");if(!b)return;
-try{await updateDoc(doc(db,"wallets",b.dataset.aw),{status:b.dataset.st});toast(b.dataset.st==="verified"?"Wallet approved!":"Wallet rejected.");await loadAdmin();}catch(err){aBox(err);}
-});
-$("form-admin-adjust").addEventListener("submit",async(e)=>{
-e.preventDefault();const uId=$("admin-adj-user").value,ty=$("admin-adj-type").value,am=Number($("admin-adj-amount").value),rs=$("admin-adj-reason").value.trim();
-if(!uId)return toast("Select user first.","error");const b=$("btn-admin-adjust");busy(b,true,"...");
-try{
-const uR=doc(db,"users",uId);
-await runTransaction(db,async(tx)=>{
-const us=await tx.get(uR);if(!us.exists())throw new Error("User nahi mila.");const u=us.data();
-const nx=ty==="credit"?Number(u.balance||0)+am:Math.max(0,Number(u.balance||0)-am);
-const txs=Array.isArray(u.transactions)?u.transactions.slice(0,39):[];
-txs.unshift({title:rs,amount:am,type:ty,status:"Admin Update",time:nowT()});
-tx.update(uR,{balance:nx,transactions:txs,updatedAt:serverTimestamp()});
-});
-$("form-admin-adjust").reset();toast((ty==="credit"?"+₹":"-₹")+am.toFixed(2)+" updated!");await loadAdmin();
-}catch(err){aBox(err);}finally{busy(b,false);}
-});
-$("form-admin-tg").addEventListener("submit",async(e)=>{
-e.preventDefault();const v=$("admin-tg-handle").value.trim().replace(/^@/,"");if(!v)return;
-try{await setDoc(doc(db,"config","app"),{telegramSupport:v,updatedAt:serverTimestamp()},{merge:true});tg=v;localStorage.setItem("hk_tg_handle",v);syncTG();toast("Telegram updated: @"+v);}
-catch(_){tg=v;localStorage.setItem("hk_tg_handle",v);syncTG();toast("Locally save hua; cloud sync ke liye /config rule add karein.","error");}
-});
-window.HKFB={isLoggedIn:()=>Boolean(auth.currentUser&&prof),onOpenAdmin:loadAdmin,openAddWallet:openAddW};
-onAuthStateChanged(auth,async(u)=>{if(afBusy)return;if(u)await enterApp(u);else{stopSubs();prof=null;U.authMode(false);}});
-</script>
-</body>
-</html>
+if(!r.user.providerData.some((p)=>p.providerId==="password")){await signOut(auth);throw new
