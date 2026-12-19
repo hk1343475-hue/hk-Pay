@@ -1,20 +1,21 @@
 // =====================================================================
-// HK PAY — DEDICATED PAYMENT & P2P ENGINE (payment.js)
-// Is file mein sirf Payment, 4% Commission, P2P Matching, QR/Go Pay,
-// aur Admin Payment Verification ka logic hai.
-// App UI (index.html) change karne par ye payment logic safe rahega.
+// HK PAY — DEDICATED PAYMENT & P2P ENGINE (payment.js v5.1.0)
+// Features: 4% Commission, P2P Matching, Select Tool Popup,
+// 3-Sec Read Details Warning, 10-Min Live Order Timer & Cancel,
+// QR / Go Pay, and Atomic Admin Verification.
 // =====================================================================
 
 export const PAY_CONFIG = {
   COMMISSION_RATE: 0.04,          // 4% fixed order commission
   DEFAULT_BIG_ORDER_LIMIT: 5000,  // >= ₹5000 sidha Admin Wallet mein jayega
-  DEFAULT_UPI: "hkpay@upi"
+  DEFAULT_UPI: "hkpay@upi",
+  ORDER_TIMEOUT_MS: 10 * 60 * 1000 // 10 minutes countdown per order
 };
 
 export function createPaymentEngine(ctx) {
   const {
     auth, db, fs, $, U, toast, esc, nowT, newest, busy, compImg, numId6,
-    getProf, getWallets, onStateUpdate, onAdminErr, reloadAdmin
+    getProf, getWallets, openAddWallet, onStateUpdate, onAdminErr, reloadAdmin
   } = ctx;
 
   const {
@@ -23,8 +24,18 @@ export function createPaymentEngine(ctx) {
   } = fs;
 
   const dKey = (u) => "hk_drf_" + u;
-  const brk = (a) => (a < 500 ? "100-499" : a < 1000 ? "500-999" : a < 2000 ? "1000-1999" : "2000+");
+  const brk = (a) => (
+    a < 200 ? "100-199" :
+    a < 300 ? "200-299" :
+    a < 500 ? "300-499" :
+    a < 1000 ? "500-999" :
+    a < 2000 ? "1000-1999" : "2000+"
+  );
   const calcComm = (amt) => Number((Number(amt || 0) * PAY_CONFIG.COMMISSION_RATE).toFixed(2));
+  const fmtTimer = (ms) => {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  };
 
   let ords = [];
   let proofs = [];
@@ -35,6 +46,7 @@ export function createPaymentEngine(ctx) {
   let bigOrderLimit = Number(localStorage.getItem("hk_big_limit") || PAY_CONFIG.DEFAULT_BIG_ORDER_LIMIT) || PAY_CONFIG.DEFAULT_BIG_ORDER_LIMIT;
   let staffUids = [];
   let curProofUpi = payUpi;
+  let curProofAmt = "0";
   let oTab = "active";
   let oBrk = "all";
   let pDrf = null;
@@ -42,19 +54,41 @@ export function createPaymentEngine(ctx) {
   let pMap = {};
   let paySubs = [];
 
+  // Phase 2 flow state
+  let pendingOrd = null;
+  let selectedToolId = "";
+  let warnTimer = null;
+  let draftTickInt = null;
+
+  function clearWarnTimer() {
+    if (warnTimer) { clearInterval(warnTimer); warnTimer = null; }
+  }
+
   function stop() {
     paySubs.forEach((u) => { try { u(); } catch (_) {} });
     paySubs = [];
+    clearWarnTimer();
+    if (draftTickInt) { clearInterval(draftTickInt); draftTickInt = null; }
     ords = [];
     proofs = [];
     drafts = [];
     p2pSellers = [];
     pMap = {};
+    pendingOrd = null;
   }
 
   function loadDrafts(uid) {
-    try { drafts = JSON.parse(localStorage.getItem(dKey(uid)) || "[]"); }
-    catch (_) { drafts = []; }
+    try {
+      const raw = JSON.parse(localStorage.getItem(dKey(uid)) || "[]");
+      const now = Date.now();
+      drafts = Array.isArray(raw) ? raw.map((d) => ({
+        ...d,
+        expiresAt: Number(d.expiresAt) || (now + PAY_CONFIG.ORDER_TIMEOUT_MS)
+      })).filter((d) => d.expiresAt > now) : [];
+      saveDrafts();
+    } catch (_) {
+      drafts = [];
+    }
   }
 
   function saveDrafts() {
@@ -63,9 +97,50 @@ export function createPaymentEngine(ctx) {
     }
   }
 
+  function tickDraftTimers() {
+    if (!drafts.length) return;
+    const now = Date.now();
+    let expiredAny = false;
+    let activeExpired = false;
+    drafts = drafts.filter((d) => {
+      if (d.expiresAt <= now) {
+        expiredAny = true;
+        if (d.draftId === pDrf) activeExpired = true;
+        return false;
+      }
+      return true;
+    });
+
+    if (expiredAny) {
+      saveDrafts();
+      if (activeExpired) {
+        pDrf = null;
+        U.cm("submit-proof-modal");
+      }
+      toast("⏱ 10-minute order timer khatam ho gaya — unpaid draft auto-cancel ho gaya.", "error");
+      drawOrders();
+      onStateUpdate();
+      return;
+    }
+
+    // Update live timer text smoothly without re-rendering DOM
+    drafts.forEach((d) => {
+      const txt = "⏱ " + fmtTimer(d.expiresAt - now);
+      document.querySelectorAll('[data-tid="' + d.draftId + '"]').forEach((el) => {
+        el.textContent = txt;
+      });
+      if (d.draftId === pDrf) {
+        const mb = $("proof-timer-badge");
+        if (mb) mb.textContent = txt;
+      }
+    });
+  }
+
   function start(uid) {
     stop();
     loadDrafts(uid);
+    draftTickInt = setInterval(tickDraftTimers, 1000);
+
     paySubs.push(onSnapshot(query(collection(db, "orders"), where("isActive", "==", true)), (s) => {
       ords = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort(newest);
       drawOrders();
@@ -246,13 +321,15 @@ export function createPaymentEngine(ctx) {
       });
       if (oBrk !== "all") ls = ls.filter((o) => o.bracket === oBrk);
       el.innerHTML = ls.length ? ls.map((o) =>
-        `<div class="card sp2"><div class="row"><b class="tgr" style="font-size:16px">INR</b><span class="xs mu"><span class="badge b-gr">Code</span> <b class="mono" style="color:var(--tx)">${esc(o.code)}</b></span></div><div class="row"><div><div style="font-size:13.5px;color:#334155">Amount: <b class="tgr" style="font-size:16px">₹${o.amount.toLocaleString("en-IN")}</b></div><div class="flex" style="margin-top:4px;gap:6px"><span style="font-size:12.5px">4% Comm:<b class="ter">+₹${o.bonus.toFixed(2)}</b></span><span class="badge b-sk">Total: ₹${(o.amount + o.bonus).toFixed(2)}</span></div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Buy Order</button></div></div>`
+        `<div class="card sp2"><div class="row"><div class="flex" style="gap:6px"><b class="tgr" style="font-size:16px">INR</b><span class="badge b-sk">${esc(o.method)}</span></div><span class="xs mu"><span class="badge b-gr">Code</span> <b class="mono" style="color:var(--tx)">${esc(o.code)}</b></span></div><div class="row"><div><div style="font-size:13.5px;color:#334155">Amount: <b class="tgr" style="font-size:16px">₹${o.amount.toLocaleString("en-IN")}</b></div><div class="flex" style="margin-top:4px;gap:6px"><span style="font-size:12.5px">4% Cashback:<b class="ter">+₹${o.bonus.toFixed(2)}</b></span><span class="badge b-gr">Total: ₹${(o.amount + o.bonus).toFixed(2)}</span></div></div><button type="button" class="btn bp bsm shrink0" data-ao="${esc(o.id)}">Receive</button></div></div>`
       ).join("") : '<div class="card mu" style="text-align:center">No active orders in this range.</div>';
     } else if (oTab === "pending") {
+      const now = Date.now();
       const rev = proofs.filter((p) => p.kind !== "task" && p.status === "pending");
-      const hd = drafts.map((d) =>
-        `<div class="card sp2" style="border-color:var(--gd)"><div class="row"><b class="mono xs">#${esc(d.code)}</b><span class="badge b-gd">Awaiting Proof</span></div><div class="row"><div><b>₹${Number(d.amount).toLocaleString("en-IN")}</b> <span class="xs tgd">(+₹${Number(d.bonus).toFixed(2)})</span></div><button type="button" class="btn bp bsm" data-ud="${esc(d.draftId)}">Upload Proof</button></div></div>`
-      ).join("");
+      const hd = drafts.map((d) => {
+        const rem = fmtTimer((d.expiresAt || now) - now);
+        return `<div class="card sp2" style="border-color:var(--gd)"><div class="row"><b class="mono xs">#${esc(d.code)}</b><span class="timer-pill" data-tid="${esc(d.draftId)}">⏱ ${rem}</span></div><div class="row"><div><b style="font-size:15px">₹${Number(d.amount).toLocaleString("en-IN")}</b> <span class="xs tgd">(+₹${Number(d.bonus).toFixed(2)})</span><div class="xs mu" style="margin-top:2px">Tool: ${esc(d.payerTool || "UPI")}</div></div><div class="flex" style="gap:6px"><button type="button" class="btn br bsm" style="padding:7px 11px" data-cd="${esc(d.draftId)}">Cancel</button><button type="button" class="btn bp bsm" data-ud="${esc(d.draftId)}">Upload Voucher</button></div></div></div>`;
+      }).join("");
       const hr = rev.map((p) =>
         `<div class="card sp2" style="border-color:var(--sk)"><div class="row"><b class="mono xs">#${esc(p.orderCode || p.orderId)}</b><span class="badge b-sk">Under Review</span></div><div class="row"><b>₹${Number(p.amount || 0).toLocaleString("en-IN")}</b><span class="xs mu">UTR: <b class="mono">${esc(p.utr)}</b></span></div></div>`
       ).join("");
@@ -267,10 +344,76 @@ export function createPaymentEngine(ctx) {
     }
   }
 
+  // ---- Phase 2 Step 1: Select Tool Modal ----
+  function renderToolChoices() {
+    const wlts = getWallets();
+    if (!wlts.some((w) => w.id === selectedToolId)) {
+      const prim = wlts.find((w) => w.isPrimary) || wlts[0];
+      selectedToolId = prim ? prim.id : "";
+    }
+    $("tool-select-list").innerHTML = wlts.map((w) => {
+      const sel = w.id === selectedToolId;
+      const valTxt = w.type === "Bank Account" && String(w.upiOrAccount).length > 4
+        ? "A/C ••••" + String(w.upiOrAccount).slice(-4)
+        : (w.upiOrAccount || "");
+      return `<div class="tool-opt ${sel ? "sel" : ""}" data-pick-tool="${esc(w.id)}"><div class="f1"><div class="flex" style="gap:6px"><b style="font-size:13px">${esc(w.label || w.type)}</b>${w.isPrimary ? '<span class="badge b-gr">Primary</span>' : ""}</div><div class="mono xs mu" style="margin-top:2px">${esc(valTxt)}</div></div><span class="tool-radio"></span></div>`;
+    }).join("");
+  }
+
+  function openSelectTool(o) {
+    const wlts = getWallets();
+    if (!wlts.length) {
+      toast("Pehle Wallet mein apna UPI/Bank add karein!", "error");
+      U.nav("wallet");
+      return;
+    }
+    pendingOrd = o;
+    const am = Number(o.amount || 0), bn = calcComm(am);
+    $("tool-order-summary").textContent = "Order #" + (o.code || o.id.slice(-4).toUpperCase()) + " · ₹" + am.toLocaleString("en-IN") + " (+₹" + bn.toFixed(2) + ")";
+    renderToolChoices();
+    U.om("select-tool-modal");
+  }
+
+  // ---- Phase 2 Step 2: 3-Second Read Details Warning Modal ----
+  function openWarnModal() {
+    if (!pendingOrd) return;
+    const w = getWallets().find((x) => x.id === selectedToolId) || getWallets()[0];
+    if (!w) return toast("Please select a payment tool.", "error");
+
+    U.cm("select-tool-modal");
+    const am = Number(pendingOrd.amount || 0);
+    $("warn-order-amt").textContent = "₹" + am.toLocaleString("en-IN");
+    $("warn-tool-name").textContent = (w.label || w.type) + " (" + (w.upiOrAccount || "") + ")";
+
+    clearWarnTimer();
+    let sec = 3;
+    const btn = $("btn-warn-confirm");
+    btn.disabled = true;
+    btn.textContent = "Read Details (" + sec + "s)";
+    U.om("order-warn-modal");
+
+    warnTimer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearWarnTimer();
+        btn.disabled = false;
+        btn.textContent = "I Understand, Proceed";
+      } else {
+        btn.textContent = "Read Details (" + sec + "s)";
+      }
+    }, 1000);
+  }
+
+  // ---- Phase 2 Step 3: 10-Minute Order & Upload Voucher Modal ----
   function openProofModal(d) {
     pDrf = d.draftId;
     pImg = "";
-    $("proof-modal-subtitle").textContent = "Order #" + d.code + " · ₹" + Number(d.amount).toLocaleString("en-IN");
+    const amtNum = Number(d.amount || 0);
+    curProofAmt = amtNum.toFixed(2);
+    $("proof-modal-subtitle").textContent = "Order #" + d.code + " · ₹" + amtNum.toLocaleString("en-IN");
+    $("proof-timer-badge").textContent = "⏱ " + fmtTimer((d.expiresAt || Date.now()) - Date.now());
+    $("proof-payer-tool").textContent = "Via: " + (d.payerTool || "UPI");
+
     const rUpi = d.receiverUpi || payUpi || PAY_CONFIG.DEFAULT_UPI;
     const isP2P = d.receiverType === "p2p";
     const rName = d.receiverName || (isP2P ? "P2P Seller" : "HK Pay Official");
@@ -279,15 +422,15 @@ export function createPaymentEngine(ctx) {
     const rb = $("proof-receiver-badge");
     rb.className = "badge " + (isP2P ? "b-sk" : "b-gr");
     rb.textContent = isP2P
-      ? ("P2P Seller: " + rName + (d.receiverShortUid ? " (" + d.receiverShortUid + ")" : ""))
-      : ("Admin Wallet: " + rName);
+      ? ("P2P: " + rName + (d.receiverShortUid ? " (" + d.receiverShortUid + ")" : ""))
+      : ("Admin: " + rName);
 
-    $("proof-qr-amt").textContent = "₹" + Number(d.amount).toFixed(2);
+    $("proof-qr-amt").textContent = "₹" + curProofAmt;
     $("proof-qr-upi").textContent = rUpi;
 
     const upiUrl = "upi://pay?pa=" + encodeURIComponent(rUpi) +
       "&pn=" + encodeURIComponent(rName) +
-      "&am=" + encodeURIComponent(Number(d.amount).toFixed(2)) +
+      "&am=" + encodeURIComponent(curProofAmt) +
       "&cu=INR&tn=" + encodeURIComponent("Order " + d.code);
 
     const customQr = (!isP2P && (d.receiverQr || payQr)) || "";
@@ -299,6 +442,18 @@ export function createPaymentEngine(ctx) {
     $("proof-pin-input").value = "";
     $("proof-file-preview").classList.add("hidden");
     U.om("submit-proof-modal");
+  }
+
+  function cancelDraft(draftId) {
+    drafts = drafts.filter((x) => x.draftId !== draftId);
+    saveDrafts();
+    if (pDrf === draftId) {
+      pDrf = null;
+      U.cm("submit-proof-modal");
+    }
+    drawOrders();
+    onStateUpdate();
+    toast("Order cancel ho gaya.");
   }
 
   // ---- Admin Payment Renderers ----
@@ -313,7 +468,8 @@ export function createPaymentEngine(ctx) {
       const recTxt = isP2P
         ? ("P2P Seller: " + esc(p.receiverName || "User") + " (" + esc(p.receiverUpi || "") + ")")
         : ("ADMIN WALLET (" + esc(p.receiverUpi || payUpi) + ")");
-      return `<div class="card-sm sp2" style="border-color:${isP2P ? "rgba(37,99,235,.4)" : "rgba(14,168,96,.4)"}"><div class="row xs"><b>#${esc(p.orderCode || p.orderId)} · ₹${Number(p.amount || 0).toLocaleString("en-IN")}</b><span class="badge ${isP2P ? "b-sk" : "b-gr"}">${isP2P ? "P2P" : "ADMIN"}</span></div><div class="xs mu">Buyer: <b>${esc(p.userName || "")}</b> (+91 ${esc(p.mobile || "")})<br/>Receiver: <b style="color:var(--tx)">${recTxt}</b><br/>UTR: <b class="mono tgr">${esc(p.utr)}</b> · Bonus: <b class="tgd">+₹${calcComm(p.amount).toFixed(2)}</b></div><div class="flex">${p.proofImg ? `<button type="button" class="btn bsec bsm" data-ai="${esc(p.id)}">View</button>` : ""}<button type="button" class="btn bp bsm f1" data-av="${esc(p.id)}" data-r="1">✓ Real</button><button type="button" class="btn br bsm f1" data-av="${esc(p.id)}" data-r="0">✕ Fake</button></div></div>`;
+      const toolLine = p.payerTool ? (" · Tool: <b>" + esc(p.payerTool) + "</b>") : "";
+      return `<div class="card-sm sp2" style="border-color:${isP2P ? "rgba(37,99,235,.4)" : "rgba(14,168,96,.4)"}"><div class="row xs"><b>#${esc(p.orderCode || p.orderId)} · ₹${Number(p.amount || 0).toLocaleString("en-IN")}</b><span class="badge ${isP2P ? "b-sk" : "b-gr"}">${isP2P ? "P2P" : "ADMIN"}</span></div><div class="xs mu">Buyer: <b>${esc(p.userName || "")}</b> (+91 ${esc(p.mobile || "")})${toolLine}<br/>Receiver: <b style="color:var(--tx)">${recTxt}</b><br/>UTR: <b class="mono tgr">${esc(p.utr)}</b> · Bonus: <b class="tgd">+₹${calcComm(p.amount).toFixed(2)}</b></div><div class="flex">${p.proofImg ? `<button type="button" class="btn bsec bsm" data-ai="${esc(p.id)}">View</button>` : ""}<button type="button" class="btn bp bsm f1" data-av="${esc(p.id)}" data-r="1">✓ Real</button><button type="button" class="btn br bsm f1" data-av="${esc(p.id)}" data-r="0">✕ Fake</button></div></div>`;
     }).join("") : '<div class="card-sm mu">No pending proofs.</div>';
   }
 
@@ -345,34 +501,71 @@ export function createPaymentEngine(ctx) {
   );
 
   $("orders-list").addEventListener("click", (e) => {
-    const ao = e.target.closest("[data-ao]"), ud = e.target.closest("[data-ud]");
+    const ao = e.target.closest("[data-ao]");
+    const ud = e.target.closest("[data-ud]");
+    const cd = e.target.closest("[data-cd]");
     if (ao) {
-      if (!getWallets().length) {
-        toast("Pehle Wallet mein apna UPI/Bank add karein!", "error");
-        U.nav("wallet");
-        return;
-      }
       const o = ords.find((x) => x.id === ao.dataset.ao);
-      if (!o) return;
-      const am = Number(o.amount || 0), bn = calcComm(am), rec = pickReceiver(am);
-      const it = {
-        draftId: "DRF-" + Date.now(),
-        orderId: o.id,
-        code: o.code || ("HK-" + o.id.slice(-4).toUpperCase()),
-        amount: am,
-        bonus: bn,
-        method: o.method || "UPI",
-        ...rec
-      };
-      drafts.unshift(it);
-      saveDrafts();
-      setOrderTab("pending");
-      openProofModal(it);
+      if (o) openSelectTool(o);
     } else if (ud) {
       const d = drafts.find((x) => x.draftId === ud.dataset.ud);
       if (d) openProofModal(d);
+    } else if (cd) {
+      cancelDraft(cd.dataset.cd);
     }
   });
+
+  $("tool-select-list").addEventListener("click", (e) => {
+    const it = e.target.closest("[data-pick-tool]");
+    if (!it) return;
+    selectedToolId = it.dataset.pickTool;
+    renderToolChoices();
+  });
+
+  $("btn-tool-add-new").addEventListener("click", () => {
+    U.cm("select-tool-modal");
+    if (openAddWallet) openAddWallet();
+  });
+
+  $("btn-tool-next").addEventListener("click", openWarnModal);
+
+  $("btn-warn-close").addEventListener("click", () => {
+    clearWarnTimer();
+    U.cm("order-warn-modal");
+  });
+
+  $("btn-warn-confirm").addEventListener("click", () => {
+    if (!pendingOrd) return;
+    clearWarnTimer();
+    U.cm("order-warn-modal");
+    const o = pendingOrd;
+    pendingOrd = null;
+    const w = getWallets().find((x) => x.id === selectedToolId) || getWallets()[0];
+    const am = Number(o.amount || 0), bn = calcComm(am), rec = pickReceiver(am);
+    const it = {
+      draftId: "DRF-" + Date.now(),
+      orderId: o.id,
+      code: o.code || ("HK-" + o.id.slice(-4).toUpperCase()),
+      amount: am,
+      bonus: bn,
+      method: o.method || "UPI",
+      payerTool: w ? ((w.label || w.type) + " · " + (w.upiOrAccount || "")) : "UPI",
+      expiresAt: Date.now() + PAY_CONFIG.ORDER_TIMEOUT_MS,
+      ...rec
+    };
+    drafts.unshift(it);
+    saveDrafts();
+    setOrderTab("pending");
+    onStateUpdate();
+    openProofModal(it);
+  });
+
+  $("btn-cancel-draft").addEventListener("click", () => {
+    if (pDrf) cancelDraft(pDrf);
+  });
+
+  $("btn-copy-amt").addEventListener("click", () => U.cp(curProofAmt, "Exact amount copied!"));
+  $("btn-copy-upi").addEventListener("click", () => U.cp(curProofUpi || payUpi || PAY_CONFIG.DEFAULT_UPI, "UPI ID copied!"));
 
   $("proof-file-input").addEventListener("change", async (e) => {
     const f = e.target.files?.[0];
@@ -392,7 +585,11 @@ export function createPaymentEngine(ctx) {
     e.preventDefault();
     const prof = getProf();
     const d = drafts.find((x) => x.draftId === pDrf);
-    if (!d || !auth.currentUser || !prof) return;
+    if (!d || !auth.currentUser || !prof) return toast("Order expire ho chuka hai.", "error");
+    if (Date.now() >= d.expiresAt) {
+      cancelDraft(d.draftId);
+      return toast("⏱ Time khatam ho gaya!", "error");
+    }
     if ($("proof-pin-input").value.trim() !== (prof.appPin || "123456")) {
       return toast("Galat 6-digit Payment PIN! (Default: 123456)", "error");
     }
@@ -407,6 +604,7 @@ export function createPaymentEngine(ctx) {
         orderCode: d.code,
         kind: "order",
         method: d.method,
+        payerTool: d.payerTool || "",
         amount: Number(d.amount),
         bonus: Number(d.bonus),
         receiverType: d.receiverType || "admin",
@@ -421,16 +619,15 @@ export function createPaymentEngine(ctx) {
       });
       drafts = drafts.filter((x) => x.draftId !== d.draftId);
       saveDrafts();
+      pDrf = null;
       U.cm("submit-proof-modal");
-      toast("Proof sent to Admin Panel!");
+      toast("Voucher sent to Admin Panel!");
     } catch (err) {
       toast(err.message || "Submit failed", "error");
     } finally {
       busy(b, false);
     }
   });
-
-  $("btn-copy-upi").addEventListener("click", () => U.cp(curProofUpi || payUpi || PAY_CONFIG.DEFAULT_UPI, "UPI ID copied!"));
 
   $("btn-sell-toggle").addEventListener("click", async () => {
     const prof = getProf();
