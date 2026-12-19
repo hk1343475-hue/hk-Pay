@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>HK Pay — v5.2.3</title>
+<title>HK Pay — v5.2.4</title>
 <meta name="theme-color" content="#0ea860"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -211,7 +211,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .uidbox{background:var(--in);border:1px dashed rgba(14,168,96,.45);border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:var(--gr)}
 .sec-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 </style>
-<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="523"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","523");}}catch(e){}})();</script>
+<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="524"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","524");}}catch(e){}})();</script>
 </head>
 <body>
 <div class="shell">
@@ -223,7 +223,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0ea860,#f5c52b);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center">HK</div>
 <div><div style="font-size:20px;font-weight:900;color:var(--gr)">HK Pay</div><div class="xs mu" style="font-weight:700;letter-spacing:1px">PAY · EARN · GROW</div></div>
 </div>
-<span class="badge b-gr">v5.2.3</span>
+<span class="badge b-gr">v5.2.4</span>
 </div>
 <div class="tabs g2" style="margin-bottom:16px">
 <button type="button" id="auth-tab-login" class="tbtn on">Login</button>
@@ -266,7 +266,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <p class="mu" style="text-align:center">Mobile OTP verify hone ke baad turant account ban jayega.</p>
 </form>
 </div>
-<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.2.3</p>
+<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.2.4</p>
 </div>
 
 <!-- MAIN APP -->
@@ -759,7 +759,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" class="asset-tile" data-open-modal="pin-modal"><span class="asset-ico">🛡️</span><span>Pin</span></button>
 <button type="button" class="asset-tile" data-action="open-install"><span class="asset-ico">📖</span><span>Tutorial</span></button>
 </div>
-<div class="xs mu" style="text-align:right;font-weight:600">v5.2.3</div>
+<div class="xs mu" style="text-align:right;font-weight:600">v5.2.4</div>
 </div>
 <button type="button" id="btn-logout" class="btn bp" style="padding:14px;font-size:15px">Logout</button>
 </section>
@@ -993,7 +993,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="notifications-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><h3 style="font-size:16px;font-weight:900">Messages</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
-<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.2.3</div><p class="mu" style="margin-top:3px">Register &amp; UPI Bind dono par OTP verification aur Smart Back navigation ab live hai.</p></div>
+<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.2.4</div><p class="mu" style="margin-top:3px">Register &amp; UPI Bind dono par OTP verification aur Smart Back navigation ab live hai.</p></div>
 <div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback &amp; 10-Min Order Flow</div><p class="mu" style="margin-top:3px">Receive orders from Payment tab, select your tool, pay &amp; upload voucher within 10 minutes.</p></div>
 </div>
 </div>
@@ -1081,7 +1081,6 @@ function nav(s){
 // Smart Back Handler (Prevents accidental 1-tap app exit)
 function handleBackPress(){
   if(exiting)return;
-  // 1. Close top open modal first
   var openModals=document.querySelectorAll(".mbg:not(.hidden)");
   if(openModals.length){
     var topM=openModals[openModals.length-1];
@@ -1090,7 +1089,6 @@ function handleBackPress(){
     ensureGuard();
     return;
   }
-  // 2. If on Auth screen
   if(!$("auth-screen").classList.contains("hidden")){
     if(curAuthTab==="register"){authTab("login");ensureGuard();return;}
     var nowA=Date.now();
@@ -1100,7 +1098,6 @@ function handleBackPress(){
     ensureGuard();
     return;
   }
-  // 3. In-app nested screen hierarchy
   if(curScreen==="wallet-wizard"){
     if(window.HKFB&&window.HKFB.wizBack)window.HKFB.wizBack();
     else nav("add-tool");
@@ -1110,7 +1107,6 @@ function handleBackPress(){
   if(curScreen==="team-level"){nav("team");return;}
   if(curScreen==="add-tool"){nav("wallet");return;}
   if(curScreen!=="home"){nav("home");return;}
-  // 4. Already on Home -> Double-back within 2s to exit
   var now=Date.now();
   if(now-lastBackMs<2000){
     exiting=true;
@@ -1122,7 +1118,6 @@ function handleBackPress(){
   ensureGuard();
 }
 window.addEventListener("popstate",handleBackPress);
-// Also expose for Android WebView wrappers (window.HKBack())
 window.HKBack=function(){handleBackPress();return !exiting;};
 document.addEventListener("touchstart",ensureGuard,{passive:true,once:true});
 
@@ -1296,7 +1291,7 @@ function aBox(err) {
   el.classList.remove("hidden");
 }
 
-// ---- Shared Hybrid Phone OTP Functions ----
+// ---- Shared Hybrid Phone OTP Functions (with exact Firebase Error Display) ----
 function freshRecaptcha() {
   if (sharedRecaptcha) { try { sharedRecaptcha.clear(); } catch (_) {} sharedRecaptcha = null; }
   const w = $("recaptcha-wrap");
@@ -1344,13 +1339,15 @@ async function sendHybridOtp(st, phone, statusEl, btnEl, label) {
     statusEl.innerHTML = "✓ Real SMS OTP sent to <b>+91 " + esc(phone) + "</b>. Inbox check karein.";
     toast("📩 Real SMS OTP sent to +91 " + phone);
     startOtpTimer(st, btnEl, "Resend");
-  } catch (_) {
+  } catch (err) {
     showLoader(false);
+    const code = err?.code || err?.message || "unknown-error";
     st.mode = "fallback";
     st.code = String(Math.floor(100000 + Math.random() * 900000));
     st.sent = true;
-    statusEl.innerHTML = "Verification OTP: <b class='mono' style='color:#111827'>" + st.code + "</b> <span class='mu'>(Instant Code)</span>";
-    toast("📩 " + (label || "HK Pay") + " OTP: " + st.code);
+    statusEl.className = "xs ter";
+    statusEl.innerHTML = "Firebase SMS Error: <b>" + esc(code) + "</b><br/>Instant OTP: <b class='mono' style='color:#111827'>" + st.code + "</b>";
+    toast("SMS Error: " + code, "error");
     startOtpTimer(st, btnEl, "Resend");
   }
 }
