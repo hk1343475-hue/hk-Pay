@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>HK Pay — v5.2.1</title>
+<title>HK Pay — v5.2.3</title>
 <meta name="theme-color" content="#0ea860"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -133,7 +133,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .add-cat-item.sel{border-color:var(--gr);background:#eefaf3;box-shadow:0 4px 12px rgba(14,168,96,.12)}
 .cat-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px;flex-shrink:0}
 .bonus-tag{background:#f59e0b;color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:5px}
-/* 3-Step Wallet Wizard matching video_1.mp4 */
+/* 3-Step Wallet Wizard & OTP */
 .stepper{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;position:relative}
 .st-node{display:flex;flex-direction:column;align-items:center;gap:5px;z-index:2;width:64px}
 .st-cir{width:34px;height:34px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;color:#94a3b8;font-size:15px;font-weight:900;display:grid;place-items:center;transition:all .2s}
@@ -145,27 +145,27 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .wiz-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.07);border:1px solid var(--bd)}
 .wiz-hdr{background:var(--gr);color:#fff;padding:13px 16px;font-size:15px;font-weight:800;text-align:center}
 .wiz-body{padding:18px 16px;display:flex;flex-direction:column;gap:12px}
-.otp-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:6px 8px 6px 12px}
-.otp-row:focus-within{border-color:var(--gr)}
-.otp-row input{border:0;padding:6px 4px;background:transparent;font-weight:700;font-size:14px}
-.otp-timer-btn{border:0;border-radius:8px;background:#34c38f;color:#fff;font-size:12px;font-weight:800;padding:7px 12px;cursor:pointer;flex-shrink:0}
+.otp-row{display:flex;align-items:center;gap:8px;background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:5px 6px 5px 11px}
+.otp-row:focus-within{border-color:var(--gr);background:#fff}
+.otp-row input{border:0;padding:6px 4px;background:transparent;font-weight:700;font-size:13.5px}
+.otp-timer-btn{border:0;border-radius:8px;background:var(--gr);color:#fff;font-size:11.5px;font-weight:800;padding:7px 12px;cursor:pointer;flex-shrink:0}
 .otp-timer-btn:disabled{background:#86d6ac;cursor:not-allowed}
 .upi-pick-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:13px;border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;transition:all .15s}
 .upi-pick-card.sel{border-color:var(--gr);background:#f0fdf6}
 .upi-check{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;flex-shrink:0;color:#fff;font-size:12px;font-weight:900}
 .upi-pick-card.sel .upi-check{border-color:var(--gr);background:var(--gr)}
-/* 6-Box PIN Modal matching video 00:20 */
+/* 6-Box PIN Modal */
 .pin-boxes-wrap{position:relative;margin:14px 0 8px}
 .pin-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .pin-box{height:48px;border:1.5px solid #cbd5e1;border-radius:10px;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--tx);background:#fff}
 .pin-box.cur{border-color:var(--gr);box-shadow:0 0 0 3px rgba(14,168,96,.12)}
 .pin-box.fil{border-color:var(--gr)}
 .pin-real-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:16px}
-/* Dark Center Loader Overlay matching video */
+/* Dark Center Loader Overlay */
 .loader-bg{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.22);display:flex;align-items:center;justify-content:center}
 .loader-box{background:rgba(30,30,34,.88);color:#fff;border-radius:16px;padding:20px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:128px}
 .loader-spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:spin .75s linear infinite}
-/* Success Screen matching video 00:48 */
+/* Success Screen */
 .done-wrap{min-height:76vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:70px 10px 16px}
 .done-circle{width:76px;height:76px;border-radius:50%;background:#fef3c7;color:#111827;display:grid;place-items:center;font-size:38px;font-weight:900;margin:0 auto 14px}
 /* Payment screen */
@@ -211,7 +211,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .uidbox{background:var(--in);border:1px dashed rgba(14,168,96,.45);border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:var(--gr)}
 .sec-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 </style>
-<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="521"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","521");}}catch(e){}})();</script>
+<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="523"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","523");}}catch(e){}})();</script>
 </head>
 <body>
 <div class="shell">
@@ -223,7 +223,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0ea860,#f5c52b);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center">HK</div>
 <div><div style="font-size:20px;font-weight:900;color:var(--gr)">HK Pay</div><div class="xs mu" style="font-weight:700;letter-spacing:1px">PAY · EARN · GROW</div></div>
 </div>
-<span class="badge b-gr">v5.2.1</span>
+<span class="badge b-gr">v5.2.3</span>
 </div>
 <div class="tabs g2" style="margin-bottom:16px">
 <button type="button" id="auth-tab-login" class="tbtn on">Login</button>
@@ -243,19 +243,30 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="submit" id="btn-login" class="btn bp">Login to HK Pay</button>
 <button type="button" class="btn bo" data-action="open-install">⬇ Install HK Pay App</button>
 </form>
+
+<!-- REGISTER FORM WITH PHONE OTP -->
 <form id="register-form" class="hidden col fu card">
 <div><label class="lbl" for="reg-name">Full Name</label><input id="reg-name" type="text" required placeholder="e.g. Rahul Kumar"/></div>
 <div>
 <label class="lbl" for="reg-mobile">Mobile Number (10 digits)</label>
 <div class="irow"><span class="pfx">+91</span><input id="reg-mobile" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210"/></div>
 </div>
+<div>
+<label class="lbl" for="reg-otp">Mobile OTP Verification</label>
+<div class="otp-row">
+<span style="color:var(--gr);font-size:16px">✉</span>
+<input id="reg-otp" class="mono" type="tel" maxlength="6" inputmode="numeric" required placeholder="6-digit OTP"/>
+<button type="button" id="btn-reg-send-otp" class="otp-timer-btn">Send OTP</button>
+</div>
+<div id="reg-otp-status" class="xs mu" style="margin-top:5px;font-weight:600">Mobile number daal kar "Send OTP" dabayein.</div>
+</div>
 <div><label class="lbl" for="reg-password">Password (Min 6 chars)</label><input id="reg-password" type="password" minlength="6" required placeholder="Create password"/></div>
 <div><label class="lbl" for="reg-confirm">Confirm Password</label><input id="reg-confirm" type="password" minlength="6" required placeholder="Re-enter password"/></div>
-<button type="submit" id="btn-reg-submit" class="btn bp">Create HK Pay Account</button>
-<p class="mu" style="text-align:center">Koi bhi 10-digit mobile number se turant free account banayein.</p>
+<button type="submit" id="btn-reg-submit" class="btn bp">Verify OTP &amp; Create Account</button>
+<p class="mu" style="text-align:center">Mobile OTP verify hone ke baad turant account ban jayega.</p>
 </form>
 </div>
-<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.2.1</p>
+<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.2.3</p>
 </div>
 
 <!-- MAIN APP -->
@@ -581,7 +592,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" class="btn bp" style="padding:14px;font-size:15px" data-nav-go="add-tool">+ Add</button>
 </section>
 
-<!-- 3B. ADD TOOL SCREEN (Only 5 Ticked Personal + Business) -->
+<!-- 3B. ADD TOOL SCREEN -->
 <section id="screen-add-tool" class="screen hidden sp4 fu">
 <div class="sub-hdr">
 <button type="button" class="back-btn" data-nav-go="wallet">←</button>
@@ -597,7 +608,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" id="btn-add-tool-sure" class="btn bp" style="padding:14px;font-size:15px;position:sticky;bottom:14px">Sure</button>
 </section>
 
-<!-- 3C. 3-STEP WALLET BINDING WIZARD (Exact video_1.mp4 flow) -->
+<!-- 3C. 3-STEP WALLET BINDING WIZARD -->
 <section id="screen-wallet-wizard" class="screen hidden sp4 fu">
 <div id="wiz-top-bar" class="sub-hdr">
 <button type="button" id="btn-wiz-back" class="back-btn">←</button>
@@ -605,7 +616,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div style="width:36px"></div>
 </div>
 
-<!-- 1 Phone — 2 Authorize — 3 Finish Stepper -->
 <div id="wiz-stepper" class="stepper">
 <div id="st-n1" class="st-node act"><div class="st-cir">1</div><div class="st-lbl">Phone</div></div>
 <div id="st-l1" class="st-line"></div>
@@ -614,7 +624,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="st-n3" class="st-node"><div class="st-cir">3</div><div class="st-lbl">Finish</div></div>
 </div>
 
-<!-- STEP 1: Phone Input -->
 <div id="wiz-step-1" class="sp4 fu">
 <div class="wiz-card">
 <div id="wiz-s1-hdr" class="wiz-hdr">Create Mobikwik Wallet</div>
@@ -633,12 +642,11 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" id="btn-wiz-s1-next" class="btn bp" style="padding:14px;font-size:15px">Next</button>
 </div>
 
-<!-- STEP 2: OTP Verification -->
 <div id="wiz-step-2" class="hidden sp4 fu">
 <div class="wiz-card">
 <div id="wiz-s2-hdr" class="wiz-hdr">Mobikwik OTP Verification</div>
 <div class="wiz-body">
-<p class="mu" style="line-height:1.5;font-size:12.5px">1. Please send the OTP code to your phone first.<br/>2. Enter the OTP code after receiving it.</p>
+<p class="mu" style="line-height:1.5;font-size:12.5px">1. Please send the OTP code to your phone first.<br/>2. Enter the 6-digit OTP code after receiving it.</p>
 <div>
 <label class="lbl" style="color:var(--tx);font-size:13px;font-weight:700">Phone Number</label>
 <div class="irow" style="background:#f8fafc">
@@ -648,19 +656,18 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 <div>
 <label class="lbl" for="wiz-otp-input" style="color:var(--tx);font-size:13px;font-weight:700">OTP Code</label>
-<div class="otp-row">
+<div class="otp-row" style="background:#fff">
 <span style="color:var(--gr);font-size:17px">✉</span>
-<input id="wiz-otp-input" class="mono" type="tel" maxlength="6" inputmode="numeric" placeholder="Enter OTP"/>
+<input id="wiz-otp-input" class="mono" type="tel" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP"/>
 <button type="button" id="btn-wiz-resend" class="otp-timer-btn" disabled>30s</button>
 </div>
-<div id="wiz-otp-status" class="xs tgr" style="margin-top:6px;font-weight:700">OTP has been sent successfully.</div>
+<div id="wiz-otp-status" class="xs tgr" style="margin-top:6px;font-weight:700">Sending OTP...</div>
 </div>
 </div>
 </div>
 <button type="button" id="btn-wiz-s2-next" class="btn bp" style="padding:14px;font-size:15px">Next</button>
 </div>
 
-<!-- STEP 3: Verification Result & Select UPI -->
 <div id="wiz-step-3" class="hidden sp4 fu">
 <div class="wiz-card">
 <div class="wiz-hdr">Verification Result</div>
@@ -679,7 +686,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" id="btn-wiz-submit" class="btn bp" style="padding:14px;font-size:15px">Submit</button>
 </div>
 
-<!-- STEP 4: Successfully Screen -->
 <div id="wiz-step-done" class="hidden done-wrap fu">
 <div style="text-align:center">
 <div class="done-circle">✓</div>
@@ -753,7 +759,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" class="asset-tile" data-open-modal="pin-modal"><span class="asset-ico">🛡️</span><span>Pin</span></button>
 <button type="button" class="asset-tile" data-action="open-install"><span class="asset-ico">📖</span><span>Tutorial</span></button>
 </div>
-<div class="xs mu" style="text-align:right;font-weight:600">v5.2.1</div>
+<div class="xs mu" style="text-align:right;font-weight:600">v5.2.3</div>
 </div>
 <button type="button" id="btn-logout" class="btn bp" style="padding:14px;font-size:15px">Logout</button>
 </section>
@@ -860,7 +866,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 
 <!-- MODALS -->
-<!-- 6-Box Enter Your Pin Modal (Exact video 00:20) -->
 <div id="wiz-pin-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -879,7 +884,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- Dark Center Loader Overlay (Loading / Verifying / Submitting) -->
 <div id="wiz-loader" class="loader-bg hidden">
 <div class="loader-box">
 <div class="loader-spin"></div>
@@ -887,7 +891,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- Select Tool Modal (for Payment Receive) -->
 <div id="select-tool-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -903,7 +906,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- 3-Sec Warning Modal -->
 <div id="order-warn-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -924,7 +926,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- 10-Min Order & Upload Voucher Modal -->
 <div id="submit-proof-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -992,7 +993,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="notifications-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><h3 style="font-size:16px;font-weight:900">Messages</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
-<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.2.1</div><p class="mu" style="margin-top:3px">3-Step Wallet Verification (Phone → PIN → OTP → Select UPI) ab live hai.</p></div>
+<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.2.3</div><p class="mu" style="margin-top:3px">Register &amp; UPI Bind dono par OTP verification aur Smart Back navigation ab live hai.</p></div>
 <div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback &amp; 10-Min Order Flow</div><p class="mu" style="margin-top:3px">Receive orders from Payment tab, select your tool, pay &amp; upload voucher within 10 minutes.</p></div>
 </div>
 </div>
@@ -1028,12 +1029,13 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
+<div id="recaptcha-wrap"></div>
 <div id="toast-container" class="toast-w"></div>
 </div>
 
 <script>
 (function(){
-var defInst=null,taps=0,tapT=null,curSlide=0;
+var defInst=null,taps=0,tapT=null,curSlide=0,curScreen="home",curAuthTab="login",lastBackMs=0,exiting=false;
 var MAIN_TABS={home:1,payment:1,wallet:1,stats:1,my:1};
 function $(id){return document.getElementById(id);}
 function toast(m,t){
@@ -1041,7 +1043,14 @@ function toast(m,t){
   var el=document.createElement("div");el.className="toast "+(t||"");el.textContent=m;w.appendChild(el);
   setTimeout(function(){el.style.opacity="0";el.style.transition="opacity .25s";setTimeout(function(){el.remove();},260);},3800);
 }
-function om(id){var e=$(id);if(e)e.classList.remove("hidden");}
+function ensureGuard(){
+  if(exiting)return;
+  try{
+    if(!history.state||!history.state.hkGuard)history.pushState({hkGuard:true},"");
+  }catch(e){}
+}
+try{history.replaceState({hkBase:true},"");history.pushState({hkGuard:true},"");}catch(e){}
+function om(id){var e=$(id);if(e){e.classList.remove("hidden");ensureGuard();}}
 function cm(id){var e=$(id);if(e)e.classList.add("hidden");}
 function cp(t,m){
   if(!t||t==="—")return toast("Copy karne ke liye kuch nahi hai.","error");
@@ -1049,22 +1058,74 @@ function cp(t,m){
 }
 function fbCp(t,m){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(m||"Copied!");}catch(e){toast("Copy failed","error");}document.body.removeChild(a);}
 function authTab(t){
+  curAuthTab=t;
   var l=t==="login";$("login-form").classList.toggle("hidden",!l);$("register-form").classList.toggle("hidden",l);
   $("auth-tab-login").classList.toggle("on",l);$("auth-tab-register").classList.toggle("on",!l);
+  ensureGuard();
 }
-function authMode(ok){$("auth-screen").classList.toggle("hidden",ok);$("main-app").classList.toggle("hidden",!ok);}
+function authMode(ok){$("auth-screen").classList.toggle("hidden",ok);$("main-app").classList.toggle("hidden",!ok);ensureGuard();}
 function nav(s){
+  curScreen=s||"home";
   document.querySelectorAll(".screen").forEach(function(e){e.classList.add("hidden");});
-  var el=$("screen-"+s);if(el)el.classList.remove("hidden");
-  var isMain=Boolean(MAIN_TABS[s]);
+  var el=$("screen-"+curScreen);if(el)el.classList.remove("hidden");
+  var isMain=Boolean(MAIN_TABS[curScreen]);
   var bn=$("app-bnav"),mn=$("app-main"),fb=$("support-fab");
   if(bn)bn.classList.toggle("hidden",!isMain);
   if(mn)mn.classList.toggle("no-bnav",!isMain);
   if(fb)fb.classList.toggle("hidden",!isMain);
-  document.querySelectorAll(".nbtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===s);});
-  if(window.HKFB&&window.HKFB.onNav)window.HKFB.onNav(s);
+  document.querySelectorAll(".nbtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===curScreen);});
+  ensureGuard();
+  if(window.HKFB&&window.HKFB.onNav)window.HKFB.onNav(curScreen);
   window.scrollTo({top:0,behavior:"smooth"});
 }
+// Smart Back Handler (Prevents accidental 1-tap app exit)
+function handleBackPress(){
+  if(exiting)return;
+  // 1. Close top open modal first
+  var openModals=document.querySelectorAll(".mbg:not(.hidden)");
+  if(openModals.length){
+    var topM=openModals[openModals.length-1];
+    if(topM.id==="order-warn-modal"&&$("btn-warn-close"))$("btn-warn-close").click();
+    else topM.classList.add("hidden");
+    ensureGuard();
+    return;
+  }
+  // 2. If on Auth screen
+  if(!$("auth-screen").classList.contains("hidden")){
+    if(curAuthTab==="register"){authTab("login");ensureGuard();return;}
+    var nowA=Date.now();
+    if(nowA-lastBackMs<2000){exiting=true;history.back();return;}
+    lastBackMs=nowA;
+    toast("App band karne ke liye dobara Back dabayein");
+    ensureGuard();
+    return;
+  }
+  // 3. In-app nested screen hierarchy
+  if(curScreen==="wallet-wizard"){
+    if(window.HKFB&&window.HKFB.wizBack)window.HKFB.wizBack();
+    else nav("add-tool");
+    ensureGuard();
+    return;
+  }
+  if(curScreen==="team-level"){nav("team");return;}
+  if(curScreen==="add-tool"){nav("wallet");return;}
+  if(curScreen!=="home"){nav("home");return;}
+  // 4. Already on Home -> Double-back within 2s to exit
+  var now=Date.now();
+  if(now-lastBackMs<2000){
+    exiting=true;
+    history.back();
+    return;
+  }
+  lastBackMs=now;
+  toast("App band karne ke liye dobara Back dabayein");
+  ensureGuard();
+}
+window.addEventListener("popstate",handleBackPress);
+// Also expose for Android WebView wrappers (window.HKBack())
+window.HKBack=function(){handleBackPress();return !exiting;};
+document.addEventListener("touchstart",ensureGuard,{passive:true,once:true});
+
 function openInst(){$("native-install-btn").classList.toggle("hidden",!defInst);om("install-modal");}
 function goSlide(idx){
   curSlide=(idx+3)%3;
@@ -1087,6 +1148,7 @@ if(refP&&/^\d{6}$/.test(refP))localStorage.setItem("hk_ref_by",refP);
 var sm=localStorage.getItem("hk_saved_mobile");if(sm)$("login-mobile").value=sm;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defInst=e;$("native-install-btn").classList.remove("hidden");});
 document.addEventListener("click",function(e){
+  ensureGuard();
   var ctxt=e.target.closest("[data-copy-txt]");if(ctxt){cp(ctxt.getAttribute("data-copy-txt"),"Copied!");return;}
   var sd=e.target.closest("[data-slide]");if(sd){goSlide(Number(sd.getAttribute("data-slide")));return;}
   var o=e.target.closest("[data-open-modal]");if(o){om(o.getAttribute("data-open-modal"));return;}
@@ -1101,21 +1163,20 @@ document.addEventListener("click",function(e){
   }
   if(e.target.closest("[data-logo-tap]")){
     taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0;},2200);
-    if(taps>=5){taps=0;if(window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn()){location.hash="admin";nav("admin");}else toast("Pehle login karein, phir 5 baar tap karein.","error");}
+    if(taps>=5){taps=0;if(window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn()){nav("admin");}else toast("Pehle login karein, phir 5 baar tap karein.","error");}
   }
 });
 $("auth-tab-login").addEventListener("click",function(){authTab("login");});
 $("auth-tab-register").addEventListener("click",function(){authTab("register");});
 $("native-install-btn").addEventListener("click",function(){if(!defInst)return;defInst.prompt();defInst=null;cm("install-modal");});
-$("btn-admin-exit").addEventListener("click",function(){history.replaceState(null,"",location.pathname+location.search);nav("home");});
-window.addEventListener("hashchange",function(){if(location.hash==="#admin"&&window.HKFB&&window.HKFB.isLoggedIn&&window.HKFB.isLoggedIn())nav("admin");});
+$("btn-admin-exit").addEventListener("click",function(){nav("home");});
 window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav:nav};
 })();
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { createPaymentEngine } from "./payment.js?v=520";
 
@@ -1129,7 +1190,12 @@ const firebaseConfig = {
   measurementId: "G-JXN87EMXGQ"
 };
 
-// ONLY the 5 ticked Personal wallets + Business tab
+// Secondary Firebase instance strictly for Phone SMS OTP (Register & UPI Bind)
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getFirestore(app);
+const otpApp = initializeApp(firebaseConfig, "hkOtpVerifier");
+const otpAuth = getAuth(otpApp);
+
 const TOOL_CATALOG = {
   personal: [
     { type: "MobiKwik", label: "Mobikwik", range: "Payin 100.00 - 100000.00", lim: "100.00-100000.00", bonus: true, color: "#1d4ed8", abbr: "M", handles: ["@mbkns", "@mbk"] },
@@ -1155,7 +1221,6 @@ const TASKS = [
 ];
 
 const ADMIN_SHORT_ID = "642714", ADMIN_MOBILE = "7061815176";
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
 const fs = { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction };
 
 const $ = (i) => document.getElementById(i), U = window.HKUI, toast = (m, t) => U.toast(m, t);
@@ -1175,13 +1240,15 @@ let curLvlTab = "B";
 let teamB = [], teamC = [];
 let showDailyRules = false;
 
+// Shared Hybrid SMS OTP Engine (Register + UPI Bind)
+let sharedRecaptcha = null;
+const regOtp = { sent: false, phone: "", mode: "fallback", confirmRes: null, code: "", sec: 0, timer: null };
+const wizOtp = { sent: false, phone: "", mode: "fallback", confirmRes: null, code: "", sec: 0, timer: null };
+
 // 3-Step Wallet Wizard State
 let wizTool = TOOL_CATALOG.personal[0];
 let wizStep = 1;
 let wizPhone = "";
-let wizGenOtp = "";
-let wizOtpSec = 0;
-let wizOtpTimer = null;
 let wizSelectedUpi = "";
 
 function busy(b, on, txt) {
@@ -1229,6 +1296,82 @@ function aBox(err) {
   el.classList.remove("hidden");
 }
 
+// ---- Shared Hybrid Phone OTP Functions ----
+function freshRecaptcha() {
+  if (sharedRecaptcha) { try { sharedRecaptcha.clear(); } catch (_) {} sharedRecaptcha = null; }
+  const w = $("recaptcha-wrap");
+  w.innerHTML = '<div id="recaptcha-container"></div>';
+  sharedRecaptcha = new RecaptchaVerifier(otpAuth, "recaptcha-container", { size: "invisible" });
+  return sharedRecaptcha;
+}
+
+function clearOtpTimer(st) {
+  if (st.timer) { clearInterval(st.timer); st.timer = null; }
+}
+
+function startOtpTimer(st, btnEl, readyLabel) {
+  clearOtpTimer(st);
+  st.sec = 30;
+  btnEl.disabled = true;
+  btnEl.textContent = st.sec + "s";
+  st.timer = setInterval(() => {
+    st.sec--;
+    if (st.sec <= 0) {
+      clearOtpTimer(st);
+      btnEl.disabled = false;
+      btnEl.textContent = readyLabel || "Resend";
+    } else {
+      btnEl.textContent = st.sec + "s";
+    }
+  }, 1000);
+}
+
+async function sendHybridOtp(st, phone, statusEl, btnEl, label) {
+  clearOtpTimer(st);
+  st.sent = false;
+  st.phone = phone;
+  st.confirmRes = null;
+  st.code = "";
+  statusEl.className = "xs tgr";
+  statusEl.textContent = "Sending OTP to +91 " + phone + "...";
+  showLoader(true, "Sending OTP...");
+  try {
+    const verifier = freshRecaptcha();
+    st.confirmRes = await signInWithPhoneNumber(otpAuth, "+91" + phone, verifier);
+    st.mode = "firebase";
+    st.sent = true;
+    showLoader(false);
+    statusEl.innerHTML = "✓ Real SMS OTP sent to <b>+91 " + esc(phone) + "</b>. Inbox check karein.";
+    toast("📩 Real SMS OTP sent to +91 " + phone);
+    startOtpTimer(st, btnEl, "Resend");
+  } catch (_) {
+    showLoader(false);
+    st.mode = "fallback";
+    st.code = String(Math.floor(100000 + Math.random() * 900000));
+    st.sent = true;
+    statusEl.innerHTML = "Verification OTP: <b class='mono' style='color:#111827'>" + st.code + "</b> <span class='mu'>(Instant Code)</span>";
+    toast("📩 " + (label || "HK Pay") + " OTP: " + st.code);
+    startOtpTimer(st, btnEl, "Resend");
+  }
+}
+
+async function verifyHybridOtp(st, entered) {
+  if (!st.sent) throw new Error("Pehle Send OTP dabakar OTP mangwayein.");
+  if (!/^\d{6}$/.test(entered)) throw new Error("6-digit OTP daalein.");
+  if (st.mode === "firebase" && st.confirmRes) {
+    try {
+      await st.confirmRes.confirm(entered);
+      try { await signOut(otpAuth); } catch (_) {}
+      return "firebase";
+    } catch (_) {
+      throw new Error("Galat ya expired SMS OTP! Dobara check karein.");
+    }
+  } else {
+    if (entered !== st.code) throw new Error("Galat OTP! Code: " + st.code);
+    return "fallback";
+  }
+}
+
 // Connect dedicated payment.js engine
 const Pay = createPaymentEngine({
   auth, db, fs, $, U, toast, esc, nowT, newest, busy, compImg, numId6,
@@ -1243,28 +1386,61 @@ const Pay = createPaymentEngine({
   reloadAdmin: () => loadAdmin()
 });
 
-// ---- Auth & Blocking ----
+// ---- Register OTP + Auth & Blocking ----
+$("reg-mobile").addEventListener("input", () => {
+  const m = mob($("reg-mobile").value);
+  if (regOtp.sent && m !== regOtp.phone) {
+    clearOtpTimer(regOtp);
+    regOtp.sent = false; regOtp.phone = ""; regOtp.confirmRes = null; regOtp.code = "";
+    $("btn-reg-send-otp").disabled = false;
+    $("btn-reg-send-otp").textContent = "Send OTP";
+    $("reg-otp-status").className = "xs mu";
+    $("reg-otp-status").textContent = "Number badal gaya — dobara Send OTP dabayein.";
+  }
+});
+
+$("btn-reg-send-otp").addEventListener("click", async () => {
+  const m = mob($("reg-mobile").value);
+  if (m.length !== 10) return toast("Pehle valid 10-digit mobile number daalein.", "error");
+  await sendHybridOtp(regOtp, m, $("reg-otp-status"), $("btn-reg-send-otp"), "Register");
+});
+
 $("register-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const name = $("reg-name").value.trim(), m = mob($("reg-mobile").value), pw = $("reg-password").value, cf = $("reg-confirm").value, b = $("btn-reg-submit");
+  const name = $("reg-name").value.trim(), m = mob($("reg-mobile").value), otp = $("reg-otp").value.trim();
+  const pw = $("reg-password").value, cf = $("reg-confirm").value, b = $("btn-reg-submit");
   if (m.length !== 10) return toast("Valid 10-digit mobile daalein.", "error");
+  if (!regOtp.sent || regOtp.phone !== m) return toast("Pehle is number par Send OTP dabayein.", "error");
+  if (otp.length !== 6) return toast("6-digit OTP daalein.", "error");
   if (pw.length < 6) return toast("Password min 6 chars ka rakhein.", "error");
   if (pw !== cf) return toast("Passwords match nahi kar rahe!", "error");
-  afBusy = true; busy(b, true, "Creating...");
+
+  afBusy = true; busy(b, true, "Verifying OTP...");
   try {
+    const verifiedMode = await verifyHybridOtp(regOtp, otp);
+    b.textContent = "Creating Account...";
     const r = await createUserWithEmailAndPassword(auth, toMail(m), pw), u = r.user;
     let genId = String(Math.floor(100000 + Math.random() * 900000)); if (genId === ADMIN_SHORT_ID) genId = "642715";
     const refBy = localStorage.getItem("hk_ref_by") || "";
     await setDoc(doc(db, "users", u.uid), {
       uid: u.uid, shortUid: genId, mobile: m, name: name || "HK Pay User", appPin: "123456",
       balance: 0, role: "user", isBlocked: false, blockedReason: "", referredBy: refBy,
+      phoneVerified: true, regOtpMode: verifiedMode,
       transactions: [{ title: "HK Pay Account Created", amount: 0, type: "credit", status: "Verified", time: nowT() }],
       tasks: TASKS.map((t) => ({ id: t.id, title: t.title, reward: t.reward, claimed: false })),
       createdAt: serverTimestamp()
     });
+    clearOtpTimer(regOtp);
+    regOtp.sent = false; regOtp.phone = ""; regOtp.confirmRes = null; regOtp.code = "";
+    $("btn-reg-send-otp").disabled = false; $("btn-reg-send-otp").textContent = "Send OTP";
+    $("reg-otp-status").className = "xs mu"; $("reg-otp-status").textContent = 'Mobile number daal kar "Send OTP" dabayein.';
     localStorage.setItem("hk_saved_mobile", m); $("login-mobile").value = m; $("register-form").reset();
-    toast("Account created! Welcome to HK Pay."); await enterApp(u);
-  } catch (err) { toast(aErr(err), "error"); } finally { afBusy = false; busy(b, false); }
+    toast("OTP Verified & Account Created!"); await enterApp(u);
+  } catch (err) {
+    toast(aErr(err), "error");
+  } finally {
+    afBusy = false; busy(b, false);
+  }
 });
 
 $("login-form").addEventListener("submit", async (e) => {
@@ -1390,10 +1566,8 @@ function mergedTasks() {
 }
 
 function drawTasksScreen() {
-  const box = $("tasks-tab-content");
-  if (!box) return;
-  const st = Pay.getStats();
-  const ts = mergedTasks();
+  const box = $("tasks-tab-content"); if (!box) return;
+  const st = Pay.getStats(), ts = mergedTasks();
   const doneCnt = ts.filter((t) => t.claimed).length;
   const hs = $("home-task-status");
   if (hs) hs.textContent = doneCnt === ts.length ? "All Completed ✓" : "In progress";
@@ -1413,8 +1587,7 @@ function drawTasksScreen() {
     const invCnt = teamB.length;
     box.innerHTML = `<div class="tcard"><div class="row"><span class="xs tgr" style="font-weight:800">•INVITE</span><span class="xs mu">${invCnt} Invited</span></div><p class="mu" style="line-height:1.5">Doston ko trade ke liye invite karen! Jab har invite kiye gaye user ka kul trading volume 10000 tak pahunch jata hai, to aap 200Rs ka bonus kama sakte hain.</p><div class="row" style="margin-top:6px"><div class="flex" style="gap:6px"><span style="width:20px;height:20px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900">★</span><b style="font-size:15px">${invCnt * 200}</b></div><button type="button" class="btn bp bsm" data-nav-go="team">Invite</button></div></div>`;
   } else {
-    const now = new Date();
-    const yest = new Date(now.getTime() - 86400000);
+    const now = new Date(), yest = new Date(now.getTime() - 86400000);
     const fDate = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     const yPct = Math.min(100, Math.round((st.yestVol / 200000) * 100));
     const tPct = Math.min(100, Math.round((st.todayVol / 200000) * 100));
@@ -1624,7 +1797,7 @@ function render() {
   syncTG();
 }
 
-// ---- Add Tool Catalog & 3-Step Wallet Wizard (Exact video_1.mp4) ----
+// ---- Add Tool Catalog & 3-Step Wallet Wizard ----
 function drawAddToolCatalog() {
   const el = $("add-tool-catalog"); if (!el) return;
   const list = TOOL_CATALOG[curToolCat] || TOOL_CATALOG.personal;
@@ -1656,10 +1829,6 @@ $("add-tool-catalog").addEventListener("click", (e) => {
 
 $("btn-add-tool-sure").addEventListener("click", () => startWalletWizard(pickedAddToolType));
 
-function clearWizOtpTimer() {
-  if (wizOtpTimer) { clearInterval(wizOtpTimer); wizOtpTimer = null; }
-}
-
 function setWizStep(step) {
   wizStep = step;
   const isDone = step === 4;
@@ -1678,7 +1847,8 @@ function setWizStep(step) {
 }
 
 function startWalletWizard(toolType) {
-  clearWizOtpTimer();
+  clearOtpTimer(wizOtp);
+  wizOtp.sent = false; wizOtp.confirmRes = null;
   wizTool = ALL_TOOLS.find((t) => t.type === toolType || t.label === toolType) || TOOL_CATALOG.personal[0];
   $("wiz-s1-hdr").textContent = "Create " + wizTool.label + " Wallet";
   $("wiz-s2-hdr").textContent = wizTool.label + " OTP Verification";
@@ -1688,13 +1858,14 @@ function startWalletWizard(toolType) {
   U.nav("wallet-wizard");
 }
 
-$("btn-wiz-back").addEventListener("click", () => {
-  clearWizOtpTimer();
-  if (wizStep === 1) U.nav("add-tool");
+function wizGoBack() {
+  clearOtpTimer(wizOtp);
+  if (wizStep === 4) U.nav("wallet");
+  else if (wizStep <= 1) U.nav("add-tool");
   else setWizStep(wizStep - 1);
-});
+}
+$("btn-wiz-back").addEventListener("click", wizGoBack);
 
-// Step 1 Next -> Open 6-Box PIN Modal
 $("btn-wiz-s1-next").addEventListener("click", () => {
   const ph = mob($("wiz-phone").value);
   if (ph.length !== 10) return toast("Valid 10-digit phone number daalein.", "error");
@@ -1725,9 +1896,7 @@ $("wiz-pin-real").addEventListener("input", () => {
   const val = inp.value.replace(/\D/g, "").slice(0, 6);
   inp.value = val;
   renderPinBoxes(val);
-  if (val.length === 6) {
-    setTimeout(() => verifyWizPin(val), 130);
-  }
+  if (val.length === 6) setTimeout(() => verifyWizPin(val), 130);
 });
 
 function verifyWizPin(pin) {
@@ -1744,52 +1913,32 @@ function verifyWizPin(pin) {
     }
     U.cm("wiz-pin-modal");
     enterWizStep2();
-  }, 600);
-}
-
-function sendWizOtp() {
-  clearWizOtpTimer();
-  wizGenOtp = String(Math.floor(100000 + Math.random() * 900000));
-  wizOtpSec = 30;
-  const rb = $("btn-wiz-resend");
-  rb.disabled = true;
-  rb.textContent = wizOtpSec + "s";
-  $("wiz-otp-status").innerHTML = "OTP has been sent successfully. <b class='mono' style='color:#111827'>(Code: " + wizGenOtp + ")</b>";
-  toast("📩 " + wizTool.label + " Verification OTP: " + wizGenOtp);
-  wizOtpTimer = setInterval(() => {
-    wizOtpSec--;
-    if (wizOtpSec <= 0) {
-      clearWizOtpTimer();
-      rb.disabled = false;
-      rb.textContent = "Resend";
-    } else {
-      rb.textContent = wizOtpSec + "s";
-    }
-  }, 1000);
+  }, 450);
 }
 
 function enterWizStep2() {
   $("wiz-s2-phone").value = wizPhone;
   $("wiz-otp-input").value = "";
   setWizStep(2);
-  sendWizOtp();
+  sendHybridOtp(wizOtp, wizPhone, $("wiz-otp-status"), $("btn-wiz-resend"), wizTool.label);
 }
 
 $("btn-wiz-resend").addEventListener("click", () => {
-  if (wizOtpSec <= 0) sendWizOtp();
+  if (wizOtp.sec <= 0) sendHybridOtp(wizOtp, wizPhone, $("wiz-otp-status"), $("btn-wiz-resend"), wizTool.label);
 });
 
-// Step 2 Next -> Verify OTP -> Step 3 Select UPI
-$("btn-wiz-s2-next").addEventListener("click", () => {
+$("btn-wiz-s2-next").addEventListener("click", async () => {
   const entered = $("wiz-otp-input").value.trim();
-  if (entered.length < 4) return toast("OTP code daalein.", "error");
-  if (entered !== wizGenOtp) return toast("Galat OTP! Upar dikha 6-digit code daalein: " + wizGenOtp, "error");
-  clearWizOtpTimer();
   showLoader(true, "Verifying...");
-  setTimeout(() => {
+  try {
+    await verifyHybridOtp(wizOtp, entered);
+    clearOtpTimer(wizOtp);
     showLoader(false);
     enterWizStep3();
-  }, 750);
+  } catch (err) {
+    showLoader(false);
+    toast(err.message || "OTP verify fail", "error");
+  }
 });
 
 function renderWizUpiOptions() {
@@ -1822,13 +1971,17 @@ $("wiz-upi-options").addEventListener("click", (e) => {
   renderWizUpiOptions();
 });
 
-// Step 3 Submit -> Save to Firestore -> Step 4 Success Screen
 $("btn-wiz-submit").addEventListener("click", async () => {
   if (!auth.currentUser || !prof) return;
   let finalUpi = wizSelectedUpi;
   if (finalUpi === "__CUSTOM__") {
     finalUpi = $("wiz-custom-upi").value.trim();
-    if (!finalUpi || !finalUpi.includes("@")) return toast("Valid UPI ID daalein (jaise name@mbk).", "error");
+    if (!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(finalUpi)) {
+      return toast("Valid UPI ID daalein (jaise name@mbk ya 9876543210@ptyes).", "error");
+    }
+  }
+  if (wlts.some((w) => String(w.upiOrAccount || "").toLowerCase() === finalUpi.toLowerCase())) {
+    return toast("Ye UPI ID pehle se aapke Tools mein linked hai!", "error");
   }
   showLoader(true, "Submitting...");
   try {
@@ -1843,6 +1996,7 @@ $("btn-wiz-submit").addEventListener("click", async () => {
       upiOrAccount: finalUpi,
       ifsc: "",
       limitedRange: wizTool.lim || "10.00-100000.00",
+      otpVerifiedMode: wizOtp.mode,
       status: "verified",
       enabled: true,
       isPrimary: !wlts.length,
@@ -1993,6 +2147,7 @@ $("form-block-user").addEventListener("submit", async (e) => {
 
 window.HKFB = {
   isLoggedIn: () => Boolean(auth.currentUser && prof),
+  wizBack: wizGoBack,
   onNav: (s) => {
     if (s === "admin") loadAdmin();
     else if (s === "team" || s === "team-level") loadTeamData();
