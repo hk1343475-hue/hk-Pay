@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>HK Pay — v5.1.0</title>
+<title>HK Pay — v5.2.0</title>
 <meta name="theme-color" content="#0ea860"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -35,8 +35,12 @@ body{background:var(--outer);color:var(--tx);min-height:100vh}
 .card-sm{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:12px}
 .soft-box{background:var(--card2);border-radius:12px;padding:12px}
 .main{flex:1;padding:14px 14px 96px}
+.main.no-bnav{padding-bottom:28px}
 .auth-p{min-height:100vh;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#e8f8f0 0%,#f3f7f5 40%,#ffffff 100%)}
 .page-title{text-align:center;font-size:20px;font-weight:800;color:var(--gr);margin-bottom:4px;user-select:none;cursor:pointer}
+.sub-hdr{display:flex;align-items:center;justify-content:space-between;padding:2px 0 8px;position:sticky;top:0;z-index:20;background:var(--bg)}
+.back-btn{width:36px;height:36px;border-radius:11px;border:0;background:#fff;color:var(--gr);font-size:20px;font-weight:900;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.sub-title{font-size:18px;font-weight:800;color:var(--gr);text-align:center;flex:1}
 .lbl{display:block;font-size:11.5px;font-weight:600;color:var(--mu);margin-bottom:5px}
 input,select{width:100%;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:11px 12px;font-size:13px;outline:none}
 input:focus,select:focus{border-color:var(--gr);background:#fff}
@@ -45,8 +49,11 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .pfx{padding:11px 11px;font-size:13px;font-weight:700;color:var(--mu);background:var(--card2);border-right:1px solid var(--bd)}
 .chk{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mu);cursor:pointer;user-select:none}.chk input{width:auto;accent-color:var(--gr)}
 .tabs{display:grid;background:#e5efe9;border-radius:12px;padding:4px;gap:4px}
-.tbtn{border:0;background:transparent;color:var(--mu);font-weight:700;font-size:13px;padding:9px;border-radius:9px;cursor:pointer}
+.tbtn{border:0;background:transparent;color:var(--mu);font-weight:700;font-size:12.5px;padding:9px 6px;border-radius:9px;cursor:pointer}
 .tbtn.on{background:#fff;color:var(--gr);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.pill-tabs{display:grid;background:#e7f3ec;border-radius:999px;padding:4px;gap:4px}
+.ptbtn{border:0;background:transparent;color:var(--gr2);font-weight:700;font-size:12px;padding:9px 6px;border-radius:999px;cursor:pointer}
+.ptbtn.on{background:#fff;color:var(--gr);box-shadow:0 2px 8px rgba(14,168,96,.12)}
 .btn{width:100%;border:0;border-radius:999px;padding:12px 16px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .bp{background:var(--gr);color:#fff;box-shadow:0 6px 16px rgba(14,168,96,.25)}
@@ -56,6 +63,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .bsec{background:var(--card2);color:var(--tx)}.bsk{background:#229ed9;color:#fff}
 .bsm{width:auto;padding:7px 14px;font-size:11.5px;border-radius:999px}
 .lbtn{background:0;border:0;color:var(--gr);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.cp-mini{background:0;border:0;color:var(--gr);font-size:13px;cursor:pointer;padding:0 3px;vertical-align:middle}
 .mu{font-size:11.5px;color:var(--mu)}.xs{font-size:10.5px}.mono{font-family:ui-monospace,monospace}.tr{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tgr{color:var(--gr)}.tgd{color:#d97706}.ter{color:var(--er)}.tsk{color:var(--sk)}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700}
@@ -78,16 +86,52 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .bal-card::before{content:"";position:absolute;right:-18px;top:-24px;width:110px;height:110px;border-radius:50%;background:#f5c52b;opacity:.92}
 .bal-card::after{content:"";position:absolute;right:-10px;bottom:-35px;width:120px;height:120px;border-radius:50%;background:#3b82f6;opacity:.85}
 .bal-card > *{position:relative;z-index:2}
-.dep-bar{border-radius:16px;padding:14px 16px;background:linear-gradient(110deg,#2563eb 0%,#0ea860 45%,#0ea860 72%,#f5c52b 100%);color:#fff;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:0 6px 18px rgba(14,168,96,.18)}
-.dep-bar .sep{border-left:1px solid rgba(255,255,255,.35);padding-left:14px}
+.dep-bar{border-radius:16px;padding:0;background:linear-gradient(110deg,#2563eb 0%,#0ea860 45%,#0ea860 72%,#f5c52b 100%);color:#fff;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:0 6px 18px rgba(14,168,96,.18);overflow:hidden}
+.dep-half{background:transparent;border:0;color:#fff;text-align:left;padding:14px 16px;cursor:pointer;display:block;width:100%}
+.dep-half:active{background:rgba(255,255,255,.12)}
+.dep-half.sep{border-left:1px solid rgba(255,255,255,.35)}
 .qa-btn{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--tx);font-size:12px;font-weight:600;position:relative}
 .qa-ico{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .rate-pill{position:absolute;top:-7px;background:var(--gr);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px}
 .newcomer{border-radius:16px;padding:16px;background:linear-gradient(125deg,#38bdf8,#2563eb);color:#fff;position:relative;overflow:hidden}
-/* Leaderboard card */
-.lb-card{border-radius:16px;padding:14px;background:linear-gradient(135deg,#fffbeb,#ffffff);border:1px solid #fde68a;box-shadow:var(--shadow)}
-.lb-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #f1f5f9;border-radius:11px;padding:8px 10px}
-.lb-rank{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0}
+/* Podium Leaderboard matching video */
+.lb-card{border-radius:16px;padding:14px;background:#fff;border:1px solid var(--bd);box-shadow:var(--shadow)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;text-align:center;margin:10px 0 8px}
+.pod-box{background:#f8fafc;border-radius:14px;padding:10px 6px;border:1px solid #eef2f7}
+.pod-box.p1{background:linear-gradient(180deg,#fffbeb,#ffffff);border-color:#fde68a;padding:14px 6px}
+.pod-av{width:38px;height:38px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px;border:2px solid #cbd5e1}
+.pod-box.p1 .pod-av{width:46px;height:46px;border-color:#f59e0b}
+.pod-rew{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#e2e8f0;color:#334155}
+.pod-box.p1 .pod-rew{background:#f59e0b;color:#fff}
+.lb-row{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border-radius:11px;padding:8px 10px}
+/* Task Rewards screen */
+.tcard{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.prog-bar{height:7px;background:#e5efe9;border-radius:999px;overflow:hidden;width:110px}
+.prog-fill{height:100%;background:var(--gr);border-radius:999px}
+/* Team screen */
+.team-hero{border-radius:18px;padding:16px;background:linear-gradient(135deg,#0ea860,#16a34a);color:#fff;box-shadow:0 8px 22px rgba(14,168,96,.24)}
+.team-stat{background:#fff;color:var(--tx);border-radius:12px;padding:10px;text-align:center}
+.inv-hdr{background:linear-gradient(90deg,#0ea860,#10b981);color:#fff;padding:12px 14px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between}
+.share-btn{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--tx);font-size:11.5px;font-weight:600;text-decoration:none}
+.share-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;color:#fff}
+/* Buy / Sell Statement Cards */
+.st-card{background:#fff;border:1px solid var(--bd);border-radius:15px;padding:13px 14px;box-shadow:0 2px 10px rgba(15,23,42,.04);display:flex;flex-direction:column;gap:8px}
+.st-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800}
+.st-ok{background:#dcfce7;color:#059669}.st-bad{background:#fee2e2;color:#dc2626}.st-pen{background:#fef3c7;color:#d97706}.st-sub{background:#dbeafe;color:#2563eb}
+.sell-amt-bar{background:#ffe4e6;color:#be123c;font-weight:900;font-size:15px;padding:8px 12px;border-radius:10px}
+.inr-tag{background:var(--gr);color:#fff;font-size:11px;font-weight:800;padding:4px 11px;border-radius:7px}
+/* Tool / Wallet Cards matching video 01:08 */
+.wtool-card{border-radius:18px;padding:16px;background:linear-gradient(125deg,#0ea860 0%,#16a34a 60%,#3b82f6 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(14,168,96,.22)}
+.wtool-card::before{content:"";position:absolute;right:-15px;top:-22px;width:95px;height:95px;border-radius:50%;background:#f5c52b;opacity:.88}
+.wtool-card::after{content:"";position:absolute;right:-18px;bottom:-30px;width:115px;height:115px;border-radius:50%;background:#2563eb;opacity:.82}
+.wtool-card > *{position:relative;z-index:2}
+.wtool-card.dis{filter:grayscale(.45);opacity:.85}
+.wtool-st{border:0;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;color:var(--gr)}
+.wtool-st.off{color:#64748b}
+.add-cat-item{background:#fff;border:1.5px solid var(--bd);border-radius:14px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:all .15s}
+.add-cat-item.sel{border-color:var(--gr);background:#eefaf3;box-shadow:0 4px 12px rgba(14,168,96,.12)}
+.cat-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px;flex-shrink:0}
+.bonus-tag{background:#f59e0b;color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:5px}
 /* Payment screen */
 .pay-hero{border-radius:18px;padding:16px;background:linear-gradient(135deg,#0b9c57,#16a34a);color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(14,168,96,.25)}
 .pay-hero::before{content:"";position:absolute;right:-15px;top:-20px;width:95px;height:95px;border-radius:50%;background:#f5c52b;opacity:.9}
@@ -132,7 +176,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .uidbox{background:var(--in);border:1px dashed rgba(14,168,96,.45);border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:var(--gr)}
 .sec-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 </style>
-<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="510"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","510");}}catch(e){}})();</script>
+<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="520"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","520");}}catch(e){}})();</script>
 </head>
 <body>
 <div class="shell">
@@ -144,7 +188,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0ea860,#f5c52b);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center">HK</div>
 <div><div style="font-size:20px;font-weight:900;color:var(--gr)">HK Pay</div><div class="xs mu" style="font-weight:700;letter-spacing:1px">PAY · EARN · GROW</div></div>
 </div>
-<span class="badge b-gr">v5.1.0</span>
+<span class="badge b-gr">v5.2.0</span>
 </div>
 <div class="tabs g2" style="margin-bottom:16px">
 <button type="button" id="auth-tab-login" class="tbtn on">Login</button>
@@ -176,12 +220,12 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <p class="mu" style="text-align:center">Koi bhi 10-digit mobile number se turant free account banayein.</p>
 </form>
 </div>
-<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.1.0</p>
+<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.2.0</p>
 </div>
 
 <!-- MAIN APP -->
 <div id="main-app" class="hidden" style="display:flex;flex-direction:column;min-height:100vh">
-<main class="main">
+<main id="app-main" class="main">
 
 <!-- 1. HOME SCREEN -->
 <section id="screen-home" class="screen sp4 fu">
@@ -192,7 +236,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="home-name" style="font-size:17px;font-weight:800;line-height:1.15">HK User</div>
 <div class="flex" style="gap:5px;margin-top:2px">
 <span class="mu" style="font-weight:600">ID: <b id="home-uid" style="color:var(--tx)">000000</b></span>
-<button type="button" id="btn-home-copy-id" style="background:none;border:0;color:var(--gr);cursor:pointer;font-size:13px" title="Copy ID">❐</button>
+<button type="button" id="btn-home-copy-id" class="cp-mini" title="Copy ID">❐</button>
 </div>
 </div>
 </div>
@@ -211,8 +255,8 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div><div style="font-size:16.5px;font-weight:900">Turn ON Selling in Statistics Tab</div><div class="xs" style="opacity:.9;margin-top:2px">Receive small P2P orders directly on your Primary UPI</div></div>
 </div>
 <div class="slide slide-3">
-<div class="row"><span class="badge" style="background:rgba(255,255,255,.22);color:#fff">TASK &amp; TEAM</span><span class="xs" style="opacity:.95">Up to ₹257+ Bonus</span></div>
-<div><div style="font-size:16.5px;font-weight:900">Bind UPI Wallets &amp; Self-Claim Bonus</div><div class="xs" style="opacity:.92;margin-top:2px">Invite friends &amp; complete daily newcomer tasks</div></div>
+<div class="row"><span class="badge" style="background:rgba(255,255,255,.22);color:#fff">TASK &amp; TEAM</span><span class="xs" style="opacity:.95">Invite &amp; Earn</span></div>
+<div><div style="font-size:16.5px;font-weight:900">Bind UPI Tools &amp; Claim Daily Bonus</div><div class="xs" style="opacity:.92;margin-top:2px">Share your Team link for Level B &amp; C commission</div></div>
 </div>
 </div>
 <div id="home-banner-dots" class="slider-dots">
@@ -230,21 +274,23 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
+<!-- Clickable Deposit (Buy Orders) & Withdrawal (Sell Orders) -->
 <div class="dep-bar">
-<div>
-<div class="xs" style="opacity:.92">↑ Deposit</div>
-<div style="font-size:16px;font-weight:900;margin-top:3px">₹ <span id="home-deposit">0</span></div>
-</div>
-<div class="sep">
-<div class="xs" style="opacity:.92">↓ Withdrawal</div>
-<div style="font-size:16px;font-weight:900;margin-top:3px">₹ <span id="home-withdraw">0</span></div>
-</div>
+<button type="button" class="dep-half" data-nav-go="buy-orders">
+<div class="xs" style="opacity:.92">↑ Deposit <span style="opacity:.8">›</span></div>
+<div style="font-size:17px;font-weight:900;margin-top:3px">₹ <span id="home-deposit">0</span></div>
+</button>
+<button type="button" class="dep-half sep" data-nav-go="sell-orders">
+<div class="xs" style="opacity:.92">↓ Withdrawal <span style="opacity:.8">›</span></div>
+<div style="font-size:17px;font-weight:900;margin-top:3px">₹ <span id="home-withdraw">0</span></div>
+</button>
 </div>
 
+<!-- 4 Quick Action Buttons -->
 <div class="g4" style="padding:4px 0">
-<button type="button" class="qa-btn" data-nav-go="stats"><span class="rate-pill">110.5INR</span><span class="qa-ico">₮</span><span>USDT</span></button>
-<button type="button" class="qa-btn" data-action="open-tasks"><span class="qa-ico">📋</span><span>Task</span></button>
-<button type="button" class="qa-btn" data-open-modal="referral-modal"><span class="qa-ico">👥</span><span>Team</span></button>
+<button type="button" class="qa-btn" data-nav-go="stats"><span class="rate-pill">110INR</span><span class="qa-ico">₮</span><span>USDT</span></button>
+<button type="button" class="qa-btn" data-nav-go="tasks"><span class="qa-ico">📋</span><span>Task</span></button>
+<button type="button" class="qa-btn" data-nav-go="team"><span class="qa-ico">👥</span><span>Team</span></button>
 <button type="button" class="qa-btn" data-nav-go="payment"><span class="qa-ico">⚡</span><span>Order</span></button>
 </div>
 
@@ -256,44 +302,212 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div class="row" style="margin-top:8px;align-items:flex-end">
 <div>
 <div id="home-task-status" style="font-size:21px;font-weight:900">In progress</div>
-<div class="xs" style="opacity:.92;margin-top:3px">Complete tasks to unlock &amp; self-claim rewards.</div>
+<div class="xs" style="opacity:.92;margin-top:3px">Complete daily paid tasks to claim rewards.</div>
 </div>
-<button type="button" data-action="open-tasks" style="background:#fff;color:#111827;border:0;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">View detail</button>
+<button type="button" data-nav-go="tasks" style="background:#fff;color:#111827;border:0;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">View details</button>
 </div>
 </div>
 
-<!-- Daily Payout Rewards Leaderboard -->
+<!-- Payout Rewards Leaderboard (Podium matching video 01:02) -->
 <div class="lb-card sp2">
 <div class="row">
 <div>
-<div style="font-size:14px;font-weight:900;color:#92400e">🏆 Daily Payout Leaderboard</div>
-<div class="xs mu">Top order finishers win extra daily bonus</div>
+<div style="font-size:15px;font-weight:900;color:#111827">🏆 Payout Rewards Leaderboard</div>
+<div class="xs mu" style="margin-top:2px">Daily Ranking · Resets every day 00:00</div>
 </div>
 <span id="lb-countdown" class="timer-pill">00:00:00</span>
 </div>
-<div id="home-lb-list" class="sp2">
-<div class="lb-row">
-<div class="flex"><span class="lb-rank" style="background:#fef3c7;color:#b45309">1</span><div><div style="font-size:12px;font-weight:800">ID ••••8412</div><div class="xs mu">42 Orders Today</div></div></div>
-<b class="tgr" style="font-size:12.5px">₹48,500</b>
+<div class="podium">
+<div class="pod-box">
+<div class="xs mu" style="font-weight:800;margin-bottom:3px">2</div>
+<div class="pod-av" style="background:#64748b">B1</div>
+<div class="xs" style="font-weight:800">B•••1</div>
+<div class="xs tgr" style="font-weight:900">₹81,844</div>
+<span class="pod-rew">₹3000</span>
 </div>
-<div class="lb-row">
-<div class="flex"><span class="lb-rank" style="background:#f1f5f9;color:#475569">2</span><div><div style="font-size:12px;font-weight:800">ID ••••3190</div><div class="xs mu">36 Orders Today</div></div></div>
-<b class="tgr" style="font-size:12.5px">₹39,200</b>
+<div class="pod-box p1">
+<div class="xs tgd" style="font-weight:900;margin-bottom:3px">👑 1</div>
+<div class="pod-av" style="background:#f59e0b">R0</div>
+<div class="xs" style="font-weight:800">R•••0</div>
+<div class="xs tgr" style="font-weight:900">₹1,17,000</div>
+<span class="pod-rew">₹4000</span>
 </div>
-<div class="lb-row">
-<div class="flex"><span class="lb-rank" style="background:#ffedd5;color:#c2410c">3</span><div><div style="font-size:12px;font-weight:800">ID ••••6057</div><div class="xs mu">29 Orders Today</div></div></div>
-<b class="tgr" style="font-size:12.5px">₹31,800</b>
+<div class="pod-box">
+<div class="xs mu" style="font-weight:800;margin-bottom:3px">3</div>
+<div class="pod-av" style="background:#d97706">S1</div>
+<div class="xs" style="font-weight:800">S•••1</div>
+<div class="xs tgr" style="font-weight:900">₹80,000</div>
+<span class="pod-rew">₹2000</span>
+</div>
+</div>
+<div class="sp2">
+<div class="lb-row"><div class="flex"><b class="xs mu" style="width:16px">4</b><span class="xs" style="font-weight:700">P•••4</span></div><div class="flex"><b class="xs">₹75,000</b><span class="badge b-gr">₹1000</span></div></div>
+<div class="lb-row"><div class="flex"><b class="xs mu" style="width:16px">5</b><span class="xs" style="font-weight:700">A•••0</span></div><div class="flex"><b class="xs">₹75,000</b><span class="badge b-gr">₹1000</span></div></div>
+<div class="lb-row" style="background:#eefaf3;border:1px solid rgba(14,168,96,.25)">
+<div class="flex"><span class="xs mu">Your Rank</span><b id="lb-my-name" class="xs tgr">You</b></div>
+<b class="tgr" style="font-size:13px">₹<span id="lb-my-amt">0</span></b>
 </div>
 </div>
 </div>
 
+<!-- Home Transactions -->
 <div class="card sp2">
-<div class="row"><div class="sec-bar" style="margin:0">Recent Transactions</div><button type="button" class="lbtn" data-nav-go="payment">View all</button></div>
+<div class="row"><div class="sec-bar" style="margin:0">Transactions</div><button type="button" class="lbtn" data-nav-go="buy-orders">See All ›</button></div>
 <div id="home-tx-list" class="sp2"></div>
 </div>
 </section>
 
-<!-- 2. PAYMENT / ORDERS SCREEN -->
+<!-- 1B. TASK REWARDS FULL SCREEN (Video 00:02 - 00:12) -->
+<section id="screen-tasks" class="screen hidden sp4 fu">
+<div class="sub-hdr">
+<button type="button" class="back-btn" data-nav-go="home">←</button>
+<div class="sub-title">Task Rewards</div>
+<div style="width:36px"></div>
+</div>
+<p class="mu" style="text-align:center;margin-top:-6px">Earn tokens by completing tasks</p>
+<div class="pill-tabs g3">
+<button type="button" class="ptbtn on" data-task-tab="newbie">Newbie Tasks</button>
+<button type="button" class="ptbtn" data-task-tab="growth">Team Growth</button>
+<button type="button" class="ptbtn" data-task-tab="daily">Daily Tasks</button>
+</div>
+<div id="tasks-tab-content" class="col"></div>
+</section>
+
+<!-- 1C. TEAM FULL SCREEN (Video 00:16 - 00:30) -->
+<section id="screen-team" class="screen hidden sp4 fu">
+<div class="sub-hdr">
+<button type="button" class="back-btn" data-nav-go="home">←</button>
+<div class="sub-title">Team</div>
+<div style="width:36px"></div>
+</div>
+
+<div class="team-hero sp2">
+<div style="text-align:center">
+<div class="xs" style="opacity:.92">My Total Commissions:</div>
+<div style="font-size:30px;font-weight:900;margin-top:2px">+<span id="tm-total-comm">0.00</span></div>
+</div>
+<div class="g2" style="margin-top:6px">
+<div class="team-stat"><div class="xs mu">Commissions Yesterday</div><b class="tgr" style="font-size:15px">+<span id="tm-comm-yest">0.00</span></b></div>
+<div class="team-stat"><div class="xs mu">Total Team Members</div><b class="tgr" style="font-size:15px">+<span id="tm-members-cnt">0</span></b></div>
+<div class="team-stat"><div class="xs mu">Commissions Today</div><b class="tgr" style="font-size:15px">+<span id="tm-comm-today">0.00</span></b></div>
+<div class="team-stat"><div class="xs mu">Total Team Deposit</div><b class="tgr" style="font-size:15px">+<span id="tm-total-dep">0.00</span></b></div>
+</div>
+</div>
+
+<!-- Invitation Card -->
+<div class="card" style="padding:0;overflow:hidden">
+<div class="inv-hdr">
+<div><div class="xs" style="opacity:.9">Invitation</div><b style="font-size:18px">Link</b></div>
+<div class="flex" style="gap:6px"><b id="tm-ref-code" class="mono" style="font-size:15px">000000</b><button type="button" id="btn-tm-copy-code" style="background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:13px">❐</button></div>
+</div>
+<div style="padding:14px" class="sp2">
+<div class="mu" style="text-align:center;font-weight:700">New Team Members:</div>
+<div class="g2">
+<div class="soft-box sp2">
+<div class="tgr" style="text-align:center;font-weight:900;font-size:15px">Level.B</div>
+<div class="row xs"><span class="mu">Today:</span><b id="tm-b-today">0</b></div>
+<div class="row xs"><span class="mu">Yesterday:</span><b id="tm-b-yest">0</b></div>
+</div>
+<div class="soft-box sp2">
+<div class="tgr" style="text-align:center;font-weight:900;font-size:15px">Level.C</div>
+<div class="row xs"><span class="mu">Today:</span><b id="tm-c-today">0</b></div>
+<div class="row xs"><span class="mu">Yesterday:</span><b id="tm-c-yest">0</b></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Share APP to -->
+<div class="card sp2">
+<b style="font-size:15px">Share APP to</b>
+<div class="g4" style="padding-top:4px">
+<a id="btn-share-tg" href="#" target="_blank" rel="noopener noreferrer" class="share-btn"><span class="share-ico" style="background:#229ed9">✈️</span><span>Telegram</span></a>
+<a id="btn-share-fb" href="#" target="_blank" rel="noopener noreferrer" class="share-btn"><span class="share-ico" style="background:#1877f2">f</span><span>Facebook</span></a>
+<a id="btn-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="share-btn"><span class="share-ico" style="background:#25d366">💬</span><span>Whatsapp</span></a>
+<button type="button" id="btn-share-copy" class="share-btn"><span class="share-ico" style="background:#7c3aed">🔗</span><span>Copy link</span></button>
+</div>
+</div>
+
+<!-- Commissions / Deposit -->
+<div class="card" style="padding:0;overflow:hidden">
+<div class="inv-hdr" style="padding:10px 14px"><b style="font-size:14.5px">Commissions / Deposit</b></div>
+<div style="padding:14px" class="sp2">
+<div class="row"><b class="tgr">Level.B</b><span id="tm-b-summary" class="mono" style="font-weight:700;font-size:13px">0.00 / 0.00</span></div>
+<div class="row"><b class="tgr">Level.C</b><span id="tm-c-summary" class="mono" style="font-weight:700;font-size:13px">0.00 / 0.00</span></div>
+<button type="button" class="lbtn" data-nav-go="team-level" style="text-align:left;text-decoration:underline;margin-top:4px">View details &gt;</button>
+</div>
+</div>
+
+<!-- Performance Chart -->
+<div class="card sp2">
+<div class="row">
+<b style="font-size:14.5px">Performance</b>
+<div class="flex" style="gap:4px">
+<button type="button" class="pill on" style="padding:4px 10px;font-size:11px" data-perf-range="day">Day</button>
+<button type="button" class="pill" style="padding:4px 10px;font-size:11px" data-perf-range="week">Week</button>
+<button type="button" class="pill" style="padding:4px 10px;font-size:11px" data-perf-range="month">Month</button>
+</div>
+</div>
+<div id="tm-perf-svg" style="width:100%;height:128px;margin-top:4px"></div>
+</div>
+</section>
+
+<!-- 1D. TEAM LEVEL DETAILS SCREEN (Video 00:24 - 00:26) -->
+<section id="screen-team-level" class="screen hidden sp4 fu">
+<div class="sub-hdr">
+<button type="button" class="back-btn" data-nav-go="team">←</button>
+<div class="sub-title">Level</div>
+<div style="width:36px"></div>
+</div>
+<div class="pill-tabs g2">
+<button type="button" class="ptbtn on" data-lvl-tab="B">LevelB</button>
+<button type="button" class="ptbtn" data-lvl-tab="C">LevelC</button>
+</div>
+<div id="team-level-list" class="col"></div>
+</section>
+
+<!-- 1E. BUY ORDERS STATEMENT SCREEN (Deposit Click — Video 00:34 - 00:40) -->
+<section id="screen-buy-orders" class="screen hidden sp4 fu">
+<div class="sub-hdr">
+<button type="button" class="back-btn" data-nav-go="home">←</button>
+<div class="sub-title">Buy Orders</div>
+<div style="width:36px"></div>
+</div>
+<div class="g2">
+<select id="buy-filter-days" style="background:#fff;font-weight:700;font-size:12.5px">
+<option value="30">30 Days</option>
+<option value="7">7 Days</option>
+<option value="1">Today</option>
+<option value="all">All Time</option>
+</select>
+<select id="buy-filter-status" style="background:#fff;font-weight:700;font-size:12.5px">
+<option value="all">All statuses</option>
+<option value="completed">Completed</option>
+<option value="pending">Pending</option>
+<option value="close">Close</option>
+</select>
+</div>
+<div id="buy-orders-statement-list" class="col"></div>
+</section>
+
+<!-- 1F. SELL ORDERS STATEMENT SCREEN (Withdrawal Click — Video 00:44 - 00:58) -->
+<section id="screen-sell-orders" class="screen hidden sp4 fu">
+<div class="sub-hdr">
+<button type="button" class="back-btn" data-nav-go="home">←</button>
+<div class="sub-title">Sell Orders</div>
+<div style="width:36px"></div>
+</div>
+<div id="sell-filter-wrap" class="flex nosb" style="overflow-x:auto;padding-bottom:2px">
+<button type="button" class="pill" data-sell-filter="pending">Pending</button>
+<button type="button" class="pill" data-sell-filter="submitted">Submitted</button>
+<button type="button" class="pill" data-sell-filter="success">Success</button>
+<button type="button" class="pill" data-sell-filter="timeout">Timeout</button>
+<button type="button" class="pill on" data-sell-filter="all">All</button>
+</div>
+<div id="sell-orders-statement-list" class="col"></div>
+</section>
+
+<!-- 2. PAYMENT / ORDERS SCREEN (Video 01:06) -->
 <section id="screen-payment" class="screen hidden sp4 fu">
 <div class="page-title">Payment</div>
 <div class="pay-hero sp2">
@@ -318,7 +532,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 
 <div class="soft-box" style="text-align:center;color:var(--gr);font-weight:700;font-size:12.5px">✨ Special Reward is ON now (00:00 - 23:59)</div>
-<div class="xs" style="text-align:center;color:var(--gr2);font-weight:600;line-height:1.4">⚠ Please use Freecharge or Mobikwik or Paytm or Amazon or PhonePe wallet for payment!</div>
+<div class="xs" style="text-align:center;color:var(--gr2);font-weight:600;line-height:1.4">⚠ Please use Freecharge or Phonepe or Mobikwik or Paytm or Amazon or MoneyView wallet for payment!</div>
 
 <div class="tabs g3">
 <button type="button" id="order-tab-active" data-order-tab="active" class="tbtn on" style="font-size:12px">Active</button>
@@ -339,18 +553,31 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="orders-list" class="col"></div>
 </section>
 
-<!-- 3. WALLET SCREEN -->
+<!-- 3. TOOL / WALLET SCREEN (Video 01:08 & 01:18) -->
 <section id="screen-wallet" class="screen hidden sp4 fu">
-<div class="page-title">My Wallet</div>
-<div class="card row" style="background:linear-gradient(135deg,#0ea860,#16a34a);color:#fff;border:0">
-<div>
-<div class="xs" style="opacity:.9">MY SAVED UPI / BANK</div>
-<div style="font-size:22px;font-weight:900;margin-top:2px"><span id="wallet-tab-count">0</span> Linked</div>
+<div class="page-title">Tool</div>
+<div class="row" style="padding:0 2px">
+<span class="mu" style="font-weight:700">Linked Tools: <b id="wallet-tab-count" class="tgr">0</b></span>
+<span class="xs mu">Tap status to Enable / Disable</span>
 </div>
-<button type="button" class="btn bsm shrink0" style="background:#f5c52b;color:#111827" data-action="open-add-wallet">+ Add UPI / Bank</button>
-</div>
-<p class="mu" style="text-align:center">Yahan sirf wahi UPI ID aur Bank Account dikhega jo aap khud add karenge.</p>
 <div id="wallets-list" class="col"></div>
+<button type="button" class="btn bp" style="padding:14px;font-size:15px" data-nav-go="add-tool">+ Add</button>
+</section>
+
+<!-- 3B. ADD TOOL SCREEN (Video 01:10 - 01:16) -->
+<section id="screen-add-tool" class="screen hidden sp4 fu">
+<div class="sub-hdr">
+<button type="button" class="back-btn" data-nav-go="wallet">←</button>
+<div class="sub-title">Add Tool</div>
+<div style="width:36px"></div>
+</div>
+<h3 class="tgr" style="text-align:center;font-size:18px;font-weight:900">Choose your payment</h3>
+<div class="pill-tabs g2">
+<button type="button" class="ptbtn on" data-tool-cat="personal">Personal</button>
+<button type="button" class="ptbtn" data-tool-cat="business">Business</button>
+</div>
+<div id="add-tool-catalog" class="sp2"></div>
+<button type="button" id="btn-add-tool-sure" class="btn bp" style="padding:14px;font-size:15px;position:sticky;bottom:14px">Sure</button>
 </section>
 
 <!-- 4. STATISTICS SCREEN -->
@@ -401,23 +628,23 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div class="page-title" data-logo-tap="1">My Asset</div>
 <div class="card">
 <div class="g2">
-<div class="soft-box flex"><span class="stat-ico" style="background:#dbeafe;color:#2563eb">💳</span><div><div class="xs mu">Deposit</div><div style="font-size:15px;font-weight:900">₹ <span id="my-deposit">0</span></div></div></div>
-<div class="soft-box flex"><span class="stat-ico" style="background:#dcfce7;color:#16a34a">💵</span><div><div class="xs mu">Withdraw</div><div style="font-size:15px;font-weight:900">₹ <span id="my-withdraw">0</span></div></div></div>
-<div class="soft-box flex"><span class="stat-ico" style="background:#fef3c7;color:#d97706">↻</span><div><div class="xs mu">Commission</div><div style="font-size:15px;font-weight:900">₹ <span id="my-comm">0</span></div></div></div>
+<div class="soft-box flex" data-nav-go="buy-orders" style="cursor:pointer"><span class="stat-ico" style="background:#dbeafe;color:#2563eb">💳</span><div><div class="xs mu">Deposit</div><div style="font-size:15px;font-weight:900">₹ <span id="my-deposit">0</span></div></div></div>
+<div class="soft-box flex" data-nav-go="sell-orders" style="cursor:pointer"><span class="stat-ico" style="background:#dcfce7;color:#16a34a">💵</span><div><div class="xs mu">Withdraw</div><div style="font-size:15px;font-weight:900">₹ <span id="my-withdraw">0</span></div></div></div>
+<div class="soft-box flex" data-nav-go="team" style="cursor:pointer"><span class="stat-ico" style="background:#fef3c7;color:#d97706">↻</span><div><div class="xs mu">Commission</div><div style="font-size:15px;font-weight:900">₹ <span id="my-comm">0</span></div></div></div>
 <div class="soft-box flex" data-open-modal="uid-modal" style="cursor:pointer"><span class="stat-ico" style="background:#ede9fe;color:#7c3aed">🆔</span><div><div class="xs mu">My ID</div><div id="my-uid" style="font-size:13px;font-weight:900">000000</div></div></div>
 </div>
 </div>
 
 <div class="card sp2">
 <div class="g3" style="padding:6px 0">
-<button type="button" class="asset-tile" data-nav-go="wallet"><span class="asset-ico">👛</span><span>Wallet</span></button>
-<button type="button" class="asset-tile" data-action="open-tasks"><span class="asset-ico">🪙</span><span>Integral</span></button>
+<button type="button" class="asset-tile" data-nav-go="wallet"><span class="asset-ico">👛</span><span>Tool</span></button>
+<button type="button" class="asset-tile" data-nav-go="tasks"><span class="asset-ico">🪙</span><span>Tasks</span></button>
+<button type="button" class="asset-tile" data-nav-go="team"><span class="asset-ico">👥</span><span>Team</span></button>
 <button type="button" class="asset-tile" data-open-modal="telegram-modal"><span class="asset-ico">🎧</span><span>Service</span></button>
-<button type="button" class="asset-tile" data-open-modal="notifications-modal"><span class="asset-ico">💬</span><span>Message</span></button>
 <button type="button" class="asset-tile" data-open-modal="pin-modal"><span class="asset-ico">🛡️</span><span>Pin</span></button>
 <button type="button" class="asset-tile" data-action="open-install"><span class="asset-ico">📖</span><span>Tutorial</span></button>
 </div>
-<div class="xs mu" style="text-align:right;font-weight:600">v5.1.0</div>
+<div class="xs mu" style="text-align:right;font-weight:600">v5.2.0</div>
 </div>
 
 <button type="button" id="btn-logout" class="btn bp" style="padding:14px;font-size:15px">Logout</button>
@@ -499,7 +726,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" id="support-fab" class="fab" data-open-modal="telegram-modal" aria-label="Support">🤖</button>
 
 <!-- 5-BUTTON BOTTOM NAV -->
-<nav class="bnav">
+<nav id="app-bnav" class="bnav">
 <button type="button" class="nbtn on" data-nav="home">
 <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
 <span>Home</span>
@@ -508,7 +735,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
 <span>Payment</span>
 </button>
-<button type="button" class="nwallet-wrap" data-nav="wallet" aria-label="Wallet">
+<button type="button" class="nwallet-wrap" data-nav="wallet" aria-label="Tool">
 <span class="nwallet">
 <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.11.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
 </span>
@@ -525,7 +752,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 
 <!-- MODALS -->
-<!-- Phase 2 Step 1: Select Payment Tool Modal -->
+<!-- Select Tool Modal -->
 <div id="select-tool-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -541,7 +768,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- Phase 2 Step 2: 3-Second Read Details Warning Modal -->
+<!-- 3-Sec Read Details Warning Modal -->
 <div id="order-warn-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -562,7 +789,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<!-- Phase 2 Step 3: 10-Minute Active Order & Upload Voucher Modal -->
+<!-- 10-Min Order & Upload Voucher Modal -->
 <div id="submit-proof-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row">
@@ -601,29 +828,28 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<div id="tasks-modal" class="mbg hidden">
-<div class="mod col fu">
-<div class="row"><div><h3 style="font-size:16px;font-weight:900">Task Bonus Center</h3><span id="task-prog-badge" class="badge b-gr">0 / 9 Claimed</span></div><button type="button" class="xbtn" data-close-modal="tasks-modal">✕</button></div>
-<p class="mu">Jo task aap pura karenge (jaise UPI/Bank add karna), uska <b>Claim</b> button apne-aap unlock ho jayega. Adhura task claim nahi hoga.</p>
-<div id="home-tasks-list" class="sp2"></div>
-</div>
-</div>
-
+<!-- Bind Wallet Form Modal -->
 <div id="add-wallet-modal" class="mbg hidden">
 <div class="mod col fu">
-<div class="row"><div><h3 style="font-size:16px;font-weight:900">Add My UPI / Bank</h3><p class="mu">Sirf aapke wallet mein show hoga</p></div><button type="button" class="xbtn" data-close-modal="add-wallet-modal">✕</button></div>
+<div class="row"><div><h3 style="font-size:16px;font-weight:900">Bind Payment Tool</h3><p class="mu">Sirf aapke Tool list mein show hoga</p></div><button type="button" class="xbtn" data-close-modal="add-wallet-modal">✕</button></div>
 <form id="form-add-wallet" class="sp2">
-<div><label class="lbl" for="w-type">Wallet Type</label><select id="w-type"><option>Paytm</option><option>PhonePe</option><option>Google Pay</option><option>Amazon Pay</option><option>MobiKwik</option><option>Freecharge</option><option>Navi UPI</option><option>Bank Account</option><option>Custom Wallet</option></select></div>
+<div><label class="lbl" for="w-type">Payment Tool Type</label><select id="w-type">
+<option>MobiKwik</option><option>MoneyView</option><option>Freecharge</option><option>PhonePe</option>
+<option>Amazon Pay</option><option>IndusPay</option><option>BharatPeBiz</option><option>Navi</option>
+<option>SuperMoney</option><option>Paytm</option><option>Google Pay</option>
+<option>Paytm Business</option><option>GooglePay Business</option>
+<option>Bank Account</option><option>Custom Wallet</option>
+</select></div>
 <div id="w-custom-wrap" class="hidden"><label class="lbl" for="w-custom-name">Custom Wallet Name</label><input id="w-custom-name" type="text" placeholder="e.g. Airtel Bank, FamPay"/></div>
 <div><label class="lbl" for="w-holder">Account Holder Name</label><input id="w-holder" type="text" required placeholder="Full name"/></div>
-<div id="w-upi-wrap"><label class="lbl" for="w-identifier">UPI ID / Mobile Number</label><input id="w-identifier" class="mono" type="text" required placeholder="e.g. name@paytm"/></div>
+<div id="w-upi-wrap"><label class="lbl" for="w-identifier">UPI ID / Handle</label><input id="w-identifier" class="mono" type="text" required placeholder="e.g. 9876543210@mbk"/></div>
 <div id="w-bank-wrap" class="hidden sp2">
 <div><label class="lbl" for="w-bank-name">Bank Name</label><input id="w-bank-name" type="text" placeholder="e.g. SBI, HDFC"/></div>
 <div><label class="lbl" for="w-bank-acc">Account Number</label><input id="w-bank-acc" class="mono" type="text" inputmode="numeric" placeholder="Account number"/></div>
 <div><label class="lbl" for="w-bank-ifsc">IFSC Code</label><input id="w-bank-ifsc" class="mono" type="text" placeholder="SBIN0001234" style="text-transform:uppercase"/></div>
 </div>
 <div><label class="lbl" for="w-pin">6-Digit App PIN (Default: 123456)</label><input id="w-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="123456" style="text-align:center;letter-spacing:4px"/></div>
-<button type="submit" id="btn-save-wallet" class="btn bp">Save Wallet</button>
+<button type="submit" id="btn-save-wallet" class="btn bp">Save Tool</button>
 </form>
 </div>
 </div>
@@ -634,14 +860,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div><h3 style="font-size:16px;font-weight:900">HK Pay Support &amp; Channel</h3><div id="tg-modal-handle" class="badge b-sk mono" style="margin-top:8px;word-break:break-all">https://t.me/+5GGnBIQecn1hZjg1</div></div>
 <div class="g2"><button type="button" id="btn-copy-tg" class="btn bsec">Copy Link</button><a id="tg-modal-link" href="https://t.me/+5GGnBIQecn1hZjg1" target="_blank" rel="noopener noreferrer" class="btn bsk">Join Channel</a></div>
 <button type="button" class="lbtn mu" data-close-modal="telegram-modal">Close</button>
-</div>
-</div>
-
-<div id="referral-modal" class="mbg hidden">
-<div class="mod col fu">
-<div class="row"><h3 style="font-size:16px;font-weight:900">Team &amp; Referral</h3><button type="button" class="xbtn" data-close-modal="referral-modal">✕</button></div>
-<p class="mu">Apna invite link share karein aur ₹51/friend earn karein:</p>
-<div class="flex"><input id="ref-link-input" readonly class="mono f1" style="font-size:11px"/><button type="button" id="btn-copy-ref" class="btn bp bsm">Copy</button></div>
 </div>
 </div>
 
@@ -667,8 +885,8 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="notifications-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><h3 style="font-size:16px;font-weight:900">Messages</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
-<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.1.0</div><p class="mu" style="margin-top:3px">Add your UPI/Bank in Wallet tab to unlock &amp; self-claim task rewards.</p></div>
-<div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback &amp; 10-Min Order Flow</div><p class="mu" style="margin-top:3px">Receive orders from Payment tab, select your wallet tool, pay &amp; upload voucher within 10 minutes.</p></div>
+<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.2.0</div><p class="mu" style="margin-top:3px">Deposit/Withdrawal statements, Task Rewards, Team Level B/C aur Tool manager ab live hai.</p></div>
+<div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback &amp; 10-Min Order Flow</div><p class="mu" style="margin-top:3px">Receive orders from Payment tab, select your tool, pay &amp; upload voucher within 10 minutes.</p></div>
 </div>
 </div>
 
@@ -676,7 +894,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div class="mod col fu">
 <div class="row"><h3 style="font-size:16px;font-weight:900">Install &amp; Tutorial</h3><button type="button" class="xbtn" data-close-modal="install-modal">✕</button></div>
 <button type="button" id="native-install-btn" class="hidden btn bp">Install App (1-Tap)</button>
-<div class="soft-box"><div class="tgr xs" style="font-weight:800">1. Add Wallet &amp; Claim Bonus</div><p class="mu" style="margin-top:3px">Center yellow Wallet button se apna UPI/Bank add karein, phir Home ke Task Bonus Center se khud Claim karein.</p></div>
+<div class="soft-box"><div class="tgr xs" style="font-weight:800">1. Add Tool &amp; Claim Bonus</div><p class="mu" style="margin-top:3px">Center yellow Tool button se apna UPI/Bank add karein, phir Task Rewards se bonus Claim karein.</p></div>
 <div class="soft-box"><div class="tgd xs" style="font-weight:800">2. Install on Phone</div><p class="mu" style="margin-top:3px">Chrome ⋮ → "Add to Home screen" / "Install app" tap karein.</p></div>
 <button type="button" class="btn bsec" data-close-modal="install-modal">Close</button>
 </div>
@@ -709,6 +927,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <script>
 (function(){
 var defInst=null,taps=0,tapT=null,curSlide=0;
+var MAIN_TABS={home:1,payment:1,wallet:1,stats:1,my:1};
 function $(id){return document.getElementById(id);}
 function toast(m,t){
   var w=$("toast-container");if(!w)return;
@@ -730,8 +949,13 @@ function authMode(ok){$("auth-screen").classList.toggle("hidden",ok);$("main-app
 function nav(s){
   document.querySelectorAll(".screen").forEach(function(e){e.classList.add("hidden");});
   var el=$("screen-"+s);if(el)el.classList.remove("hidden");
+  var isMain=Boolean(MAIN_TABS[s]);
+  var bn=$("app-bnav"),mn=$("app-main"),fb=$("support-fab");
+  if(bn)bn.classList.toggle("hidden",!isMain);
+  if(mn)mn.classList.toggle("no-bnav",!isMain);
+  if(fb)fb.classList.toggle("hidden",!isMain);
   document.querySelectorAll(".nbtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===s);});
-  if(s==="admin"&&window.HKFB&&window.HKFB.onOpenAdmin)window.HKFB.onOpenAdmin();
+  if(window.HKFB&&window.HKFB.onNav)window.HKFB.onNav(s);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function openInst(){$("native-install-btn").classList.toggle("hidden",!defInst);om("install-modal");}
@@ -748,7 +972,7 @@ function tickLb(){
   var h=String(Math.floor(sec/3600)).padStart(2,"0");
   var m=String(Math.floor((sec%3600)/60)).padStart(2,"0");
   var s=String(sec%60).padStart(2,"0");
-  el.textContent="⏱ "+h+":"+m+":"+s;
+  el.textContent="⏱ "+h+"H : "+m+"M : "+s+"S";
 }
 tickLb();setInterval(tickLb,1000);
 var refP=new URLSearchParams(location.search).get("ref");
@@ -756,6 +980,7 @@ if(refP&&/^\d{6}$/.test(refP))localStorage.setItem("hk_ref_by",refP);
 var sm=localStorage.getItem("hk_saved_mobile");if(sm)$("login-mobile").value=sm;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defInst=e;$("native-install-btn").classList.remove("hidden");});
 document.addEventListener("click",function(e){
+  var ctxt=e.target.closest("[data-copy-txt]");if(ctxt){cp(ctxt.getAttribute("data-copy-txt"),"Copied!");return;}
   var sd=e.target.closest("[data-slide]");if(sd){goSlide(Number(sd.getAttribute("data-slide")));return;}
   var o=e.target.closest("[data-open-modal]");if(o){om(o.getAttribute("data-open-modal"));return;}
   var c=e.target.closest("[data-close-modal]");if(c){cm(c.getAttribute("data-close-modal"));return;}
@@ -764,7 +989,6 @@ document.addEventListener("click",function(e){
   if(a){
     var v=a.getAttribute("data-action");
     if(v==="open-install")openInst();
-    else if(v==="open-tasks"){om("tasks-modal");}
     else if(v==="open-add-wallet"&&window.HKFB&&window.HKFB.openAddWallet)window.HKFB.openAddWallet();
     return;
   }
@@ -786,7 +1010,7 @@ window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { createPaymentEngine } from "./payment.js?v=510";
+import { createPaymentEngine } from "./payment.js?v=520";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAIadhWdwN5WF8ohNZ76etMLnXyEOVznGg",
@@ -798,16 +1022,36 @@ const firebaseConfig = {
   measurementId: "G-JXN87EMXGQ"
 };
 
+const TOOL_CATALOG = {
+  personal: [
+    { type: "MobiKwik", label: "Mobikwik", range: "Payin 100.00 - 100000.00", bonus: true, color: "#1d4ed8", abbr: "M" },
+    { type: "MoneyView", label: "MoneyView", range: "Payin 50.00 - 20000.00", bonus: true, color: "#047857", abbr: "MV" },
+    { type: "Freecharge", label: "Freecharge", range: "Payin 100.00 - 100000.00", bonus: false, color: "#ea580c", abbr: "f" },
+    { type: "PhonePe", label: "PhonePe", range: "Payin 100.00 - 100000.00", bonus: false, color: "#6d28d9", abbr: "पे" },
+    { type: "Amazon Pay", label: "Amazon Pay", range: "Payin 100.00 - 100000.00", bonus: false, color: "#111827", abbr: "a" },
+    { type: "IndusPay", label: "IndusPay", range: "Payin 10.00 - 100000.00", bonus: false, color: "#991b1b", abbr: "IP" },
+    { type: "BharatPeBiz", label: "BharatPeBiz", range: "Payin 10.00 - 100000.00", bonus: false, color: "#0d9488", abbr: "B" },
+    { type: "Navi", label: "Navi", range: "Payin 50.00 - 5000.00", bonus: false, color: "#059669", abbr: "N" },
+    { type: "SuperMoney", label: "SuperMoney", range: "Payin 10.00 - 100000.00", bonus: false, color: "#4f46e5", abbr: "S" },
+    { type: "Paytm", label: "Paytm", range: "Payin 10.00 - 100000.00", bonus: false, color: "#0284c7", abbr: "P" },
+    { type: "Google Pay", label: "Google Pay", range: "Payin 50.00 - 50000.00", bonus: false, color: "#2563eb", abbr: "G" },
+    { type: "Bank Account", label: "Bank Account", range: "IMPS 100.00 - 100000.00", bonus: true, color: "#334155", abbr: "🏦" }
+  ],
+  business: [
+    { type: "Paytm Business", label: "Paytm Business", range: "Payin 10.00 - 100000.00", bonus: true, color: "#0369a1", abbr: "PB" },
+    { type: "GooglePay Business", label: "GooglePay Business", range: "Payin 50.00 - 5000.00", bonus: true, color: "#1d4ed8", abbr: "GB" }
+  ]
+};
+
 const TASKS = [
-  { id: "t_bank", title: "Bind Bank Account", reward: 51, reqType: "Bank Account" },
-  { id: "t_paytm", title: "Bind Paytm Wallet", reward: 51, reqType: "Paytm" },
-  { id: "t_phonepe", title: "Bind PhonePe UPI", reward: 25, reqType: "PhonePe" },
-  { id: "t_gpay", title: "Bind Google Pay UPI", reward: 25, reqType: "Google Pay" },
-  { id: "t_mobikwik", title: "Bind MobiKwik Wallet", reward: 25, reqType: "MobiKwik" },
-  { id: "t_freecharge", title: "Bind Freecharge", reward: 20, reqType: "Freecharge" },
-  { id: "t_navi", title: "Bind Navi UPI", reward: 20, reqType: "Navi UPI" },
-  { id: "t_amazon", title: "Bind Amazon Pay", reward: 20, reqType: "Amazon Pay" },
-  { id: "t_order1", title: "Complete 1st Approved Order", reward: 50, reqOrder: 1 }
+  { id: "t_vol2000", title: "New Member Tasks", desc: "Sign up karen aur trading shuru karen, jab aapka kul trading volume 2000 tak pahunch jaega, to aapko 30 rupaye ka bonus mil sakta hai.", reward: 30, reqVol: 2000 },
+  { id: "t_paytm_biz", title: "Bind Wallet Type Paytm Business Reward", desc: "You can get rewards by binding your Paytm Business wallet.", reward: 20, reqTypes: ["Paytm Business", "Paytm"] },
+  { id: "t_mobikwik", title: "Bind Wallet Type Mobikwik Reward", desc: "You can get rewards by binding your Mobikwik wallet.", reward: 10, reqTypes: ["MobiKwik"] },
+  { id: "t_gpay", title: "Bind Wallet Type Google Reward", desc: "You can get rewards by binding your Google Pay / Business wallet.", reward: 20, reqTypes: ["Google Pay", "GooglePay Business"] },
+  { id: "t_moneyview", title: "Bind Wallet Type MoneyView Reward", desc: "You can get rewards by binding your MoneyView wallet.", reward: 20, reqTypes: ["MoneyView"] },
+  { id: "t_phonepe", title: "Bind Wallet Type PhonePe Reward", desc: "You can get rewards by binding your PhonePe UPI wallet.", reward: 25, reqTypes: ["PhonePe"] },
+  { id: "t_freecharge", title: "Bind Wallet Type Freecharge Reward", desc: "You can get rewards by binding your Freecharge wallet.", reward: 20, reqTypes: ["Freecharge"] },
+  { id: "t_bank", title: "Bind Bank Account Reward", desc: "You can get rewards by binding your Bank Account.", reward: 51, reqTypes: ["Bank Account"] }
 ];
 
 const ADMIN_SHORT_ID = "642714", ADMIN_MOBILE = "7061815176";
@@ -822,6 +1066,15 @@ const nowT = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: 
 
 let prof = null, wlts = [], uList = [], subs = [], afBusy = false, blockTargetUid = "";
 let tg = localStorage.getItem("hk_tg_handle") || "https://t.me/+5GGnBIQecn1hZjg1";
+
+// Phase 3 UI state
+let curTaskTab = "newbie";
+let curToolCat = "personal";
+let pickedAddToolType = "MobiKwik";
+let curPerfRange = "day";
+let curLvlTab = "B";
+let teamB = [], teamC = [];
+let showDailyRules = false;
 
 function busy(b, on, txt) {
   if (!b) return;
@@ -869,7 +1122,7 @@ const Pay = createPaymentEngine({
   auth, db, fs, $, U, toast, esc, nowT, newest, busy, compImg, numId6,
   getProf: () => prof,
   getWallets: () => wlts,
-  openAddWallet: () => openAddW(),
+  openAddWallet: (presetType) => openAddW(presetType),
   onStateUpdate: () => render(),
   onAdminErr: (err) => aBox(err),
   reloadAdmin: () => loadAdmin()
@@ -912,7 +1165,7 @@ $("login-form").addEventListener("submit", async (e) => {
 });
 
 $("btn-logout").addEventListener("click", async () => {
-  stopSubs(); prof = null; await signOut(auth); U.authMode(false); U.authTab("login"); toast("Logged out.");
+  stopSubs(); prof = null; teamB = []; teamC = []; await signOut(auth); U.authMode(false); U.authTab("login"); toast("Logged out.");
 });
 
 async function kickBlocked(reason) {
@@ -950,6 +1203,28 @@ function listen(uid) {
   }, () => {}));
 }
 
+async function loadTeamData() {
+  if (!prof || !auth.currentUser) return;
+  const sid = /^\d{6}$/.test(String(prof.shortUid || "")) ? String(prof.shortUid) : numId6(prof.uid || auth.currentUser.uid);
+  try {
+    const bSnap = await getDocs(query(collection(db, "users"), where("referredBy", "==", sid)));
+    teamB = bSnap.docs.map((d) => ({ uid: d.id, ...d.data() })).sort(newest);
+    const bIds = teamB.map((u) => String(u.shortUid || "")).filter((x) => /^\d{6}$/.test(x)).slice(0, 10);
+    if (bIds.length) {
+      const cSnap = await getDocs(query(collection(db, "users"), where("referredBy", "in", bIds)));
+      teamC = cSnap.docs.map((d) => ({ uid: d.id, ...d.data() })).sort(newest);
+    } else {
+      teamC = [];
+    }
+  } catch (_) {
+    // Graceful fallback if Firestore rules restrict cross-user queries
+    teamB = Array.isArray(prof.teamB) ? prof.teamB : [];
+    teamC = Array.isArray(prof.teamC) ? prof.teamC : [];
+  }
+  drawTeam();
+  drawTeamLevel();
+}
+
 async function enterApp(u) {
   const s = await getDoc(doc(db, "users", u.uid));
   if (!s.exists()) { toast("Account data nahi mila. Dobara register karein.", "error"); U.authMode(false); return; }
@@ -963,6 +1238,7 @@ async function enterApp(u) {
     try { await updateDoc(doc(db, "users", u.uid), { shortUid: nid }); } catch (_) {}
   }
   U.authMode(true); listen(u.uid); render();
+  loadTeamData();
   U.nav(location.hash === "#admin" ? "admin" : "home");
 }
 
@@ -985,10 +1261,11 @@ function syncTG() {
   Pay.syncInputs();
 }
 
-// ---- Tasks ----
+// ---- Tasks Logic ----
 function isTaskDone(t) {
-  if (t.reqType) return wlts.some((w) => w.type === t.reqType);
-  if (t.reqOrder) return Pay.getStats().approvedOrderCount >= t.reqOrder;
+  const st = Pay.getStats();
+  if (t.reqVol) return st.depSum >= t.reqVol;
+  if (Array.isArray(t.reqTypes)) return wlts.some((w) => t.reqTypes.includes(w.type) || t.reqTypes.includes(w.label));
   return false;
 }
 function mergedTasks() {
@@ -1000,6 +1277,186 @@ function mergedTasks() {
   });
 }
 
+function drawTasksScreen() {
+  const box = $("tasks-tab-content");
+  if (!box) return;
+  const st = Pay.getStats();
+  const ts = mergedTasks();
+  const doneCnt = ts.filter((t) => t.claimed).length;
+  const hs = $("home-task-status");
+  if (hs) hs.textContent = doneCnt === ts.length ? "All Completed ✓" : "In progress";
+
+  if (curTaskTab === "newbie") {
+    box.innerHTML = ts.map((t) => {
+      const curVal = t.reqVol ? Math.min(t.reqVol, Math.round(st.depSum)) : (isTaskDone(t) ? 1 : 0);
+      const maxVal = t.reqVol || 1;
+      const pct = Math.min(100, Math.round((curVal / maxVal) * 100));
+      let btn = "";
+      if (t.claimed) btn = `<button type="button" class="btn bsm" style="background:#b7e4cc;color:#fff" disabled>Received</button>`;
+      else if (t.ready) btn = `<button type="button" class="btn bp bsm" data-claim-task="${esc(t.id)}">Claim ₹${t.reward}</button>`;
+      else btn = `<button type="button" class="btn bsm" style="background:#86d6ac;color:#fff" data-goto-task="${esc(t.id)}">${t.reqVol ? "Go Trade" : "Go to Bind"}</button>`;
+      return `<div class="tcard"><div class="row"><span class="xs tgr" style="font-weight:800">•NEWBIE</span><div class="flex" style="gap:6px"><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><span class="xs mu mono">${curVal} / ${maxVal}</span></div></div><b style="font-size:14.5px">${esc(t.title)}</b><p class="mu" style="line-height:1.45">${esc(t.desc)}</p><div class="row" style="margin-top:4px"><div class="flex" style="gap:6px"><span style="width:20px;height:20px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900">★</span><b style="font-size:15px">${t.reward}</b></div>${btn}</div></div>`;
+    }).join("");
+  } else if (curTaskTab === "growth") {
+    const invCnt = teamB.length;
+    box.innerHTML = `<div class="tcard"><div class="row"><span class="xs tgr" style="font-weight:800">•INVITE</span><span class="xs mu">${invCnt} Invited</span></div><p class="mu" style="line-height:1.5">Doston ko trade ke liye invite karen! Jab har invite kiye gaye user ka kul trading volume 10000 tak pahunch jata hai, to aap 200Rs ka bonus kama sakte hain.</p><div class="row" style="margin-top:6px"><div class="flex" style="gap:6px"><span style="width:20px;height:20px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900">★</span><b style="font-size:15px">${invCnt * 200}</b></div><button type="button" class="btn bp bsm" data-nav-go="team">Invite</button></div></div>`;
+  } else {
+    const now = new Date();
+    const yest = new Date(now.getTime() - 86400000);
+    const fDate = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const yPct = Math.min(100, Math.round((st.yestVol / 200000) * 100));
+    const tPct = Math.min(100, Math.round((st.todayVol / 200000) * 100));
+    const rulesHtml = showDailyRules ? `<div class="soft-box xs mu" style="line-height:1.5"><b>Daily Incentive Rules:</b><br/>• ₹10,000+ daily volume → ₹100 extra bonus<br/>• ₹50,000+ daily volume → ₹600 extra bonus<br/>• ₹2,00,000+ daily volume → ₹2,500 extra bonus<br/>Rewards reset at 00:00 IST daily.</div>` : "";
+    box.innerHTML = `
+      <div class="tcard">
+        <div class="row"><span class="xs tgr" style="font-weight:800">•YESTERDAY</span><div class="flex" style="gap:6px"><div class="prog-bar"><div class="prog-fill" style="width:${yPct}%"></div></div><span class="xs mu mono">${Math.round(st.yestVol)} / 200000</span></div></div>
+        <b style="font-size:14.5px">Daily Incentive Bonus ${fDate(yest)}</b>
+        <p class="mu" style="line-height:1.45">Rozana trading gatividhiyon mein hissa len. Aapki kul rozana trading rashi ke aadhar par, aap tay niyamon ke anusar agle din reward claim kar sakte hain.</p>
+        <div class="row" style="margin-top:4px"><div class="flex" style="gap:6px"><span style="width:20px;height:20px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900">★</span><b>0</b></div><button type="button" class="lbtn xs" data-toggle-rules="1">Check Task Rules ▾</button><span class="badge b-gr" style="background:#b7e4cc;color:#fff">Unfinished</span></div>
+        ${rulesHtml}
+      </div>
+      <div class="tcard">
+        <div class="row"><span class="xs tgr" style="font-weight:800">•TODAY</span><div class="flex" style="gap:6px"><div class="prog-bar"><div class="prog-fill" style="width:${tPct}%"></div></div><span class="xs mu mono">${Math.round(st.todayVol)} / 200000</span></div></div>
+        <b style="font-size:14.5px">Daily Incentive Bonus ${fDate(now)}</b>
+        <p class="mu" style="line-height:1.45">Rozana trading gatividhiyon mein hissa len. Aapki kul rozana trading rashi ke aadhar par, aap tay niyamon ke anusar agle din reward claim kar sakte hain.</p>
+        <div class="row" style="margin-top:4px"><div class="flex" style="gap:6px"><span style="width:20px;height:20px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900">★</span><b>0</b></div><button type="button" class="lbtn xs" data-toggle-rules="1">Check Task Rules ▾</button><span class="badge b-gr">In Progress</span></div>
+        ${rulesHtml}
+      </div>`;
+  }
+}
+
+document.querySelectorAll("[data-task-tab]").forEach((b) => {
+  b.addEventListener("click", () => {
+    curTaskTab = b.dataset.taskTab;
+    document.querySelectorAll("[data-task-tab]").forEach((x) => x.classList.toggle("on", x.dataset.taskTab === curTaskTab));
+    drawTasksScreen();
+  });
+});
+
+$("tasks-tab-content").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-toggle-rules]")) { showDailyRules = !showDailyRules; drawTasksScreen(); return; }
+  const go = e.target.closest("[data-goto-task]");
+  if (go) {
+    const t = TASKS.find((x) => x.id === go.dataset.gotoTask);
+    if (t?.reqVol) { U.nav("payment"); }
+    else { U.nav("add-tool"); }
+    return;
+  }
+  const btn = e.target.closest("[data-claim-task]");
+  if (!btn || !auth.currentUser) return;
+  const t = mergedTasks().find((x) => x.id === btn.dataset.claimTask);
+  if (!t || t.claimed || !t.ready) return toast("Ye task abhi complete nahi hua hai.", "error");
+  busy(btn, true, "...");
+  try {
+    const uR = doc(db, "users", auth.currentUser.uid);
+    await runTransaction(db, async (tx) => {
+      const us = await tx.get(uR); if (!us.exists()) throw new Error("User nahi mila.");
+      const u = us.data();
+      let ts = Array.isArray(u.tasks) && u.tasks.length ? u.tasks.map((x) => ({ ...x })) : TASKS.map((x) => ({ id: x.id, title: x.title, reward: x.reward, claimed: false }));
+      const idx = ts.findIndex((x) => x.id === t.id);
+      if (idx >= 0 && ts[idx].claimed) throw new Error("Pehle hi claim ho chuka hai!");
+      if (idx >= 0) ts[idx].claimed = true; else ts.push({ id: t.id, title: t.title, reward: t.reward, claimed: true });
+      const txs = Array.isArray(u.transactions) ? u.transactions.slice(0, 39) : [];
+      txs.unshift({ title: "Task Bonus: " + t.title, amount: t.reward, type: "credit", status: "Self Claimed", time: nowT() });
+      tx.update(uR, { balance: Number(u.balance || 0) + Number(t.reward), tasks: ts, transactions: txs, updatedAt: serverTimestamp() });
+    });
+    toast("🎉 +₹" + t.reward + " Bonus aapke balance mein add ho gaya!");
+  } catch (err) { toast(err.message || "Claim failed", "error"); busy(btn, false); }
+});
+
+// ---- Team & Performance Chart ----
+function isDayOffset(sec, offsetDays) {
+  if (!sec) return false;
+  const d = new Date(sec * 1000), t = new Date();
+  t.setDate(t.getDate() - offsetDays);
+  return d.getFullYear() === t.getFullYear() && d.getMonth() === t.getMonth() && d.getDate() === t.getDate();
+}
+
+function drawTeam() {
+  if (!prof) return;
+  const sid = /^\d{6}$/.test(String(prof.shortUid || "")) ? String(prof.shortUid) : numId6(prof.uid || auth.currentUser?.uid);
+  const link = location.origin + location.pathname + "?ref=" + sid;
+  const shareMsg = encodeURIComponent("Join HK Pay & earn 4% cashback on INR orders! Invite Code: " + sid + " " + link);
+  const shareUrl = encodeURIComponent(link);
+
+  const bDep = teamB.reduce((s, u) => s + Number(u.balance || 0), 0);
+  const cDep = teamC.reduce((s, u) => s + Number(u.balance || 0), 0);
+  const bComm = Number((bDep * 0.005).toFixed(2));
+  const cComm = Number((cDep * 0.002).toFixed(2));
+  const totalComm = Number((bComm + cComm).toFixed(2));
+
+  $("tm-total-comm").textContent = totalComm.toFixed(2);
+  $("tm-comm-yest").textContent = "0.00";
+  $("tm-comm-today").textContent = totalComm.toFixed(2);
+  $("tm-members-cnt").textContent = String(teamB.length + teamC.length);
+  $("tm-total-dep").textContent = (bDep + cDep).toFixed(2);
+
+  $("tm-ref-code").textContent = sid;
+  $("tm-b-today").textContent = String(teamB.filter((u) => isDayOffset(u.createdAt?.seconds, 0)).length);
+  $("tm-b-yest").textContent = String(teamB.filter((u) => isDayOffset(u.createdAt?.seconds, 1)).length);
+  $("tm-c-today").textContent = String(teamC.filter((u) => isDayOffset(u.createdAt?.seconds, 0)).length);
+  $("tm-c-yest").textContent = String(teamC.filter((u) => isDayOffset(u.createdAt?.seconds, 1)).length);
+
+  $("tm-b-summary").textContent = bComm.toFixed(2) + " / " + bDep.toFixed(2);
+  $("tm-c-summary").textContent = cComm.toFixed(2) + " / " + cDep.toFixed(2);
+
+  $("btn-share-tg").href = "https://t.me/share/url?url=" + shareUrl + "&text=" + shareMsg;
+  $("btn-share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + shareUrl;
+  $("btn-share-wa").href = "https://wa.me/?text=" + shareMsg;
+
+  drawPerfChart(totalComm);
+}
+
+function drawPerfChart(val) {
+  const el = $("tm-perf-svg");
+  if (!el) return;
+  const pts = curPerfRange === "day" ? [0, 0, val * 0.3, val * 0.6, val] :
+              curPerfRange === "week" ? [0, val * 0.2, val * 0.4, val * 0.55, val * 0.8, val] :
+              [0, val * 0.15, val * 0.35, val * 0.6, val * 0.75, val];
+  const mx = Math.max(4, ...pts);
+  const stepX = 280 / (pts.length - 1);
+  const coords = pts.map((v, i) => [32 + i * stepX, 108 - (v / mx) * 86]);
+  const poly = coords.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const grid = [4, 3, 2, 1, 0].map((g, i) => {
+    const y = 22 + i * 21.5;
+    const lbl = Math.round((mx / 4) * g);
+    return `<line x1="28" y1="${y}" x2="318" y2="${y}" stroke="#e5efe9" stroke-width="1"/><text x="4" y="${y + 4}" font-size="9" fill="#94a3b8">${lbl}</text>`;
+  }).join("");
+  const dots = coords.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#0ea860"/>`).join("");
+  el.innerHTML = `<svg viewBox="0 0 326 122" width="100%" height="122">${grid}<polyline fill="none" stroke="#0ea860" stroke-width="2.4" points="${poly}"/>${dots}</svg>`;
+}
+
+function drawTeamLevel() {
+  const el = $("team-level-list");
+  if (!el) return;
+  const ls = curLvlTab === "B" ? teamB : teamC;
+  el.innerHTML = ls.length ? ls.map((u) => {
+    const dt = u.createdAt?.seconds ? new Date(u.createdAt.seconds * 1000).toLocaleDateString("en-IN") : "";
+    return `<div class="card-sm row"><div><b style="font-size:13px">${esc(u.name || "HK User")}</b> <span class="xs mu">(ID: ${esc(u.shortUid || "—")})</span><div class="xs mu">Joined: ${esc(dt)}</div></div><b class="tgr">₹${Number(u.balance || 0).toFixed(2)}</b></div>`;
+  }).join("") : '<div class="card mu" style="text-align:center;padding:28px 14px">No more data</div>';
+}
+
+$("btn-tm-copy-code").addEventListener("click", () => U.cp($("tm-ref-code").textContent.trim(), "Invite code copied!"));
+$("btn-share-copy").addEventListener("click", () => {
+  const sid = $("tm-ref-code").textContent.trim();
+  U.cp(location.origin + location.pathname + "?ref=" + sid, "Invite link copied!");
+});
+document.querySelectorAll("[data-perf-range]").forEach((b) => {
+  b.addEventListener("click", () => {
+    curPerfRange = b.dataset.perfRange;
+    document.querySelectorAll("[data-perf-range]").forEach((x) => x.classList.toggle("on", x.dataset.perfRange === curPerfRange));
+    drawTeam();
+  });
+});
+document.querySelectorAll("[data-lvl-tab]").forEach((b) => {
+  b.addEventListener("click", () => {
+    curLvlTab = b.dataset.lvlTab;
+    document.querySelectorAll("[data-lvl-tab]").forEach((x) => x.classList.toggle("on", x.dataset.lvlTab === curLvlTab));
+    drawTeamLevel();
+  });
+});
+
+// ---- Main Render ----
 function render() {
   if (!prof) return;
   const bal = Number(prof.balance || 0);
@@ -1015,9 +1472,18 @@ function render() {
   $("home-balance").textContent = bal.toFixed(2);
   $("home-deposit").textContent = st.depSum.toFixed(0);
   $("home-withdraw").textContent = wdSum.toFixed(0);
-  $("home-tx-list").innerHTML = txs.length ? txs.slice(0, 5).map((t) => {
-    const cr = t.type === "credit";
-    return `<div class="soft-box row"><div><div style="font-size:12px;font-weight:700">${esc(t.title)}</div><div class="xs mu">${esc(t.time)} · ${esc(t.status)}</div></div><b class="${cr ? "tgr" : "ter"}" style="font-size:12.5px">${cr ? "+" : "-"}₹${Number(t.amount || 0).toFixed(2)}</b></div>`;
+  $("lb-my-name").textContent = prof.name || "You";
+  $("lb-my-amt").textContent = st.depSum.toFixed(0);
+
+  // Home recent transactions (matching video 01:04)
+  const homeRows = Pay.getHomeTxItems(txs);
+  $("home-tx-list").innerHTML = homeRows.length ? homeRows.map((t) => {
+    const ok = t.ok;
+    return `<div class="soft-box row" style="background:#fff;border:1px solid var(--bd)">
+      <div class="flex"><span style="width:36px;height:36px;border-radius:10px;background:${ok ? "#fee2e2" : "#f1f5f9"};color:#dc2626;display:grid;place-items:center;font-weight:900;font-size:15px">₹</span>
+      <div><div style="font-size:13px;font-weight:800">${esc(t.title)}</div><div class="xs mu">${esc(t.time)}</div></div></div>
+      <div style="text-align:right"><b style="font-size:13.5px">₹ ${Number(t.amount || 0).toFixed(2)}</b><div class="xs ${ok ? "tgr" : "ter"}" style="font-weight:700">${esc(t.status)}</div></div>
+    </div>`;
   }).join("") : '<div class="soft-box mu" style="text-align:center">No transactions yet.</div>';
 
   $("pay-balance").textContent = bal.toFixed(2);
@@ -1041,64 +1507,67 @@ function render() {
   $("my-comm").textContent = commSum.toFixed(0);
   $("my-uid").textContent = sid;
   $("profile-fb-uid").textContent = prof.uid || auth.currentUser?.uid || "—";
-  $("ref-link-input").value = location.origin + location.pathname + "?ref=" + sid;
 
-  drawTasks(); drawWlts(); Pay.drawOrders(); syncTG();
+  drawTasksScreen();
+  drawTeam();
+  drawTeamLevel();
+  drawWlts();
+  drawAddToolCatalog();
+  Pay.drawOrders();
+  Pay.drawBuyStatement();
+  Pay.drawSellStatement();
+  syncTG();
 }
 
-function drawTasks() {
-  const ts = mergedTasks(), doneCnt = ts.filter((t) => t.claimed).length;
-  $("task-prog-badge").textContent = doneCnt + " / " + ts.length + " Claimed";
-  $("home-task-status").textContent = doneCnt === ts.length ? "All Completed ✓" : "In progress";
-  $("home-tasks-list").innerHTML = ts.map((t) => {
-    let btnHtml = "";
-    if (t.claimed) btnHtml = '<span class="badge b-gr">Claimed ✓</span>';
-    else if (t.ready) btnHtml = `<button type="button" class="btn bp bsm" data-claim-task="${esc(t.id)}">Claim ₹${t.reward}</button>`;
-    else btnHtml = `<button type="button" class="btn bsec bsm" data-locked-task="${esc(t.id)}" style="color:#64748b">🔒 Complete First</button>`;
-    return `<div class="soft-box row"><div><div style="font-size:12.5px;font-weight:700">${esc(t.title)}</div><div class="tgd xs" style="font-weight:800">+₹${t.reward} INR Bonus</div></div>${btnHtml}</div>`;
+// ---- Tool & Add Tool Screens (Video 01:08 - 01:18) ----
+function drawAddToolCatalog() {
+  const el = $("add-tool-catalog");
+  if (!el) return;
+  const list = TOOL_CATALOG[curToolCat] || TOOL_CATALOG.personal;
+  if (!list.some((x) => x.type === pickedAddToolType)) pickedAddToolType = list[0].type;
+  el.innerHTML = list.map((it) => {
+    const sel = it.type === pickedAddToolType;
+    return `<div class="add-cat-item ${sel ? "sel" : ""}" data-cat-pick="${esc(it.type)}">
+      <div class="flex"><span class="cat-logo" style="background:${it.color}">${esc(it.abbr)}</span>
+      <div><div style="font-size:14px;font-weight:800">${esc(it.label)}${it.bonus ? '<span class="bonus-tag">Binding Bonus</span>' : ""}</div>
+      <div class="xs tgr" style="margin-top:2px;font-weight:600">${esc(it.range)}</div></div></div>
+      <span class="xs tgr" style="font-weight:700">Payout</span>
+    </div>`;
   }).join("");
 }
 
-$("home-tasks-list").addEventListener("click", async (e) => {
-  const lk = e.target.closest("[data-locked-task]");
-  if (lk) {
-    const t = TASKS.find((x) => x.id === lk.dataset.lockedTask);
-    if (t?.reqType) { toast("Pehle Wallet mein " + t.reqType + " add karein, tabhi Claim unlock hoga!", "error"); U.cm("tasks-modal"); U.nav("wallet"); }
-    else { toast("Pehle 1 Order complete karein, tabhi Claim unlock hoga!", "error"); U.cm("tasks-modal"); U.nav("payment"); }
-    return;
-  }
-  const btn = e.target.closest("[data-claim-task]"); if (!btn || !auth.currentUser) return;
-  const t = mergedTasks().find((x) => x.id === btn.dataset.claimTask);
-  if (!t || t.claimed || !t.ready) return toast("Ye task abhi complete nahi hua hai.", "error");
-  busy(btn, true, "...");
-  try {
-    const uR = doc(db, "users", auth.currentUser.uid);
-    await runTransaction(db, async (tx) => {
-      const us = await tx.get(uR); if (!us.exists()) throw new Error("User nahi mila.");
-      const u = us.data();
-      let ts = Array.isArray(u.tasks) && u.tasks.length ? u.tasks.map((x) => ({ ...x })) : TASKS.map((x) => ({ id: x.id, title: x.title, reward: x.reward, claimed: false }));
-      const idx = ts.findIndex((x) => x.id === t.id);
-      if (idx >= 0 && ts[idx].claimed) throw new Error("Pehle hi claim ho chuka hai!");
-      if (idx >= 0) ts[idx].claimed = true; else ts.push({ id: t.id, title: t.title, reward: t.reward, claimed: true });
-      const txs = Array.isArray(u.transactions) ? u.transactions.slice(0, 39) : [];
-      txs.unshift({ title: "Task Bonus: " + t.title, amount: t.reward, type: "credit", status: "Self Claimed", time: nowT() });
-      tx.update(uR, { balance: Number(u.balance || 0) + Number(t.reward), tasks: ts, transactions: txs, updatedAt: serverTimestamp() });
-    });
-    toast("🎉 +₹" + t.reward + " Bonus aapke balance mein add ho gaya!");
-  } catch (err) { toast(err.message || "Claim failed", "error"); busy(btn, false); }
+document.querySelectorAll("[data-tool-cat]").forEach((b) => {
+  b.addEventListener("click", () => {
+    curToolCat = b.dataset.toolCat;
+    document.querySelectorAll("[data-tool-cat]").forEach((x) => x.classList.toggle("on", x.dataset.toolCat === curToolCat));
+    drawAddToolCatalog();
+  });
 });
 
-// ---- User Wallets ----
+$("add-tool-catalog").addEventListener("click", (e) => {
+  const it = e.target.closest("[data-cat-pick]");
+  if (!it) return;
+  pickedAddToolType = it.dataset.catPick;
+  drawAddToolCatalog();
+});
+
+$("btn-add-tool-sure").addEventListener("click", () => openAddW(pickedAddToolType));
+
 function togWF() {
   const t = $("w-type").value, bk = t === "Bank Account", cs = t === "Custom Wallet";
   $("w-custom-wrap").classList.toggle("hidden", !cs); $("w-upi-wrap").classList.toggle("hidden", bk); $("w-bank-wrap").classList.toggle("hidden", !bk);
   $("w-identifier").required = !bk; $("w-custom-name").required = cs; $("w-bank-name").required = bk; $("w-bank-acc").required = bk; $("w-bank-ifsc").required = bk;
 }
 $("w-type").addEventListener("change", togWF);
-function openAddW() {
-  $("w-type").value = "Paytm"; $("w-custom-name").value = ""; $("w-holder").value = prof?.name || ""; $("w-identifier").value = "";
-  $("w-bank-name").value = ""; $("w-bank-acc").value = ""; $("w-bank-ifsc").value = ""; $("w-pin").value = ""; togWF(); U.om("add-wallet-modal");
+function openAddW(presetType) {
+  const sel = $("w-type");
+  if (presetType && Array.from(sel.options).some((o) => o.value === presetType)) sel.value = presetType;
+  else sel.value = "MobiKwik";
+  $("w-custom-name").value = ""; $("w-holder").value = prof?.name || ""; $("w-identifier").value = "";
+  $("w-bank-name").value = ""; $("w-bank-acc").value = ""; $("w-bank-ifsc").value = ""; $("w-pin").value = "";
+  togWF(); U.om("add-wallet-modal");
 }
+
 $("form-add-wallet").addEventListener("submit", async (e) => {
   e.preventDefault(); if (!auth.currentUser || !prof) return;
   if ($("w-pin").value.trim() !== (prof.appPin || "123456")) return toast("Galat 6-digit PIN (Default: 123456)", "error");
@@ -1108,24 +1577,49 @@ $("form-add-wallet").addEventListener("submit", async (e) => {
   else { if (type === "Custom Wallet" && $("w-custom-name").value.trim()) label = $("w-custom-name").value.trim(); val = $("w-identifier").value.trim(); }
   const b = $("btn-save-wallet"); busy(b, true, "Saving...");
   try {
-    await addDoc(collection(db, "wallets"), { ownerUid: auth.currentUser.uid, userName: prof.name || "HK User", mobile: prof.mobile || "", type, label, holder, bankName, upiOrAccount: val, ifsc, status: "verified", isPrimary: !wlts.length, createdAt: serverTimestamp() });
-    U.cm("add-wallet-modal"); toast(label + " add ho gaya! Ab Task Bonus claim kar sakte hain.");
+    await addDoc(collection(db, "wallets"), { ownerUid: auth.currentUser.uid, userName: prof.name || "HK User", mobile: prof.mobile || "", type, label, holder, bankName, upiOrAccount: val, ifsc, status: "verified", enabled: true, isPrimary: !wlts.length, createdAt: serverTimestamp() });
+    U.cm("add-wallet-modal"); toast(label + " bind ho gaya! Task Rewards mein bonus claim kar sakte hain.");
+    U.nav("wallet");
   } catch (err) { toast(err.message || "Save failed", "error"); } finally { busy(b, false); }
 });
+
 function drawWlts() {
   $("wallets-list").innerHTML = wlts.length ? wlts.map((w) => {
     const idTxt = w.type === "Bank Account" && String(w.upiOrAccount).length > 4 ? "A/C ••••" + String(w.upiOrAccount).slice(-4) : (w.upiOrAccount || "");
-    return `<div class="card row"><div><div class="flex" style="gap:6px"><b style="font-size:14px">${esc(w.label || w.type)}</b>${w.isPrimary ? '<span class="badge b-gr">Primary</span>' : ""}</div><div class="mono" style="font-size:12.5px;font-weight:700;margin-top:3px;color:var(--gr)">${esc(idTxt)}</div><div class="xs mu">${esc(w.holder || "")} ${w.ifsc ? "· " + esc(w.ifsc) : ""}</div></div><button type="button" class="btn br bsm" data-dw="${esc(w.id)}">Delete</button></div>`;
-  }).join("") : '<div class="card" style="text-align:center"><b style="font-size:14px">Abhi koi UPI / Bank add nahi hai</b><p class="mu" style="margin-top:4px">Upar "+ Add UPI / Bank" dabakar apna wallet add karein.</p></div>';
+    const isOn = w.enabled !== false;
+    return `<div class="wtool-card ${isOn ? "" : "dis"}">
+      <div class="row" style="align-items:flex-start">
+        <div>
+          <div style="font-size:18px;font-weight:900">${esc(w.label || w.type)}</div>
+          <div class="mono" style="font-size:13px;opacity:.95;margin-top:3px">${esc(idTxt)}</div>
+          <div class="xs" style="opacity:.85;margin-top:2px">${esc(w.holder || "")}${w.ifsc ? " · " + esc(w.ifsc) : ""}</div>
+        </div>
+        <div class="flex" style="gap:6px">
+          <button type="button" class="wtool-st ${isOn ? "" : "off"}" data-tw="${esc(w.id)}" data-nx="${isOn ? "0" : "1"}">${isOn ? "Enabled" : "Disabled"}</button>
+          <button type="button" style="background:rgba(255,255,255,.22);border:0;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:800" data-dw="${esc(w.id)}" title="Delete">✕</button>
+        </div>
+      </div>
+      <div class="xs" style="margin-top:18px;opacity:.92;font-weight:600">LimitedRange: 10.00-100000.00</div>
+    </div>`;
+  }).join("") : '<div class="card" style="text-align:center"><b style="font-size:14px">Abhi koi Payment Tool bind nahi hai</b><p class="mu" style="margin-top:4px">Neeche "+ Add" dabakar apna UPI / Bank bind karein.</p></div>';
 }
+
 $("wallets-list").addEventListener("click", async (e) => {
-  const d = e.target.closest("[data-dw]"); if (!d) return;
-  try { await deleteDoc(doc(db, "wallets", d.dataset.dw)); toast("Wallet deleted"); } catch (err) { toast(err.message || "Delete failed", "error"); }
+  const tw = e.target.closest("[data-tw]");
+  if (tw) {
+    try { await updateDoc(doc(db, "wallets", tw.dataset.tw), { enabled: tw.dataset.nx === "1" }); toast(tw.dataset.nx === "1" ? "Tool Enabled" : "Tool Disabled"); }
+    catch (err) { toast(err.message || "Update failed", "error"); }
+    return;
+  }
+  const d = e.target.closest("[data-dw]");
+  if (d) {
+    try { await deleteDoc(doc(db, "wallets", d.dataset.dw)); toast("Tool deleted"); }
+    catch (err) { toast(err.message || "Delete failed", "error"); }
+  }
 });
 
 // ---- Utilities & PIN ----
 $("btn-home-copy-id").addEventListener("click", () => U.cp($("home-uid").textContent.trim(), "ID copied!"));
-$("btn-copy-ref").addEventListener("click", () => U.cp($("ref-link-input").value, "Invite link copied!"));
 $("btn-copy-fb-uid").addEventListener("click", () => U.cp($("profile-fb-uid").textContent.trim(), "UID copied!"));
 $("btn-copy-tg").addEventListener("click", () => { const m = tgMeta(tg); U.cp(m.copy, "Copied!"); });
 $("form-pin").addEventListener("submit", async (e) => {
@@ -1137,7 +1631,7 @@ $("form-pin").addEventListener("submit", async (e) => {
   catch (_) { toast("PIN update failed", "error"); }
 });
 
-// ---- Admin Panel (Users, Wallets, Telegram, Block) ----
+// ---- Admin Panel ----
 async function loadAdmin() {
   const uid = auth.currentUser?.uid || ""; $("admin-uid-box").textContent = uid || "Login first"; aBox(null); if (!uid) return;
   try {
@@ -1221,7 +1715,19 @@ $("form-block-user").addEventListener("submit", async (e) => {
   } catch (err) { aBox(err); } finally { busy(b, false); }
 });
 
-window.HKFB = { isLoggedIn: () => Boolean(auth.currentUser && prof), onOpenAdmin: loadAdmin, openAddWallet: openAddW };
+window.HKFB = {
+  isLoggedIn: () => Boolean(auth.currentUser && prof),
+  openAddWallet: openAddW,
+  onNav: (s) => {
+    if (s === "admin") loadAdmin();
+    else if (s === "team" || s === "team-level") loadTeamData();
+    else if (s === "buy-orders") Pay.drawBuyStatement();
+    else if (s === "sell-orders") Pay.drawSellStatement();
+    else if (s === "tasks") drawTasksScreen();
+    else if (s === "add-tool") drawAddToolCatalog();
+  }
+};
+
 onAuthStateChanged(auth, async (u) => {
   if (afBusy) return;
   if (u) await enterApp(u);
