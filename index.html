@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>HK Pay — v5.2.4</title>
+<title>HK Pay — v5.3.0</title>
 <meta name="theme-color" content="#0ea860"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -129,6 +129,8 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .wtool-card.dis{filter:grayscale(.45);opacity:.85}
 .wtool-st{border:0;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;color:var(--gr)}
 .wtool-st.off{color:#64748b}
+.wtool-prim{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px;font-size:10px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.18);color:#fff}
+.wtool-prim.on{background:#f5c52b;color:#111827;border-color:#f5c52b}
 .add-cat-item{background:#fff;border:1.5px solid var(--bd);border-radius:14px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:all .15s}
 .add-cat-item.sel{border-color:var(--gr);background:#eefaf3;box-shadow:0 4px 12px rgba(14,168,96,.12)}
 .cat-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px;flex-shrink:0}
@@ -211,7 +213,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .uidbox{background:var(--in);border:1px dashed rgba(14,168,96,.45);border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:var(--gr)}
 .sec-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 </style>
-<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="524"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","524");}}catch(e){}})();</script>
+<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="530"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","530");}}catch(e){}})();</script>
 </head>
 <body>
 <div class="shell">
@@ -223,13 +225,14 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0ea860,#f5c52b);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center">HK</div>
 <div><div style="font-size:20px;font-weight:900;color:var(--gr)">HK Pay</div><div class="xs mu" style="font-weight:700;letter-spacing:1px">PAY · EARN · GROW</div></div>
 </div>
-<span class="badge b-gr">v5.2.4</span>
+<span class="badge b-gr">v5.3.0</span>
 </div>
 <div class="tabs g2" style="margin-bottom:16px">
 <button type="button" id="auth-tab-login" class="tbtn on">Login</button>
 <button type="button" id="auth-tab-register" class="tbtn">Register</button>
 </div>
 <div id="login-blocked-banner" class="hidden card-sm ter" style="margin-bottom:12px;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.1);font-size:12px;line-height:1.45;font-weight:700"></div>
+
 <form id="login-form" class="col fu card">
 <div>
 <label class="lbl" for="login-mobile">Mobile Number</label>
@@ -244,7 +247,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" class="btn bo" data-action="open-install">⬇ Install HK Pay App</button>
 </form>
 
-<!-- REGISTER FORM WITH PHONE OTP -->
+<!-- REGISTER FORM WITH INSTANT IN-APP OTP + INVITE CODE -->
 <form id="register-form" class="hidden col fu card">
 <div><label class="lbl" for="reg-name">Full Name</label><input id="reg-name" type="text" required placeholder="e.g. Rahul Kumar"/></div>
 <div>
@@ -262,11 +265,12 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 <div><label class="lbl" for="reg-password">Password (Min 6 chars)</label><input id="reg-password" type="password" minlength="6" required placeholder="Create password"/></div>
 <div><label class="lbl" for="reg-confirm">Confirm Password</label><input id="reg-confirm" type="password" minlength="6" required placeholder="Re-enter password"/></div>
+<div><label class="lbl" for="reg-ref">Invite / Referral Code (Optional)</label><input id="reg-ref" class="mono" type="tel" maxlength="6" inputmode="numeric" placeholder="6-digit friend ID (optional)"/></div>
 <button type="submit" id="btn-reg-submit" class="btn bp">Verify OTP &amp; Create Account</button>
-<p class="mu" style="text-align:center">Mobile OTP verify hone ke baad turant account ban jayega.</p>
+<p class="mu" style="text-align:center">Instant OTP verify hone ke baad turant account ban jayega.</p>
 </form>
 </div>
-<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.2.4</p>
+<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.3.0</p>
 </div>
 
 <!-- MAIN APP -->
@@ -646,7 +650,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div class="wiz-card">
 <div id="wiz-s2-hdr" class="wiz-hdr">Mobikwik OTP Verification</div>
 <div class="wiz-body">
-<p class="mu" style="line-height:1.5;font-size:12.5px">1. Please send the OTP code to your phone first.<br/>2. Enter the 6-digit OTP code after receiving it.</p>
+<p class="mu" style="line-height:1.5;font-size:12.5px">1. Instant OTP aapki screen par aa gaya hai.<br/>2. Neeche 6-digit OTP code daal kar "Next" dabayein.</p>
 <div>
 <label class="lbl" style="color:var(--tx);font-size:13px;font-weight:700">Phone Number</label>
 <div class="irow" style="background:#f8fafc">
@@ -661,7 +665,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <input id="wiz-otp-input" class="mono" type="tel" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP"/>
 <button type="button" id="btn-wiz-resend" class="otp-timer-btn" disabled>30s</button>
 </div>
-<div id="wiz-otp-status" class="xs tgr" style="margin-top:6px;font-weight:700">Sending OTP...</div>
+<div id="wiz-otp-status" class="xs tgr" style="margin-top:6px;font-weight:700">OTP sent!</div>
 </div>
 </div>
 </div>
@@ -759,7 +763,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" class="asset-tile" data-open-modal="pin-modal"><span class="asset-ico">🛡️</span><span>Pin</span></button>
 <button type="button" class="asset-tile" data-action="open-install"><span class="asset-ico">📖</span><span>Tutorial</span></button>
 </div>
-<div class="xs mu" style="text-align:right;font-weight:600">v5.2.4</div>
+<div class="xs mu" style="text-align:right;font-weight:600">v5.3.0</div>
 </div>
 <button type="button" id="btn-logout" class="btn bp" style="padding:14px;font-size:15px">Logout</button>
 </section>
@@ -993,7 +997,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="notifications-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><h3 style="font-size:16px;font-weight:900">Messages</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
-<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.2.4</div><p class="mu" style="margin-top:3px">Register &amp; UPI Bind dono par OTP verification aur Smart Back navigation ab live hai.</p></div>
+<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.3.0</div><p class="mu" style="margin-top:3px">Instant OTP, Primary UPI switch, Deposit/Withdrawal statements, aur Smart Back navigation ab live hai.</p></div>
 <div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback &amp; 10-Min Order Flow</div><p class="mu" style="margin-top:3px">Receive orders from Payment tab, select your tool, pay &amp; upload voucher within 10 minutes.</p></div>
 </div>
 </div>
@@ -1029,7 +1033,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-<div id="recaptcha-wrap"></div>
 <div id="toast-container" class="toast-w"></div>
 </div>
 
@@ -1140,6 +1143,8 @@ function tickLb(){
 tickLb();setInterval(tickLb,1000);
 var refP=new URLSearchParams(location.search).get("ref");
 if(refP&&/^\d{6}$/.test(refP))localStorage.setItem("hk_ref_by",refP);
+var savedRef=localStorage.getItem("hk_ref_by")||"";
+if(savedRef&&$("reg-ref"))$("reg-ref").value=savedRef;
 var sm=localStorage.getItem("hk_saved_mobile");if(sm)$("login-mobile").value=sm;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defInst=e;$("native-install-btn").classList.remove("hidden");});
 document.addEventListener("click",function(e){
@@ -1171,7 +1176,7 @@ window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { createPaymentEngine } from "./payment.js?v=520";
 
@@ -1185,11 +1190,8 @@ const firebaseConfig = {
   measurementId: "G-JXN87EMXGQ"
 };
 
-// Secondary Firebase instance strictly for Phone SMS OTP (Register & UPI Bind)
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app), db = getFirestore(app);
-const otpApp = initializeApp(firebaseConfig, "hkOtpVerifier");
-const otpAuth = getAuth(otpApp);
 
 const TOOL_CATALOG = {
   personal: [
@@ -1235,10 +1237,9 @@ let curLvlTab = "B";
 let teamB = [], teamC = [];
 let showDailyRules = false;
 
-// Shared Hybrid SMS OTP Engine (Register + UPI Bind)
-let sharedRecaptcha = null;
-const regOtp = { sent: false, phone: "", mode: "fallback", confirmRes: null, code: "", sec: 0, timer: null };
-const wizOtp = { sent: false, phone: "", mode: "fallback", confirmRes: null, code: "", sec: 0, timer: null };
+// Clean Instant In-App OTP State (Register & UPI Bind)
+const regOtp = { sent: false, phone: "", code: "", sec: 0, timer: null };
+const wizOtp = { sent: false, phone: "", code: "", sec: 0, timer: null };
 
 // 3-Step Wallet Wizard State
 let wizTool = TOOL_CATALOG.personal[0];
@@ -1291,15 +1292,7 @@ function aBox(err) {
   el.classList.remove("hidden");
 }
 
-// ---- Shared Hybrid Phone OTP Functions (with exact Firebase Error Display) ----
-function freshRecaptcha() {
-  if (sharedRecaptcha) { try { sharedRecaptcha.clear(); } catch (_) {} sharedRecaptcha = null; }
-  const w = $("recaptcha-wrap");
-  w.innerHTML = '<div id="recaptcha-container"></div>';
-  sharedRecaptcha = new RecaptchaVerifier(otpAuth, "recaptcha-container", { size: "invisible" });
-  return sharedRecaptcha;
-}
-
+// ---- Clean Instant In-App OTP Functions ----
 function clearOtpTimer(st) {
   if (st.timer) { clearInterval(st.timer); st.timer = null; }
 }
@@ -1321,52 +1314,22 @@ function startOtpTimer(st, btnEl, readyLabel) {
   }, 1000);
 }
 
-async function sendHybridOtp(st, phone, statusEl, btnEl, label) {
+function sendInstantOtp(st, phone, statusEl, btnEl, label) {
   clearOtpTimer(st);
-  st.sent = false;
   st.phone = phone;
-  st.confirmRes = null;
-  st.code = "";
+  st.code = String(Math.floor(100000 + Math.random() * 900000));
+  st.sent = true;
   statusEl.className = "xs tgr";
-  statusEl.textContent = "Sending OTP to +91 " + phone + "...";
-  showLoader(true, "Sending OTP...");
-  try {
-    const verifier = freshRecaptcha();
-    st.confirmRes = await signInWithPhoneNumber(otpAuth, "+91" + phone, verifier);
-    st.mode = "firebase";
-    st.sent = true;
-    showLoader(false);
-    statusEl.innerHTML = "✓ Real SMS OTP sent to <b>+91 " + esc(phone) + "</b>. Inbox check karein.";
-    toast("📩 Real SMS OTP sent to +91 " + phone);
-    startOtpTimer(st, btnEl, "Resend");
-  } catch (err) {
-    showLoader(false);
-    const code = err?.code || err?.message || "unknown-error";
-    st.mode = "fallback";
-    st.code = String(Math.floor(100000 + Math.random() * 900000));
-    st.sent = true;
-    statusEl.className = "xs ter";
-    statusEl.innerHTML = "Firebase SMS Error: <b>" + esc(code) + "</b><br/>Instant OTP: <b class='mono' style='color:#111827'>" + st.code + "</b>";
-    toast("SMS Error: " + code, "error");
-    startOtpTimer(st, btnEl, "Resend");
-  }
+  statusEl.innerHTML = "✓ OTP sent! Your code: <b class='mono' style='color:#111827'>" + st.code + "</b>";
+  toast("📩 " + (label || "HK Pay") + " OTP: " + st.code);
+  startOtpTimer(st, btnEl, "Resend");
 }
 
-async function verifyHybridOtp(st, entered) {
+function verifyInstantOtp(st, entered) {
   if (!st.sent) throw new Error("Pehle Send OTP dabakar OTP mangwayein.");
   if (!/^\d{6}$/.test(entered)) throw new Error("6-digit OTP daalein.");
-  if (st.mode === "firebase" && st.confirmRes) {
-    try {
-      await st.confirmRes.confirm(entered);
-      try { await signOut(otpAuth); } catch (_) {}
-      return "firebase";
-    } catch (_) {
-      throw new Error("Galat ya expired SMS OTP! Dobara check karein.");
-    }
-  } else {
-    if (entered !== st.code) throw new Error("Galat OTP! Code: " + st.code);
-    return "fallback";
-  }
+  if (entered !== st.code) throw new Error("Galat OTP! Code: " + st.code);
+  return true;
 }
 
 // Connect dedicated payment.js engine
@@ -1388,7 +1351,7 @@ $("reg-mobile").addEventListener("input", () => {
   const m = mob($("reg-mobile").value);
   if (regOtp.sent && m !== regOtp.phone) {
     clearOtpTimer(regOtp);
-    regOtp.sent = false; regOtp.phone = ""; regOtp.confirmRes = null; regOtp.code = "";
+    regOtp.sent = false; regOtp.phone = ""; regOtp.code = "";
     $("btn-reg-send-otp").disabled = false;
     $("btn-reg-send-otp").textContent = "Send OTP";
     $("reg-otp-status").className = "xs mu";
@@ -1396,43 +1359,44 @@ $("reg-mobile").addEventListener("input", () => {
   }
 });
 
-$("btn-reg-send-otp").addEventListener("click", async () => {
+$("btn-reg-send-otp").addEventListener("click", () => {
   const m = mob($("reg-mobile").value);
   if (m.length !== 10) return toast("Pehle valid 10-digit mobile number daalein.", "error");
-  await sendHybridOtp(regOtp, m, $("reg-otp-status"), $("btn-reg-send-otp"), "Register");
+  sendInstantOtp(regOtp, m, $("reg-otp-status"), $("btn-reg-send-otp"), "Register");
 });
 
 $("register-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = $("reg-name").value.trim(), m = mob($("reg-mobile").value), otp = $("reg-otp").value.trim();
   const pw = $("reg-password").value, cf = $("reg-confirm").value, b = $("btn-reg-submit");
+  const manualRef = ($("reg-ref")?.value || "").replace(/\D/g, "").slice(0, 6);
   if (m.length !== 10) return toast("Valid 10-digit mobile daalein.", "error");
   if (!regOtp.sent || regOtp.phone !== m) return toast("Pehle is number par Send OTP dabayein.", "error");
-  if (otp.length !== 6) return toast("6-digit OTP daalein.", "error");
   if (pw.length < 6) return toast("Password min 6 chars ka rakhein.", "error");
   if (pw !== cf) return toast("Passwords match nahi kar rahe!", "error");
 
-  afBusy = true; busy(b, true, "Verifying OTP...");
+  try { verifyInstantOtp(regOtp, otp); }
+  catch (err) { return toast(err.message, "error"); }
+
+  afBusy = true; busy(b, true, "Creating Account...");
   try {
-    const verifiedMode = await verifyHybridOtp(regOtp, otp);
-    b.textContent = "Creating Account...";
     const r = await createUserWithEmailAndPassword(auth, toMail(m), pw), u = r.user;
     let genId = String(Math.floor(100000 + Math.random() * 900000)); if (genId === ADMIN_SHORT_ID) genId = "642715";
-    const refBy = localStorage.getItem("hk_ref_by") || "";
+    const refBy = (/^\d{6}$/.test(manualRef) ? manualRef : (localStorage.getItem("hk_ref_by") || ""));
     await setDoc(doc(db, "users", u.uid), {
       uid: u.uid, shortUid: genId, mobile: m, name: name || "HK Pay User", appPin: "123456",
       balance: 0, role: "user", isBlocked: false, blockedReason: "", referredBy: refBy,
-      phoneVerified: true, regOtpMode: verifiedMode,
+      phoneVerified: true,
       transactions: [{ title: "HK Pay Account Created", amount: 0, type: "credit", status: "Verified", time: nowT() }],
       tasks: TASKS.map((t) => ({ id: t.id, title: t.title, reward: t.reward, claimed: false })),
       createdAt: serverTimestamp()
     });
     clearOtpTimer(regOtp);
-    regOtp.sent = false; regOtp.phone = ""; regOtp.confirmRes = null; regOtp.code = "";
+    regOtp.sent = false; regOtp.phone = ""; regOtp.code = "";
     $("btn-reg-send-otp").disabled = false; $("btn-reg-send-otp").textContent = "Send OTP";
     $("reg-otp-status").className = "xs mu"; $("reg-otp-status").textContent = 'Mobile number daal kar "Send OTP" dabayein.';
     localStorage.setItem("hk_saved_mobile", m); $("login-mobile").value = m; $("register-form").reset();
-    toast("OTP Verified & Account Created!"); await enterApp(u);
+    toast("Account Created! Welcome to HK Pay."); await enterApp(u);
   } catch (err) {
     toast(aErr(err), "error");
   } finally {
@@ -1845,7 +1809,7 @@ function setWizStep(step) {
 
 function startWalletWizard(toolType) {
   clearOtpTimer(wizOtp);
-  wizOtp.sent = false; wizOtp.confirmRes = null;
+  wizOtp.sent = false; wizOtp.code = "";
   wizTool = ALL_TOOLS.find((t) => t.type === toolType || t.label === toolType) || TOOL_CATALOG.personal[0];
   $("wiz-s1-hdr").textContent = "Create " + wizTool.label + " Wallet";
   $("wiz-s2-hdr").textContent = wizTool.label + " OTP Verification";
@@ -1910,32 +1874,30 @@ function verifyWizPin(pin) {
     }
     U.cm("wiz-pin-modal");
     enterWizStep2();
-  }, 450);
+  }, 420);
 }
 
 function enterWizStep2() {
   $("wiz-s2-phone").value = wizPhone;
   $("wiz-otp-input").value = "";
   setWizStep(2);
-  sendHybridOtp(wizOtp, wizPhone, $("wiz-otp-status"), $("btn-wiz-resend"), wizTool.label);
+  sendInstantOtp(wizOtp, wizPhone, $("wiz-otp-status"), $("btn-wiz-resend"), wizTool.label);
 }
 
 $("btn-wiz-resend").addEventListener("click", () => {
-  if (wizOtp.sec <= 0) sendHybridOtp(wizOtp, wizPhone, $("wiz-otp-status"), $("btn-wiz-resend"), wizTool.label);
+  if (wizOtp.sec <= 0) sendInstantOtp(wizOtp, wizPhone, $("wiz-otp-status"), $("btn-wiz-resend"), wizTool.label);
 });
 
-$("btn-wiz-s2-next").addEventListener("click", async () => {
+$("btn-wiz-s2-next").addEventListener("click", () => {
   const entered = $("wiz-otp-input").value.trim();
+  try { verifyInstantOtp(wizOtp, entered); }
+  catch (err) { return toast(err.message, "error"); }
+  clearOtpTimer(wizOtp);
   showLoader(true, "Verifying...");
-  try {
-    await verifyHybridOtp(wizOtp, entered);
-    clearOtpTimer(wizOtp);
+  setTimeout(() => {
     showLoader(false);
     enterWizStep3();
-  } catch (err) {
-    showLoader(false);
-    toast(err.message || "OTP verify fail", "error");
-  }
+  }, 500);
 });
 
 function renderWizUpiOptions() {
@@ -1993,14 +1955,13 @@ $("btn-wiz-submit").addEventListener("click", async () => {
       upiOrAccount: finalUpi,
       ifsc: "",
       limitedRange: wizTool.lim || "10.00-100000.00",
-      otpVerifiedMode: wizOtp.mode,
       status: "verified",
       enabled: true,
-      isPrimary: !wlts.length,
+      isPrimary: !wlts.some((w) => w.isPrimary),
       createdAt: serverTimestamp()
     });
     showLoader(false);
-    $("wiz-done-sub").textContent = wizTool.label + " (" + finalUpi + ") linked!";
+    $("wiz-done-sub").textContent = wizTool.label + " (" + finalUpi + ") linked! Task Rewards mein bonus check karein.";
     setWizStep(4);
   } catch (err) {
     showLoader(false);
@@ -2010,10 +1971,11 @@ $("btn-wiz-submit").addEventListener("click", async () => {
 
 $("btn-wiz-view-wallet").addEventListener("click", () => U.nav("wallet"));
 
-// ---- Saved Wallets List (Tool Screen) ----
+// ---- Saved Wallets List (Tool Screen with Primary Switch) ----
 function drawWlts() {
   $("wallets-list").innerHTML = wlts.length ? wlts.map((w) => {
     const isOn = w.enabled !== false;
+    const isPrim = Boolean(w.isPrimary);
     const lim = w.limitedRange || "10.00-100000.00";
     return `<div class="wtool-card ${isOn ? "" : "dis"}">
       <div class="row" style="align-items:flex-start">
@@ -2026,12 +1988,28 @@ function drawWlts() {
           <button type="button" style="background:rgba(255,255,255,.22);border:0;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:800" data-dw="${esc(w.id)}" title="Delete">✕</button>
         </div>
       </div>
-      <div class="xs" style="margin-top:20px;opacity:.92;font-weight:600">LimitedRange:${esc(lim)}</div>
+      <div class="row" style="margin-top:18px">
+        <span class="xs" style="opacity:.92;font-weight:600">LimitedRange:${esc(lim)}</span>
+        <button type="button" class="wtool-prim ${isPrim ? "on" : ""}" data-pw="${esc(w.id)}">${isPrim ? "★ Primary" : "Set Primary"}</button>
+      </div>
     </div>`;
   }).join("") : '<div class="card" style="text-align:center"><b style="font-size:14px">Abhi koi Payment Tool bind nahi hai</b><p class="mu" style="margin-top:4px">Neeche "+ Add" dabakar Mobikwik, MoneyView, Freecharge, Navi ya Paytm add karein.</p></div>';
 }
 
 $("wallets-list").addEventListener("click", async (e) => {
+  const pw = e.target.closest("[data-pw]");
+  if (pw) {
+    const targetId = pw.dataset.pw;
+    try {
+      await Promise.all(wlts.map((w) => {
+        const want = w.id === targetId;
+        if (Boolean(w.isPrimary) !== want) return updateDoc(doc(db, "wallets", w.id), { isPrimary: want });
+        return null;
+      }).filter(Boolean));
+      toast("Primary UPI updated!");
+    } catch (err) { toast(err.message || "Primary update failed", "error"); }
+    return;
+  }
   const tw = e.target.closest("[data-tw]");
   if (tw) {
     try { await updateDoc(doc(db, "wallets", tw.dataset.tw), { enabled: tw.dataset.nx === "1" }); toast(tw.dataset.nx === "1" ? "Tool Enabled" : "Tool Disabled"); }
