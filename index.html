@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>HK Pay — v5.0.3</title>
+<title>HK Pay — v5.1.0</title>
 <meta name="theme-color" content="#0ea860"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -61,11 +61,19 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700}
 .b-gr{background:rgba(14,168,96,.13);color:var(--gr)}.b-gd{background:rgba(245,158,11,.15);color:#b45309}
 .b-er{background:rgba(239,68,68,.12);color:var(--er)}.b-sk{background:rgba(37,99,235,.12);color:var(--sk)}
-/* Home cards matching screenshots */
+/* Home cards & Slider */
 .top-user{display:flex;align-items:center;justify-content:space-between;padding:4px 0 6px}
 .u-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#93c5fd,#3b82f6);color:#fff;font-weight:900;font-size:16px;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .u-av img{width:100%;height:100%;object-fit:cover}
-.hero-banner{height:112px;border-radius:16px;background:linear-gradient(125deg,#130f40,#30336b,#4834d4);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.slider-wrap{position:relative;border-radius:16px;overflow:hidden}
+.slider-track{display:flex;transition:transform .35s ease}
+.slide{min-width:100%;height:114px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.slide-1{background:linear-gradient(125deg,#130f40,#30336b,#4834d4)}
+.slide-2{background:linear-gradient(125deg,#065f46,#0ea860,#10b981)}
+.slide-3{background:linear-gradient(125deg,#b45309,#d97706,#f59e0b)}
+.slider-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:3}
+.sdot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);border:0;padding:0;cursor:pointer;transition:all .2s}
+.sdot.on{width:18px;background:#fff}
 .bal-card{border-radius:18px;padding:18px;background:linear-gradient(135deg,#0ea860,#14b86a);color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(14,168,96,.25)}
 .bal-card::before{content:"";position:absolute;right:-18px;top:-24px;width:110px;height:110px;border-radius:50%;background:#f5c52b;opacity:.92}
 .bal-card::after{content:"";position:absolute;right:-10px;bottom:-35px;width:120px;height:120px;border-radius:50%;background:#3b82f6;opacity:.85}
@@ -76,6 +84,10 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .qa-ico{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .rate-pill{position:absolute;top:-7px;background:var(--gr);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px}
 .newcomer{border-radius:16px;padding:16px;background:linear-gradient(125deg,#38bdf8,#2563eb);color:#fff;position:relative;overflow:hidden}
+/* Leaderboard card */
+.lb-card{border-radius:16px;padding:14px;background:linear-gradient(135deg,#fffbeb,#ffffff);border:1px solid #fde68a;box-shadow:var(--shadow)}
+.lb-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #f1f5f9;border-radius:11px;padding:8px 10px}
+.lb-rank{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0}
 /* Payment screen */
 .pay-hero{border-radius:18px;padding:16px;background:linear-gradient(135deg,#0b9c57,#16a34a);color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(14,168,96,.25)}
 .pay-hero::before{content:"";position:absolute;right:-15px;top:-20px;width:95px;height:95px;border-radius:50%;background:#f5c52b;opacity:.9}
@@ -84,13 +96,22 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 .glass{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px}
 .pill{flex-shrink:0;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;background:#e8efec;color:#475569;border:0;cursor:pointer}
 .pill.on{background:var(--gr);color:#fff}
+/* Tool selector & Order timer */
+.tool-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:13px;border:1.5px solid var(--bd);background:#fff;cursor:pointer;transition:all .15s}
+.tool-opt.sel{border-color:var(--gr);background:#eefaf3}
+.tool-radio{width:18px;height:18px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;flex-shrink:0}
+.tool-opt.sel .tool-radio{border-color:var(--gr)}
+.tool-opt.sel .tool-radio::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gr)}
+.timer-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-size:11.5px;font-weight:800;font-family:ui-monospace,monospace}
+.info-grid{display:flex;flex-direction:column;gap:6px;text-align:left;background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:10px}
+.info-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
 /* Statistics & My Asset */
 .sec-bar{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;margin-bottom:10px}
 .sec-bar::before{content:"";width:4px;height:16px;border-radius:4px;background:var(--gr);display:inline-block}
 .stat-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;color:#fff;flex-shrink:0}
 .asset-tile{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:var(--tx);font-size:12px;font-weight:600;padding:6px 2px}
 .asset-ico{width:48px;height:48px;border-radius:14px;background:#eaf5ef;color:#1e293b;display:grid;place-items:center;font-size:21px}
-/* Bottom 5-button Nav matching 160813.jpg */
+/* Bottom 5-button Nav */
 .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:35;background:#ffffff;border-top:1px solid #e5ece8;padding:6px 4px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);align-items:end;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
 .nbtn{background:0;border:0;color:#9ca3af;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;cursor:pointer}
 .nbtn svg{width:22px;height:22px;fill:currentColor}
@@ -103,17 +124,15 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 @media(min-width:450px){.fab{right:calc(50% - 200px)}}
 /* Modals & Toast */
 .mbg{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.62);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:14px}
-.mod{width:100%;max-width:360px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mod{width:100%;max-width:365px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .xbtn{background:0;border:0;color:var(--mu);font-size:16px;font-weight:800;cursor:pointer;padding:2px 6px}
 .toast-w{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;width:90%;max-width:380px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .toast{padding:11px 14px;border-radius:13px;font-size:12px;font-weight:700;color:#fff;background:#0ea860;box-shadow:0 8px 22px rgba(0,0,0,.22);pointer-events:auto}
 .toast.error{background:#ef4444}
 .uidbox{background:var(--in);border:1px dashed rgba(14,168,96,.45);border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:var(--gr)}
 .sec-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
-.chatbox{height:175px;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:8px;font-size:12px}
-.cb{padding:9px 11px;border-radius:12px;max-width:85%}.cb-in{background:var(--card2);align-self:flex-start}.cb-out{background:var(--gr);color:#fff;align-self:flex-end}
 </style>
-<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="506"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","506");}}catch(e){}})();</script>
+<script>(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if("caches" in window&&localStorage.getItem("hk_v")!=="510"){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});localStorage.setItem("hk_v","510");}}catch(e){}})();</script>
 </head>
 <body>
 <div class="shell">
@@ -125,7 +144,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0ea860,#f5c52b);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center">HK</div>
 <div><div style="font-size:20px;font-weight:900;color:var(--gr)">HK Pay</div><div class="xs mu" style="font-weight:700;letter-spacing:1px">PAY · EARN · GROW</div></div>
 </div>
-<span class="badge b-gr">v5.0.3</span>
+<span class="badge b-gr">v5.1.0</span>
 </div>
 <div class="tabs g2" style="margin-bottom:16px">
 <button type="button" id="auth-tab-login" class="tbtn on">Login</button>
@@ -157,14 +176,14 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <p class="mu" style="text-align:center">Koi bhi 10-digit mobile number se turant free account banayein.</p>
 </form>
 </div>
-<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.0.3</p>
+<p class="mu" style="text-align:center;margin-top:18px">HK Pay · 100% INR Wallet &amp; Rewards · v5.1.0</p>
 </div>
 
 <!-- MAIN APP -->
 <div id="main-app" class="hidden" style="display:flex;flex-direction:column;min-height:100vh">
 <main class="main">
 
-<!-- 1. HOME SCREEN (matching 160808.jpg) -->
+<!-- 1. HOME SCREEN -->
 <section id="screen-home" class="screen sp4 fu">
 <div class="top-user">
 <div class="flex" data-logo-tap="1" style="cursor:pointer">
@@ -180,11 +199,26 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" data-open-modal="notifications-modal" style="background:#fff;border:1px solid var(--bd);width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;position:relative">🔔<span style="position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--er)"></span></button>
 </div>
 
-<div class="hero-banner">
-<div class="row"><span class="badge" style="background:rgba(255,255,255,.18);color:#fff">HK PAY OFFICIAL</span><span class="xs" style="opacity:.8">4% Cashback Live</span></div>
-<div>
-<div style="font-size:17px;font-weight:900">Fast INR Orders &amp; Instant Rewards</div>
-<div class="xs" style="opacity:.85;margin-top:2px">Link your UPI wallet &amp; claim task bonuses</div>
+<!-- Auto-Sliding Banner -->
+<div class="slider-wrap">
+<div id="home-banner-track" class="slider-track">
+<div class="slide slide-1">
+<div class="row"><span class="badge" style="background:rgba(255,255,255,.18);color:#fff">HK PAY OFFICIAL</span><span class="xs" style="opacity:.85">4% Cashback Live</span></div>
+<div><div style="font-size:16.5px;font-weight:900">Fast INR Orders &amp; Instant Rewards</div><div class="xs" style="opacity:.85;margin-top:2px">Select tool, pay via UPI &amp; upload voucher in 10 mins</div></div>
+</div>
+<div class="slide slide-2">
+<div class="row"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">P2P SELLING</span><span class="xs" style="opacity:.9">Auto Pool Match</span></div>
+<div><div style="font-size:16.5px;font-weight:900">Turn ON Selling in Statistics Tab</div><div class="xs" style="opacity:.9;margin-top:2px">Receive small P2P orders directly on your Primary UPI</div></div>
+</div>
+<div class="slide slide-3">
+<div class="row"><span class="badge" style="background:rgba(255,255,255,.22);color:#fff">TASK &amp; TEAM</span><span class="xs" style="opacity:.95">Up to ₹257+ Bonus</span></div>
+<div><div style="font-size:16.5px;font-weight:900">Bind UPI Wallets &amp; Self-Claim Bonus</div><div class="xs" style="opacity:.92;margin-top:2px">Invite friends &amp; complete daily newcomer tasks</div></div>
+</div>
+</div>
+<div id="home-banner-dots" class="slider-dots">
+<button type="button" class="sdot on" data-slide="0"></button>
+<button type="button" class="sdot" data-slide="1"></button>
+<button type="button" class="sdot" data-slide="2"></button>
 </div>
 </div>
 
@@ -228,7 +262,30 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </div>
 
-
+<!-- Daily Payout Rewards Leaderboard -->
+<div class="lb-card sp2">
+<div class="row">
+<div>
+<div style="font-size:14px;font-weight:900;color:#92400e">🏆 Daily Payout Leaderboard</div>
+<div class="xs mu">Top order finishers win extra daily bonus</div>
+</div>
+<span id="lb-countdown" class="timer-pill">00:00:00</span>
+</div>
+<div id="home-lb-list" class="sp2">
+<div class="lb-row">
+<div class="flex"><span class="lb-rank" style="background:#fef3c7;color:#b45309">1</span><div><div style="font-size:12px;font-weight:800">ID ••••8412</div><div class="xs mu">42 Orders Today</div></div></div>
+<b class="tgr" style="font-size:12.5px">₹48,500</b>
+</div>
+<div class="lb-row">
+<div class="flex"><span class="lb-rank" style="background:#f1f5f9;color:#475569">2</span><div><div style="font-size:12px;font-weight:800">ID ••••3190</div><div class="xs mu">36 Orders Today</div></div></div>
+<b class="tgr" style="font-size:12.5px">₹39,200</b>
+</div>
+<div class="lb-row">
+<div class="flex"><span class="lb-rank" style="background:#ffedd5;color:#c2410c">3</span><div><div style="font-size:12px;font-weight:800">ID ••••6057</div><div class="xs mu">29 Orders Today</div></div></div>
+<b class="tgr" style="font-size:12.5px">₹31,800</b>
+</div>
+</div>
+</div>
 
 <div class="card sp2">
 <div class="row"><div class="sec-bar" style="margin:0">Recent Transactions</div><button type="button" class="lbtn" data-nav-go="payment">View all</button></div>
@@ -236,7 +293,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 </section>
 
-<!-- 2. PAYMENT / ORDERS SCREEN (matching 160809.jpg) -->
+<!-- 2. PAYMENT / ORDERS SCREEN -->
 <section id="screen-payment" class="screen hidden sp4 fu">
 <div class="page-title">Payment</div>
 <div class="pay-hero sp2">
@@ -271,7 +328,9 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 
 <div id="order-bracket-wrap" class="flex nosb" style="overflow-x:auto;padding-bottom:2px">
 <button type="button" class="pill on" data-bracket="all">Top Picks</button>
-<button type="button" class="pill" data-bracket="100-499">100-499</button>
+<button type="button" class="pill" data-bracket="100-199">100-199</button>
+<button type="button" class="pill" data-bracket="200-299">200-299</button>
+<button type="button" class="pill" data-bracket="300-499">300-499</button>
 <button type="button" class="pill" data-bracket="500-999">500-999</button>
 <button type="button" class="pill" data-bracket="1000-1999">1000-1999</button>
 <button type="button" class="pill" data-bracket="2000+">2000+</button>
@@ -280,7 +339,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="orders-list" class="col"></div>
 </section>
 
-<!-- 3. WALLET SCREEN (Center Yellow Button — shows ONLY user's own added UPI/Bank) -->
+<!-- 3. WALLET SCREEN -->
 <section id="screen-wallet" class="screen hidden sp4 fu">
 <div class="page-title">My Wallet</div>
 <div class="card row" style="background:linear-gradient(135deg,#0ea860,#16a34a);color:#fff;border:0">
@@ -294,12 +353,12 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="wallets-list" class="col"></div>
 </section>
 
-<!-- 4. STATISTICS SCREEN (matching 160810.jpg) -->
+<!-- 4. STATISTICS SCREEN -->
 <section id="screen-stats" class="screen hidden sp4 fu">
 <div class="page-title">Statistics</div>
 <div class="card sp4">
 <div>
-<div class="sec-bar">Statistics <span id="stats-date" class="mu" style="font-weight:600">(18/12/2026)</span></div>
+<div class="sec-bar">Statistics <span id="stats-date" class="mu" style="font-weight:600">(19/12/2026)</span></div>
 <div class="g2">
 <div class="soft-box sp2">
 <div class="flex"><span class="stat-ico" style="background:#3b82f6">💳</span><span class="mu">Balance</span></div>
@@ -337,7 +396,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" id="btn-sell-toggle" class="btn by" style="padding:14px;font-size:15px">Closed Selling</button>
 </section>
 
-<!-- 5. MY ASSET SCREEN (matching 160811.jpg) -->
+<!-- 5. MY ASSET SCREEN -->
 <section id="screen-my" class="screen hidden sp4 fu">
 <div class="page-title" data-logo-tap="1">My Asset</div>
 <div class="card">
@@ -358,13 +417,13 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <button type="button" class="asset-tile" data-open-modal="pin-modal"><span class="asset-ico">🛡️</span><span>Pin</span></button>
 <button type="button" class="asset-tile" data-action="open-install"><span class="asset-ico">📖</span><span>Tutorial</span></button>
 </div>
-<div class="xs mu" style="text-align:right;font-weight:600">v5.0.3</div>
+<div class="xs mu" style="text-align:right;font-weight:600">v5.1.0</div>
 </div>
 
 <button type="button" id="btn-logout" class="btn bp" style="padding:14px;font-size:15px">Logout</button>
 </section>
 
-<!-- 6. ADMIN / OPERATOR PANEL (5-tap on Home User Header / My Asset Title / #admin) -->
+<!-- 6. ADMIN / OPERATOR PANEL -->
 <section id="screen-admin" class="screen hidden sp4 fu">
 <div class="row">
 <div><h2 class="tgr" style="font-size:18px;font-weight:900">HK Pay Admin Panel</h2><p id="admin-role-sub" class="mu">Super Admin · Full Control</p></div>
@@ -439,7 +498,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <!-- Floating Support Button -->
 <button type="button" id="support-fab" class="fab" data-open-modal="telegram-modal" aria-label="Support">🤖</button>
 
-<!-- 5-BUTTON BOTTOM NAV (matching 160813.jpg) -->
+<!-- 5-BUTTON BOTTOM NAV -->
 <nav class="bnav">
 <button type="button" class="nbtn on" data-nav="home">
 <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -451,7 +510,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </button>
 <button type="button" class="nwallet-wrap" data-nav="wallet" aria-label="Wallet">
 <span class="nwallet">
-<svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+<svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.11.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
 </span>
 </button>
 <button type="button" class="nbtn" data-nav="stats">
@@ -466,6 +525,82 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 
 <!-- MODALS -->
+<!-- Phase 2 Step 1: Select Payment Tool Modal -->
+<div id="select-tool-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row">
+<div><h3 style="font-size:16px;font-weight:900">Select Payment Tool</h3><p id="tool-order-summary" class="mu">Order ₹0 · +4% Cashback</p></div>
+<button type="button" class="xbtn" data-close-modal="select-tool-modal">✕</button>
+</div>
+<p class="xs mu">Jis UPI / Bank account se aap payment bhejenge, use select karein:</p>
+<div id="tool-select-list" class="sp2"></div>
+<div class="g2">
+<button type="button" class="btn bo" id="btn-tool-add-new">+ Add New</button>
+<button type="button" class="btn bp" id="btn-tool-next">Next Step →</button>
+</div>
+</div>
+</div>
+
+<!-- Phase 2 Step 2: 3-Second Read Details Warning Modal -->
+<div id="order-warn-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row">
+<h3 class="ter" style="font-size:16px;font-weight:900">⚠ Important Payment Rules</h3>
+<button type="button" class="xbtn" id="btn-warn-close">✕</button>
+</div>
+<div class="soft-box sp2" style="background:#fef2f2;border:1px solid #fecaca">
+<div class="row xs"><span class="mu">Order Amount:</span><b id="warn-order-amt" class="tgr" style="font-size:14px">₹0</b></div>
+<div class="row xs"><span class="mu">Selected Tool:</span><b id="warn-tool-name" style="color:var(--tx)">—</b></div>
+</div>
+<ul style="font-size:12px;color:#334155;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.45">
+<li><b>Exact amount</b> hi transfer karein (1 rupaya bhi kam/zyada nahi).</li>
+<li>Payment ke liye aapko <b>10 minutes</b> milenge — timer khatam hone par order cancel ho jayega.</li>
+<li>UPI transfer mein koi bhi extra remark/note mat likhein.</li>
+<li><b>Fake screenshot ya galat UTR</b> upload karne par account permanently block ho jayega.</li>
+</ul>
+<button type="button" id="btn-warn-confirm" class="btn bp" disabled>Read Details (3s)</button>
+</div>
+</div>
+
+<!-- Phase 2 Step 3: 10-Minute Active Order & Upload Voucher Modal -->
+<div id="submit-proof-modal" class="mbg hidden">
+<div class="mod col fu">
+<div class="row">
+<div>
+<h3 style="font-size:15.5px;font-weight:900">Pay &amp; Upload Voucher</h3>
+<p id="proof-modal-subtitle" class="mu">Order #HK-0000</p>
+</div>
+<div class="flex" style="gap:6px">
+<span id="proof-timer-badge" class="timer-pill">⏱ 10:00</span>
+<button type="button" class="xbtn" data-close-modal="submit-proof-modal">✕</button>
+</div>
+</div>
+
+<div class="card-sm sp2" style="text-align:center;border-color:rgba(14,168,96,.4)">
+<div class="row">
+<span id="proof-receiver-badge" class="badge b-gr">Receiver: HK Pay Official</span>
+<span id="proof-payer-tool" class="badge b-sk">Tool: UPI</span>
+</div>
+<img id="proof-qr-img" src="" alt="QR" style="width:168px;height:168px;margin:2px auto;border-radius:10px;border:1px solid var(--bd);object-fit:contain;background:#fff"/>
+<div class="info-grid">
+<div class="info-row"><span class="mu">Exact Amount:</span><div class="flex" style="gap:6px"><b id="proof-qr-amt" class="tgr" style="font-size:15px">₹0.00</b><button type="button" id="btn-copy-amt" class="btn bsec bsm" style="padding:3px 9px;font-size:10px">Copy</button></div></div>
+<div class="info-row"><span class="mu">Receiver UPI:</span><div class="flex" style="gap:6px"><b id="proof-qr-upi" class="mono xs">hkpay@upi</b><button type="button" id="btn-copy-upi" class="btn bsec bsm" style="padding:3px 9px;font-size:10px">Copy</button></div></div>
+</div>
+<div class="g2" style="margin-top:4px">
+<button type="button" id="btn-cancel-draft" class="btn br" style="padding:10px 12px;font-size:12.5px">✕ Cancel Order</button>
+<a id="btn-go-pay" href="#" class="btn bp" style="padding:10px 12px;font-size:12.5px">🚀 Go Pay</a>
+</div>
+</div>
+
+<form id="form-proof" class="sp2">
+<div><label class="lbl" for="proof-utr-input">12-Digit UTR / UPI Ref Number</label><input id="proof-utr-input" class="mono" type="text" maxlength="20" minlength="8" required placeholder="e.g. 435198274610"/></div>
+<div><label class="lbl" for="proof-file-input">Upload Payment Voucher (Screenshot)</label><input id="proof-file-input" type="file" accept="image/*"/><img id="proof-file-preview" class="hidden" style="margin-top:8px;max-height:130px;width:100%;object-fit:contain;border-radius:10px;border:1px solid var(--bd)" alt=""/></div>
+<div><label class="lbl" for="proof-pin-input">6-Digit Payment PIN (Default: 123456)</label><input id="proof-pin-input" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter 6-digit PIN" style="text-align:center;letter-spacing:4px"/></div>
+<button type="submit" id="btn-proof-submit" class="btn bp">Verify PIN &amp; Upload Voucher</button>
+</form>
+</div>
+</div>
+
 <div id="tasks-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><div><h3 style="font-size:16px;font-weight:900">Task Bonus Center</h3><span id="task-prog-badge" class="badge b-gr">0 / 9 Claimed</span></div><button type="button" class="xbtn" data-close-modal="tasks-modal">✕</button></div>
@@ -489,26 +624,6 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 </div>
 <div><label class="lbl" for="w-pin">6-Digit App PIN (Default: 123456)</label><input id="w-pin" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="123456" style="text-align:center;letter-spacing:4px"/></div>
 <button type="submit" id="btn-save-wallet" class="btn bp">Save Wallet</button>
-</form>
-</div>
-</div>
-
-<div id="submit-proof-modal" class="mbg hidden">
-<div class="mod col fu">
-<div class="row"><div><h3 style="font-size:16px;font-weight:900">Pay via QR &amp; Submit Proof</h3><p id="proof-modal-subtitle" class="mu">Order #HK-0000</p></div><button type="button" class="xbtn" data-close-modal="submit-proof-modal">✕</button></div>
-<div class="card-sm sp2" style="text-align:center;border-color:rgba(14,168,96,.4)">
-<div class="xs tgr" style="font-weight:800">SCAN &amp; PAY EXACT AMOUNT</div>
-<div><span id="proof-receiver-badge" class="badge b-gr">Receiver: HK Pay Official</span></div>
-<img id="proof-qr-img" src="" alt="QR" style="width:180px;height:180px;margin:4px auto;border-radius:10px;border:1px solid var(--bd);object-fit:contain;background:#fff"/>
-<div id="proof-qr-amt" style="font-size:20px;font-weight:900">₹0.00</div>
-<div class="flex" style="justify-content:center;gap:6px"><span id="proof-qr-upi" class="mono xs" style="font-weight:700">hkpay@upi</span><button type="button" id="btn-copy-upi" class="btn bsec bsm" style="padding:4px 10px;font-size:10px">Copy</button></div>
-<a id="btn-go-pay" href="#" class="btn bp" style="margin-top:6px;padding:10px 14px;font-size:13px">🚀 Go Pay (Open UPI App)</a>
-</div>
-<form id="form-proof" class="sp2">
-<div><label class="lbl" for="proof-utr-input">12-Digit UTR / UPI Ref Number</label><input id="proof-utr-input" class="mono" type="text" maxlength="20" minlength="8" required placeholder="e.g. 435198274610"/></div>
-<div><label class="lbl" for="proof-file-input">Payment Screenshot</label><input id="proof-file-input" type="file" accept="image/*"/><img id="proof-file-preview" class="hidden" style="margin-top:8px;max-height:140px;width:100%;object-fit:contain;border-radius:10px;border:1px solid var(--bd)" alt=""/></div>
-<div><label class="lbl" for="proof-pin-input">6-Digit Payment PIN (Default: 123456)</label><input id="proof-pin-input" class="mono" type="password" maxlength="6" minlength="6" inputmode="numeric" required placeholder="Enter 6-digit PIN" style="text-align:center;letter-spacing:4px"/></div>
-<button type="submit" id="btn-proof-submit" class="btn bp">Verify PIN &amp; Submit Proof</button>
 </form>
 </div>
 </div>
@@ -552,8 +667,8 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 <div id="notifications-modal" class="mbg hidden">
 <div class="mod col fu">
 <div class="row"><h3 style="font-size:16px;font-weight:900">Messages</h3><button type="button" class="xbtn" data-close-modal="notifications-modal">✕</button></div>
-<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.0.3</div><p class="mu" style="margin-top:3px">Add your UPI/Bank in Wallet tab to unlock &amp; self-claim task rewards.</p></div>
-<div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback Live</div><p class="mu" style="margin-top:3px">Buy orders from Payment tab and upload UTR proof.</p></div>
+<div class="soft-box"><div class="tgr" style="font-size:12px;font-weight:800">Welcome to HK Pay v5.1.0</div><p class="mu" style="margin-top:3px">Add your UPI/Bank in Wallet tab to unlock &amp; self-claim task rewards.</p></div>
+<div class="soft-box"><div class="tgd" style="font-size:12px;font-weight:800">4% Cashback &amp; 10-Min Order Flow</div><p class="mu" style="margin-top:3px">Receive orders from Payment tab, select your wallet tool, pay &amp; upload voucher within 10 minutes.</p></div>
 </div>
 </div>
 
@@ -593,7 +708,7 @@ input:focus,select:focus{border-color:var(--gr);background:#fff}
 
 <script>
 (function(){
-var defInst=null,taps=0,tapT=null;
+var defInst=null,taps=0,tapT=null,curSlide=0;
 function $(id){return document.getElementById(id);}
 function toast(m,t){
   var w=$("toast-container");if(!w)return;
@@ -620,9 +735,28 @@ function nav(s){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function openInst(){$("native-install-btn").classList.toggle("hidden",!defInst);om("install-modal");}
+function goSlide(idx){
+  curSlide=(idx+3)%3;
+  var tr=$("home-banner-track");if(tr)tr.style.transform="translateX(-"+(curSlide*100)+"%)";
+  document.querySelectorAll(".sdot").forEach(function(d){d.classList.toggle("on",Number(d.getAttribute("data-slide"))===curSlide);});
+}
+setInterval(function(){goSlide(curSlide+1);},4500);
+function tickLb(){
+  var el=$("lb-countdown");if(!el)return;
+  var n=new Date(),end=new Date(n.getFullYear(),n.getMonth(),n.getDate(),23,59,59);
+  var sec=Math.max(0,Math.floor((end-n)/1000));
+  var h=String(Math.floor(sec/3600)).padStart(2,"0");
+  var m=String(Math.floor((sec%3600)/60)).padStart(2,"0");
+  var s=String(sec%60).padStart(2,"0");
+  el.textContent="⏱ "+h+":"+m+":"+s;
+}
+tickLb();setInterval(tickLb,1000);
+var refP=new URLSearchParams(location.search).get("ref");
+if(refP&&/^\d{6}$/.test(refP))localStorage.setItem("hk_ref_by",refP);
 var sm=localStorage.getItem("hk_saved_mobile");if(sm)$("login-mobile").value=sm;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defInst=e;$("native-install-btn").classList.remove("hidden");});
 document.addEventListener("click",function(e){
+  var sd=e.target.closest("[data-slide]");if(sd){goSlide(Number(sd.getAttribute("data-slide")));return;}
   var o=e.target.closest("[data-open-modal]");if(o){om(o.getAttribute("data-open-modal"));return;}
   var c=e.target.closest("[data-close-modal]");if(c){cm(c.getAttribute("data-close-modal"));return;}
   var n=e.target.closest("[data-nav],[data-nav-go]");if(n){var d=n.getAttribute("data-nav")||n.getAttribute("data-nav-go");if(d)nav(d);return;}
@@ -652,7 +786,7 @@ window.HKUI={toast:toast,om:om,cm:cm,cp:cp,authTab:authTab,authMode:authMode,nav
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, where, getDocs, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { createPaymentEngine } from "./payment.js?v=506";
+import { createPaymentEngine } from "./payment.js?v=510";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAIadhWdwN5WF8ohNZ76etMLnXyEOVznGg",
@@ -735,6 +869,7 @@ const Pay = createPaymentEngine({
   auth, db, fs, $, U, toast, esc, nowT, newest, busy, compImg, numId6,
   getProf: () => prof,
   getWallets: () => wlts,
+  openAddWallet: () => openAddW(),
   onStateUpdate: () => render(),
   onAdminErr: (err) => aBox(err),
   reloadAdmin: () => loadAdmin()
@@ -751,9 +886,10 @@ $("register-form").addEventListener("submit", async (e) => {
   try {
     const r = await createUserWithEmailAndPassword(auth, toMail(m), pw), u = r.user;
     let genId = String(Math.floor(100000 + Math.random() * 900000)); if (genId === ADMIN_SHORT_ID) genId = "642715";
+    const refBy = localStorage.getItem("hk_ref_by") || "";
     await setDoc(doc(db, "users", u.uid), {
       uid: u.uid, shortUid: genId, mobile: m, name: name || "HK Pay User", appPin: "123456",
-      balance: 0, role: "user", isBlocked: false, blockedReason: "",
+      balance: 0, role: "user", isBlocked: false, blockedReason: "", referredBy: refBy,
       transactions: [{ title: "HK Pay Account Created", amount: 0, type: "credit", status: "Verified", time: nowT() }],
       tasks: TASKS.map((t) => ({ id: t.id, title: t.title, reward: t.reward, claimed: false })),
       createdAt: serverTimestamp()
@@ -927,8 +1063,8 @@ $("home-tasks-list").addEventListener("click", async (e) => {
   const lk = e.target.closest("[data-locked-task]");
   if (lk) {
     const t = TASKS.find((x) => x.id === lk.dataset.lockedTask);
-    if (t?.reqType) { toast("Pehle Wallet mein " + t.reqType + " add karein, tabhi Claim unlock hoga!", "error"); U.nav("wallet"); }
-    else { toast("Pehle 1 Order complete karein, tabhi Claim unlock hoga!", "error"); U.nav("payment"); }
+    if (t?.reqType) { toast("Pehle Wallet mein " + t.reqType + " add karein, tabhi Claim unlock hoga!", "error"); U.cm("tasks-modal"); U.nav("wallet"); }
+    else { toast("Pehle 1 Order complete karein, tabhi Claim unlock hoga!", "error"); U.cm("tasks-modal"); U.nav("payment"); }
     return;
   }
   const btn = e.target.closest("[data-claim-task]"); if (!btn || !auth.currentUser) return;
@@ -1090,6 +1226,7 @@ onAuthStateChanged(auth, async (u) => {
   if (afBusy) return;
   if (u) await enterApp(u);
   else { stopSubs(); prof = null; U.authMode(false); }
-});</script>
+});
+</script>
 </body>
 </html>
